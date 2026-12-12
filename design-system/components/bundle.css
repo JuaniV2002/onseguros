@@ -2,7 +2,6 @@
    components/accordion.css and components/header.html, with the landing
    redesign (body.landing) flattened in. Every value comes from tokens.css. */
 /* Previews only: the site self-hosts these faces (assets/fonts/), see README "Not synced" */
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 body {
