@@ -21,19 +21,11 @@ const CONFIG = {
     sitemapPath: path.join(__dirname, '..', 'sitemap.xml'),
     staticPages: [
         { loc: '/', priority: '1.0', changefreq: 'weekly' },
-        { loc: '/index.html', priority: '1.0', changefreq: 'weekly' },
-        { loc: '/#inicio', priority: '0.9', changefreq: 'weekly' },
-        { loc: '/#nosotros', priority: '0.8', changefreq: 'monthly' },
-        { loc: '/#servicios', priority: '0.9', changefreq: 'monthly' },
-        { loc: '/#testimonios', priority: '0.7', changefreq: 'monthly' },
-        { loc: '/#contacto', priority: '0.8', changefreq: 'monthly' },
-        { loc: '/#cotizacion', priority: '0.9', changefreq: 'monthly' },
+        // Only indexable, distinct URLs: no #anchors, no /index.html duplicate, no noindex pages (/legal/*)
+        { loc: '/agente/', priority: '0.8', changefreq: 'monthly' },
+        { loc: '/siniestros/', priority: '0.7', changefreq: 'monthly' },
         { loc: '/faq/', priority: '0.8', changefreq: 'monthly' },
-        { loc: '/blog/', priority: '0.8', changefreq: 'weekly' },
-        { loc: '/legal/', priority: '0.4', changefreq: 'yearly' },
-        { loc: '/legal/privacidad/', priority: '0.3', changefreq: 'yearly' },
-        { loc: '/legal/terminos/', priority: '0.3', changefreq: 'yearly' },
-        { loc: '/legal/accesibilidad/', priority: '0.3', changefreq: 'yearly' }
+        { loc: '/blog/', priority: '0.8', changefreq: 'weekly' }
     ]
 };
 
