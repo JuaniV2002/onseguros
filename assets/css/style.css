@@ -1927,7 +1927,7 @@ ol {
     display: flex;
     flex-direction: column;
     gap: var(--space-md);
-    align-self: stretch;
+    align-self: start;
 }
 
 .oni-cta-card {
