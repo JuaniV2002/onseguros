@@ -21,16 +21,24 @@ function getCachedDrafts() {
             return null;
         }
         return data;
-    } catch { return null; }
+    } catch {
+        return null;
+    }
 }
 function setCachedDrafts(drafts) {
-    try { sessionStorage.setItem(DRAFTS_CACHE_KEY, JSON.stringify({ data: drafts, timestamp: Date.now() })); } catch {}
+    try {
+        sessionStorage.setItem(DRAFTS_CACHE_KEY, JSON.stringify({ data: drafts, timestamp: Date.now() }));
+    } catch {}
 }
 function clearDraftsCache() {
-    try { sessionStorage.removeItem(DRAFTS_CACHE_KEY); } catch {}
+    try {
+        sessionStorage.removeItem(DRAFTS_CACHE_KEY);
+    } catch {}
 }
 function clearHintsCache() {
-    try { sessionStorage.removeItem(HINTS_CACHE_KEY); } catch {}
+    try {
+        sessionStorage.removeItem(HINTS_CACHE_KEY);
+    } catch {}
 }
 
 /* =====================================================
@@ -47,7 +55,7 @@ function hideAllOtherSections() {
 }
 
 function setActiveNavBtn(activeBtn) {
-    document.querySelectorAll('.admin-nav .nav-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.admin-nav .nav-btn').forEach((b) => b.classList.remove('active'));
     if (activeBtn) activeBtn.classList.add('active');
 }
 
@@ -76,9 +84,11 @@ function showDraftEditor() {
 async function loadHints() {
     if (!elements.hintsList) return;
     try {
-        const { data: { session } } = await supabaseClient.auth.getSession();
+        const {
+            data: { session },
+        } = await supabaseClient.auth.getSession();
         const res = await fetch(`${CONFIG.GET_HINTS_API_URL}?unused=1`, {
-            headers: { 'Authorization': `Bearer ${session?.access_token || CONFIG.SUPABASE_ANON_KEY}` }
+            headers: { Authorization: `Bearer ${session?.access_token || CONFIG.SUPABASE_ANON_KEY}` },
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
@@ -93,13 +103,14 @@ async function loadHints() {
 function renderHints() {
     if (!elements.hintsList) return;
     if (!allHints.length) {
-        elements.hintsList.innerHTML = '<p style="color:#b8b8b8;font-size:13px;margin:0;">Sin temas pendientes. La IA va a elegir un tema por su cuenta.</p>';
+        elements.hintsList.innerHTML =
+            '<p style="color:#b8b8b8;font-size:13px;margin:0;">Sin temas pendientes. La IA va a elegir un tema por su cuenta.</p>';
         return;
     }
     elements.hintsList.innerHTML = `
         <p style="color:#5a5a64;font-size:13px;font-weight:600;margin:0 0 8px;">Temas pendientes (${allHints.length}):</p>
         <ul style="margin:0;padding-left:20px;color:#5a5a64;font-size:13px;line-height:1.6;">
-            ${allHints.map(h => `<li>${escapeHtml(h.hint)} <span style="color:#b8b8b8;">· ${formatDate(h.created_at)}</span></li>`).join('')}
+            ${allHints.map((h) => `<li>${escapeHtml(h.hint)} <span style="color:#b8b8b8;">· ${formatDate(h.created_at)}</span></li>`).join('')}
         </ul>`;
 }
 
@@ -112,14 +123,16 @@ async function submitHint(e) {
     }
     elements.hintSubmitBtn.disabled = true;
     try {
-        const { data: { session } } = await supabaseClient.auth.getSession();
+        const {
+            data: { session },
+        } = await supabaseClient.auth.getSession();
         const res = await fetch(CONFIG.SUBMIT_HINT_API_URL, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
-                'Authorization': `Bearer ${session?.access_token || CONFIG.SUPABASE_ANON_KEY}`
+                Authorization: `Bearer ${session?.access_token || CONFIG.SUPABASE_ANON_KEY}`,
             },
-            body: JSON.stringify({ hint: text })
+            body: JSON.stringify({ hint: text }),
         });
         const result = await res.json();
         if (!res.ok) throw new Error(result.error || `HTTP ${res.status}`);
@@ -154,9 +167,11 @@ async function loadDrafts(useCache = true) {
     elements.draftsList.innerHTML = '';
     elements.draftsEmpty.style.display = 'none';
     try {
-        const { data: { session } } = await supabaseClient.auth.getSession();
+        const {
+            data: { session },
+        } = await supabaseClient.auth.getSession();
         const res = await fetch(CONFIG.GET_DRAFTS_API_URL, {
-            headers: { 'Authorization': `Bearer ${session?.access_token || CONFIG.SUPABASE_ANON_KEY}` }
+            headers: { Authorization: `Bearer ${session?.access_token || CONFIG.SUPABASE_ANON_KEY}` },
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
@@ -167,17 +182,18 @@ async function loadDrafts(useCache = true) {
     } catch (e) {
         elements.draftsLoading.style.display = 'none';
         elements.draftsEmpty.style.display = 'flex';
-        elements.draftsEmpty.querySelector('p').textContent = 'No se pudieron cargar los borradores. Reintentá en unos segundos.';
+        elements.draftsEmpty.querySelector('p').textContent =
+            'No se pudieron cargar los borradores. Reintentá en unos segundos.';
     }
 }
 
 function statusBadge(status) {
     const map = {
         pending: { text: 'Pendiente IA', color: '#0853c4', bg: '#e7f0ff' },
-        edited:  { text: 'Editado',     color: '#0f7b3a', bg: '#e6f7ec' },
-        failed:  { text: 'Falló',        color: '#b3261e', bg: '#fde7e7' },
+        edited: { text: 'Editado', color: '#0f7b3a', bg: '#e6f7ec' },
+        failed: { text: 'Falló', color: '#b3261e', bg: '#fde7e7' },
         published: { text: 'Publicado', color: '#5a5a64', bg: '#eee' },
-        discarded: { text: 'Descartado', color: '#5a5a64', bg: '#eee' }
+        discarded: { text: 'Descartado', color: '#5a5a64', bg: '#eee' },
     };
     const m = map[status] || map.pending;
     return `<span style="display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600;color:${m.color};background:${m.bg};text-transform:uppercase;letter-spacing:.04em;">${m.text}</span>`;
@@ -190,11 +206,12 @@ function renderDrafts() {
         return;
     }
     elements.draftsEmpty.style.display = 'none';
-    elements.draftsList.innerHTML = allDrafts.map(d => {
-        const isFailed = d.status === 'failed';
-        const isPending = d.status === 'pending' || d.status === 'edited';
-        const safeId = String(d.id).replace(/'/g, "\\'");
-        return `
+    elements.draftsList.innerHTML = allDrafts
+        .map((d) => {
+            const isFailed = d.status === 'failed';
+            const isPending = d.status === 'pending' || d.status === 'edited';
+            const safeId = String(d.id).replace(/'/g, "\\'");
+            return `
         <div class="post-item" data-id="${d.id}">
             <div class="post-item-content">
                 <h3 class="post-item-title">${escapeHtml(d.title)} ${statusBadge(d.status)}</h3>
@@ -213,7 +230,8 @@ function renderDrafts() {
                 ${d.status !== 'published' ? `<button class="btn btn-sm btn-danger" onclick="discardDraft('${safeId}')">${isFailed ? 'Eliminar' : 'Descartar'}</button>` : ''}
             </div>
         </div>`;
-    }).join('');
+        })
+        .join('');
 }
 
 /* =====================================================
@@ -222,12 +240,14 @@ function renderDrafts() {
 
 function updateDraftPreview() {
     elements.draftPreviewTitle.textContent = elements.draftTitle.value.trim() || 'Tu título aparecerá aquí';
-    elements.draftPreviewDescription.textContent = elements.draftDescription.value.trim() || 'La descripción aparecerá aquí…';
+    elements.draftPreviewDescription.textContent =
+        elements.draftDescription.value.trim() || 'La descripción aparecerá aquí…';
     const content = elements.draftContent.value.trim();
     if (content) {
         elements.draftPreviewBody.innerHTML = safeHtml(marked.parse(content));
     } else {
-        elements.draftPreviewBody.innerHTML = '<p class="placeholder-text">El contenido se mostrará aquí mientras editás…</p>';
+        elements.draftPreviewBody.innerHTML =
+            '<p class="placeholder-text">El contenido se mostrará aquí mientras editás…</p>';
     }
 }
 
@@ -248,22 +268,27 @@ function fillDraftEditor(draft) {
         sourcesContainer.style.display = 'block';
         elements.draftSourcesList.innerHTML = sources
             .slice(0, 12)
-            .map(s => `<li><a href="${s.uri}" target="_blank" rel="noopener" style="color:#0853c4;">${escapeHtml((s.title || s.uri).substring(0, 120))}</a></li>`)
+            .map(
+                (s) =>
+                    `<li><a href="${s.uri}" target="_blank" rel="noopener" style="color:#0853c4;">${escapeHtml((s.title || s.uri).substring(0, 120))}</a></li>`,
+            )
             .join('');
     } else if (sourcesContainer) {
         sourcesContainer.style.display = 'none';
     }
 
-    elements.draftPublishBtn.disabled = (draft.status !== 'pending' && draft.status !== 'edited');
+    elements.draftPublishBtn.disabled = draft.status !== 'pending' && draft.status !== 'edited';
     updateDraftPreview();
     showDraftEditor();
 }
 
 async function fetchAndOpenDraft(id) {
     try {
-        const { data: { session } } = await supabaseClient.auth.getSession();
+        const {
+            data: { session },
+        } = await supabaseClient.auth.getSession();
         const res = await fetch(`${CONFIG.GET_DRAFTS_API_URL}?id=${encodeURIComponent(id)}`, {
-            headers: { 'Authorization': `Bearer ${session?.access_token || CONFIG.SUPABASE_ANON_KEY}` }
+            headers: { Authorization: `Bearer ${session?.access_token || CONFIG.SUPABASE_ANON_KEY}` },
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
@@ -277,7 +302,7 @@ async function fetchAndOpenDraft(id) {
 }
 
 function editDraft(id) {
-    const draft = allDrafts.find(d => d.id === id);
+    const draft = allDrafts.find((d) => d.id === id);
     if (draft) {
         fillDraftEditor(draft);
     } else {
@@ -298,14 +323,16 @@ async function saveDraft(e) {
 
     elements.draftSaveBtn.disabled = true;
     try {
-        const { data: { session } } = await supabaseClient.auth.getSession();
+        const {
+            data: { session },
+        } = await supabaseClient.auth.getSession();
         const res = await fetch(CONFIG.UPDATE_DRAFT_API_URL, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
-                'Authorization': `Bearer ${session?.access_token || CONFIG.SUPABASE_ANON_KEY}`
+                Authorization: `Bearer ${session?.access_token || CONFIG.SUPABASE_ANON_KEY}`,
             },
-            body: JSON.stringify({ id: currentEditingDraft.id, title, description, content, slug })
+            body: JSON.stringify({ id: currentEditingDraft.id, title, description, content, slug }),
         });
         const result = await res.json();
         if (!res.ok) throw new Error(result.error || `HTTP ${res.status}`);
@@ -320,7 +347,7 @@ async function saveDraft(e) {
 }
 
 async function publishDraft(id) {
-    const draft = allDrafts.find(d => d.id === id) || currentEditingDraft;
+    const draft = allDrafts.find((d) => d.id === id) || currentEditingDraft;
     if (!draft || draft.id !== id) {
         await fetchAndOpenDraft(id);
         return;
@@ -330,14 +357,16 @@ async function publishDraft(id) {
         `Vas a publicar "${draft.title}" en el blog y enviar el newsletter a todos los suscriptores. Esta acción no se puede deshacer.`,
         async () => {
             try {
-                const { data: { session } } = await supabaseClient.auth.getSession();
+                const {
+                    data: { session },
+                } = await supabaseClient.auth.getSession();
                 const res = await fetch(CONFIG.PUBLISH_DRAFT_API_URL, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
-                        'Authorization': `Bearer ${session?.access_token || CONFIG.SUPABASE_ANON_KEY}`
+                        Authorization: `Bearer ${session?.access_token || CONFIG.SUPABASE_ANON_KEY}`,
                     },
-                    body: JSON.stringify({ id })
+                    body: JSON.stringify({ id }),
                 });
                 const result = await res.json();
                 if (!res.ok) throw new Error(result.error || `HTTP ${res.status}`);
@@ -349,7 +378,7 @@ async function publishDraft(id) {
             } catch (e) {
                 Toast.error(e.message || 'Error al publicar');
             }
-        }
+        },
     );
 }
 
@@ -363,20 +392,24 @@ async function publishDraftFromList(id) {
 }
 
 async function discardDraft(id) {
-    const draft = allDrafts.find(d => d.id === id);
+    const draft = allDrafts.find((d) => d.id === id);
     confirmAction(
         '¿Descartar borrador?',
-        draft ? `Vas a descartar "${draft.title}". Si tenía un tema asociado, ese tema vuelve a estar disponible para el próximo borrador.` : '¿Confirmás descartar este borrador?',
+        draft
+            ? `Vas a descartar "${draft.title}". Si tenía un tema asociado, ese tema vuelve a estar disponible para el próximo borrador.`
+            : '¿Confirmás descartar este borrador?',
         async () => {
             try {
-                const { data: { session } } = await supabaseClient.auth.getSession();
+                const {
+                    data: { session },
+                } = await supabaseClient.auth.getSession();
                 const res = await fetch(CONFIG.DISCARD_DRAFT_API_URL, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
-                        'Authorization': `Bearer ${session?.access_token || CONFIG.SUPABASE_ANON_KEY}`
+                        Authorization: `Bearer ${session?.access_token || CONFIG.SUPABASE_ANON_KEY}`,
                     },
-                    body: JSON.stringify({ id })
+                    body: JSON.stringify({ id }),
                 });
                 const result = await res.json();
                 if (!res.ok) throw new Error(result.error || `HTTP ${res.status}`);
@@ -391,7 +424,7 @@ async function discardDraft(id) {
             } catch (e) {
                 Toast.error(e.message || 'Error al descartar');
             }
-        }
+        },
     );
 }
 
@@ -414,14 +447,16 @@ async function generateDraftNow() {
             const orig = elements.generateDraftBtn.textContent;
             elements.generateDraftBtn.textContent = 'Generando…';
             try {
-                const { data: { session } } = await supabaseClient.auth.getSession();
+                const {
+                    data: { session },
+                } = await supabaseClient.auth.getSession();
                 const res = await fetch(`${CONFIG.GENERATE_DRAFT_API_URL}?force=1`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
-                        'Authorization': `Bearer ${session?.access_token || CONFIG.SUPABASE_ANON_KEY}`
+                        Authorization: `Bearer ${session?.access_token || CONFIG.SUPABASE_ANON_KEY}`,
                     },
-                    body: '{}'
+                    body: '{}',
                 });
                 const result = await res.json();
                 if (!res.ok) throw new Error(result.error || `HTTP ${res.status}`);
@@ -440,7 +475,7 @@ async function generateDraftNow() {
                 elements.generateDraftBtn.disabled = false;
                 elements.generateDraftBtn.textContent = orig;
             }
-        }
+        },
     );
 }
 
@@ -452,7 +487,7 @@ if (elements.showDraftsBtn) {
     elements.showDraftsBtn.addEventListener('click', async () => {
         // Honor the last-selected pill so reopening the Drafts tab returns
         // the user to whichever sub-view (Blog | FAQ) they last looked at.
-        const lastPill = (typeof getLastPill === 'function') ? getLastPill() : 'blog';
+        const lastPill = typeof getLastPill === 'function' ? getLastPill() : 'blog';
         if (lastPill === 'faq' && typeof window.openFaqDraftsTab === 'function') {
             window.openFaqDraftsTab();
             return;
@@ -512,7 +547,7 @@ if (elements.draftContent) {
     });
 }
 
-document.querySelectorAll('.admin-nav .nav-btn').forEach(btn => {
+document.querySelectorAll('.admin-nav .nav-btn').forEach((btn) => {
     if (btn.id === 'show-drafts-btn') return;
     btn.addEventListener('click', () => {
         if (elements.draftsManagement) elements.draftsManagement.style.display = 'none';

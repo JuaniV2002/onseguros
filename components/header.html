@@ -43,7 +43,10 @@
         border-radius: var(--radius-xl);
         box-shadow: var(--float-shadow);
         z-index: 100;
-        transition: box-shadow var(--transition-normal), border-color var(--transition-normal), background-color var(--transition-normal);
+        transition:
+            box-shadow var(--transition-normal),
+            border-color var(--transition-normal),
+            background-color var(--transition-normal);
     }
 
     /* Scrolled: same float, slightly firmer edge so it separates from content */
@@ -114,7 +117,9 @@
         width: 22px;
         height: 2px;
         background-color: var(--text-primary);
-        transition: transform var(--transition-fast), opacity var(--transition-fast);
+        transition:
+            transform var(--transition-fast),
+            opacity var(--transition-fast);
     }
 
     .nav__toggle--active .nav__toggle-line:nth-child(1) {
@@ -210,10 +215,13 @@
             opacity: 0;
             visibility: hidden;
             transform: translateY(-4px);
-            transition: opacity var(--transition-fast), transform var(--transition-fast), visibility var(--transition-fast);
+            transition:
+                opacity var(--transition-fast),
+                transform var(--transition-fast),
+                visibility var(--transition-fast);
         }
 
-        .nav__menu[aria-expanded="true"] {
+        .nav__menu[aria-expanded='true'] {
             opacity: 1;
             visibility: visible;
             transform: none;
@@ -266,13 +274,23 @@
         <div class="nav__container">
             <div class="nav__brand">
                 <a href="/" class="nav__logo" aria-label="On Seguros - Volver al inicio">
-                    <img src="/assets/logo.svg" alt="On Seguros Río Cuarto" width="160" height="40"
-                        class="nav__logo-img" fetchpriority="high">
+                    <img
+                        src="/assets/logo.svg"
+                        alt="On Seguros Río Cuarto"
+                        width="160"
+                        height="40"
+                        class="nav__logo-img"
+                        fetchpriority="high"
+                    />
                 </a>
             </div>
 
-            <button class="nav__toggle" aria-expanded="false" aria-controls="nav-menu"
-                aria-label="Abrir menú de navegación">
+            <button
+                class="nav__toggle"
+                aria-expanded="false"
+                aria-controls="nav-menu"
+                aria-label="Abrir menú de navegación"
+            >
                 <span class="nav__toggle-line" aria-hidden="true"></span>
                 <span class="nav__toggle-line" aria-hidden="true"></span>
                 <span class="nav__toggle-line" aria-hidden="true"></span>

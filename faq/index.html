@@ -1,264 +1,326 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es-AR">
-<head>
-    <script>
-        // Prevent flash of wrong theme - runs before CSS loads
-        (function() {
-            var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            document.documentElement.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
-        })();
-    </script>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Preguntas Frecuentes: Consejos sobre Seguros | OnSeguros</title>
-    <meta name="title" content="Preguntas Frecuentes: Consejos sobre Seguros | OnSeguros">
-    <meta name="description" content="Preguntas frecuentes sobre seguros integrales, ART y agrícolas. Dudas sobre coberturas, cotizaciones y siniestros - OnSeguros Argentina.">
-    <meta name="keywords" content="preguntas frecuentes seguros, FAQ seguros Argentina, dudas ART, seguros integrales hogar comercio, consultas seguros vehículos, cotización seguros, siniestros seguros, OnSeguros FAQ">
-    <meta name="author" content="Mariano Villanueva - OnSeguros">
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-    <link rel="canonical" href="https://www.onseguros.net/faq/">
+    <head>
+        <script>
+            // Prevent flash of wrong theme - runs before CSS loads
+            (function () {
+                var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
+            })();
+        </script>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Preguntas Frecuentes: Consejos sobre Seguros | OnSeguros</title>
+        <meta name="title" content="Preguntas Frecuentes: Consejos sobre Seguros | OnSeguros" />
+        <meta
+            name="description"
+            content="Preguntas frecuentes sobre seguros integrales, ART y agrícolas. Dudas sobre coberturas, cotizaciones y siniestros - OnSeguros Argentina."
+        />
+        <meta
+            name="keywords"
+            content="preguntas frecuentes seguros, FAQ seguros Argentina, dudas ART, seguros integrales hogar comercio, consultas seguros vehículos, cotización seguros, siniestros seguros, OnSeguros FAQ"
+        />
+        <meta name="author" content="Mariano Villanueva - OnSeguros" />
+        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+        <link rel="canonical" href="https://www.onseguros.net/faq/" />
 
-    <!-- Favicon -->
-    <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
-    <link rel="alternate icon" href="../assets/icons/favicon.png" type="image/png">
-    <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+        <!-- Favicon -->
+        <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml" />
+        <link rel="alternate icon" href="../assets/icons/favicon.png" type="image/png" />
+        <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" />
 
-    
-    <!-- Open Graph Meta Tags -->
-    <meta property="og:locale" content="es_AR">
-    <meta property="og:site_name" content="OnSeguros">
-    <meta property="og:title" content="Preguntas Frecuentes: Consejos sobre Seguros | OnSeguros">
-    <meta property="og:description" content="Respondemos tus preguntas sobre seguros integrales, ART, seguros agrícolas y de vehículos. Información sobre coberturas, cotizaciones y gestión de siniestros.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://www.onseguros.net/faq/">
-    <meta property="og:image" content="https://www.onseguros.net/assets/og-image.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Preguntas Frecuentes - OnSeguros">
-    
-    <!-- Twitter Card Meta Tags -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Preguntas Frecuentes: Consejos sobre Seguros | OnSeguros">
-    <meta name="twitter:description" content="Respondemos tus preguntas sobre seguros integrales, ART, seguros agrícolas y de vehículos.">
-    <meta name="twitter:image" content="https://www.onseguros.net/assets/og-image.png">
-    <meta name="twitter:image:alt" content="Preguntas Frecuentes - OnSeguros">
-    
-    <!-- Preload critical resources -->
-    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+        <!-- Open Graph Meta Tags -->
+        <meta property="og:locale" content="es_AR" />
+        <meta property="og:site_name" content="OnSeguros" />
+        <meta property="og:title" content="Preguntas Frecuentes: Consejos sobre Seguros | OnSeguros" />
+        <meta
+            property="og:description"
+            content="Respondemos tus preguntas sobre seguros integrales, ART, seguros agrícolas y de vehículos. Información sobre coberturas, cotizaciones y gestión de siniestros."
+        />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://www.onseguros.net/faq/" />
+        <meta property="og:image" content="https://www.onseguros.net/assets/og-image.png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Preguntas Frecuentes - OnSeguros" />
 
-    <!-- Stylesheets -->
-    <!-- Content comes from Supabase: open the connection while config.json loads -->
-    <link rel="preconnect" href="https://tgokvwuiiglioegxgcpu.supabase.co" crossorigin>
-    <link rel="stylesheet" href="../assets/css/style.css?v=17">
-    <link rel="stylesheet" href="../components/accordion.css?v=2">
-    <link rel="stylesheet" href="faq.css?v=8">
-    
-    <!-- Breadcrumb Structured Data -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
+        <!-- Twitter Card Meta Tags -->
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Preguntas Frecuentes: Consejos sobre Seguros | OnSeguros" />
+        <meta
+            name="twitter:description"
+            content="Respondemos tus preguntas sobre seguros integrales, ART, seguros agrícolas y de vehículos."
+        />
+        <meta name="twitter:image" content="https://www.onseguros.net/assets/og-image.png" />
+        <meta name="twitter:image:alt" content="Preguntas Frecuentes - OnSeguros" />
+
+        <!-- Preload critical resources -->
+        <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+        <!-- Stylesheets -->
+        <!-- Content comes from Supabase: open the connection while config.json loads -->
+        <link rel="preconnect" href="https://tgokvwuiiglioegxgcpu.supabase.co" crossorigin />
+        <link rel="stylesheet" href="../assets/css/style.css?v=17" />
+        <link rel="stylesheet" href="../components/accordion.css?v=2" />
+        <link rel="stylesheet" href="faq.css?v=8" />
+
+        <!-- Breadcrumb Structured Data -->
+        <script type="application/ld+json">
             {
-                "@type": "ListItem",
-                "position": 1,
-                "name": "Inicio",
-                "item": "https://www.onseguros.net/"
-            },
-            {
-                "@type": "ListItem",
-                "position": 2,
-                "name": "Preguntas Frecuentes",
-                "item": "https://www.onseguros.net/faq/"
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Inicio",
+                        "item": "https://www.onseguros.net/"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Preguntas Frecuentes",
+                        "item": "https://www.onseguros.net/faq/"
+                    }
+                ]
             }
-        ]
-    }
-    </script>
+        </script>
 
-    <!-- WebPage Structured Data -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "WebPage",
-        "@id": "https://www.onseguros.net/faq/#webpage",
-        "name": "Preguntas Frecuentes sobre Seguros | OnSeguros",
-        "description": "Preguntas frecuentes sobre seguros integrales, ART y agrícolas. Dudas sobre coberturas, cotizaciones y siniestros - OnSeguros Argentina.",
-        "url": "https://www.onseguros.net/faq/",
-        "inLanguage": "es-AR",
-        "isPartOf": {
-            "@type": "WebSite",
-            "@id": "https://www.onseguros.net/#website",
-            "name": "OnSeguros",
-            "url": "https://www.onseguros.net/"
-        }
-    }
-    </script>
-
-    <!-- Static FAQPage schema (representative questions for crawlers) -->
-    <!-- Note: dynamic FAQPage schema with all questions is injected via faq.js -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "@id": "https://www.onseguros.net/faq/#faqpage",
-        "name": "Preguntas Frecuentes sobre Seguros | OnSeguros",
-        "url": "https://www.onseguros.net/faq/",
-        "mainEntity": [
+        <!-- WebPage Structured Data -->
+        <script type="application/ld+json">
             {
-                "@type": "Question",
-                "name": "¿Qué es un Productor Asesor de Seguros?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Es un profesional habilitado por la Superintendencia de Seguros de la Nación para brindar asesoramiento sobre seguros. Actúa como intermediario entre el asegurado y la compañía de seguros, ayudándote a elegir la cobertura más adecuada a tus necesidades y presupuesto."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "¿Cómo cotizo un seguro con OnSeguros?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Podés cotizar tu seguro de forma instantánea a través de nuestro Agente de IA Oni en onseguros.net/agente/, o contactando directamente a Mariano Villanueva por WhatsApp al +54 9 358 492 1111 o por email a mariano.pas@onseguros.net."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "¿Qué tipos de seguros ofrece OnSeguros?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "OnSeguros ofrece seguros patrimoniales (hogar, comercio, edificio), ART y Vida Colectivo para empresas, seguros agrícolas (granizo, incendio, heladas, resiembra) y seguros de vehículos (autos, motos, camionetas y vehículos comerciales). Trabajamos con aseguradoras líderes como Allianz, Sancor, Experta y Paraná."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "¿Cómo denuncio un siniestro?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Podés denunciar tu siniestro online completando el formulario en onseguros.net/siniestros/. También podés contactar directamente a Mariano Villanueva por WhatsApp al +54 9 358 492 1111 para atención urgente."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "¿Qué cubre un seguro agrícola?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Los seguros agrícolas de OnSeguros cubren granizo, incendio, resiembra y heladas para proteger tus cosechas. Las coberturas se adaptan a cada necesidad y tipo de cultivo, brindando protección integral para el productor agropecuario."
+                "@context": "https://schema.org",
+                "@type": "WebPage",
+                "@id": "https://www.onseguros.net/faq/#webpage",
+                "name": "Preguntas Frecuentes sobre Seguros | OnSeguros",
+                "description": "Preguntas frecuentes sobre seguros integrales, ART y agrícolas. Dudas sobre coberturas, cotizaciones y siniestros - OnSeguros Argentina.",
+                "url": "https://www.onseguros.net/faq/",
+                "inLanguage": "es-AR",
+                "isPartOf": {
+                    "@type": "WebSite",
+                    "@id": "https://www.onseguros.net/#website",
+                    "name": "OnSeguros",
+                    "url": "https://www.onseguros.net/"
                 }
             }
-        ]
-    }
-    </script>
-    <!-- Without JS the list never loads: drop the skeleton, show the contact rows -->
-    <noscript><style>#faq-list[aria-busy] { display: none; } .faq-contact { visibility: visible !important; }</style></noscript>
-</head>
-<body>
-    <!-- Header Component -->
-    <div id="header-placeholder"></div>
+        </script>
 
-    <!-- Main Content -->
-    <main class="faq-page" id="main-content">
-        <div class="faq-container">
-            <!-- Header -->
-            <header class="faq-header">
-                <h1 class="faq-header__title">Preguntas Frecuentes</h1>
-                <p class="faq-header__description">Encontrá respuestas a todas tus dudas sobre seguros integrales, ART, agrícolas y de vehículos.</p>
-            </header>
+        <!-- Static FAQPage schema (representative questions for crawlers) -->
+        <!-- Note: dynamic FAQPage schema with all questions is injected via faq.js -->
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "@id": "https://www.onseguros.net/faq/#faqpage",
+                "name": "Preguntas Frecuentes sobre Seguros | OnSeguros",
+                "url": "https://www.onseguros.net/faq/",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "¿Qué es un Productor Asesor de Seguros?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Es un profesional habilitado por la Superintendencia de Seguros de la Nación para brindar asesoramiento sobre seguros. Actúa como intermediario entre el asegurado y la compañía de seguros, ayudándote a elegir la cobertura más adecuada a tus necesidades y presupuesto."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "¿Cómo cotizo un seguro con OnSeguros?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Podés cotizar tu seguro de forma instantánea a través de nuestro Agente de IA Oni en onseguros.net/agente/, o contactando directamente a Mariano Villanueva por WhatsApp al +54 9 358 492 1111 o por email a mariano.pas@onseguros.net."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "¿Qué tipos de seguros ofrece OnSeguros?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "OnSeguros ofrece seguros patrimoniales (hogar, comercio, edificio), ART y Vida Colectivo para empresas, seguros agrícolas (granizo, incendio, heladas, resiembra) y seguros de vehículos (autos, motos, camionetas y vehículos comerciales). Trabajamos con aseguradoras líderes como Allianz, Sancor, Experta y Paraná."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "¿Cómo denuncio un siniestro?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Podés denunciar tu siniestro online completando el formulario en onseguros.net/siniestros/. También podés contactar directamente a Mariano Villanueva por WhatsApp al +54 9 358 492 1111 para atención urgente."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "¿Qué cubre un seguro agrícola?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Los seguros agrícolas de OnSeguros cubren granizo, incendio, resiembra y heladas para proteger tus cosechas. Las coberturas se adaptan a cada necesidad y tipo de cultivo, brindando protección integral para el productor agropecuario."
+                        }
+                    }
+                ]
+            }
+        </script>
+        <!-- Without JS the list never loads: drop the skeleton, show the contact rows -->
+        <noscript
+            ><style>
+                #faq-list[aria-busy] {
+                    display: none;
+                }
+                .faq-contact {
+                    visibility: visible !important;
+                }
+            </style></noscript
+        >
+    </head>
+    <body>
+        <!-- Header Component -->
+        <div id="header-placeholder"></div>
 
-            <div class="faq-layout">
-                <div class="faq-tools">
-                    <!-- Search Bar (inert while loading: faq.js lifts it) -->
-                    <div class="faq-search is-loading" inert>
-                        <img src="../assets/icons/search.svg" alt="">
-                        <input 
-                            type="search" 
-                            class="faq-search__input" 
-                            id="faq-search"
-                            placeholder="Buscar una pregunta..."
-                            aria-label="Buscar preguntas frecuentes">
+        <!-- Main Content -->
+        <main class="faq-page" id="main-content">
+            <div class="faq-container">
+                <!-- Header -->
+                <header class="faq-header">
+                    <h1 class="faq-header__title">Preguntas Frecuentes</h1>
+                    <p class="faq-header__description">
+                        Encontrá respuestas a todas tus dudas sobre seguros integrales, ART, agrícolas y de vehículos.
+                    </p>
+                </header>
+
+                <div class="faq-layout">
+                    <div class="faq-tools">
+                        <!-- Search Bar (inert while loading: faq.js lifts it) -->
+                        <div class="faq-search is-loading" inert>
+                            <img src="../assets/icons/search.svg" alt="" />
+                            <input
+                                type="search"
+                                class="faq-search__input"
+                                id="faq-search"
+                                placeholder="Buscar una pregunta..."
+                                aria-label="Buscar preguntas frecuentes"
+                            />
+                        </div>
+
+                        <!-- Category Filter Chips -->
+                        <div class="faq-categories is-loading" inert>
+                            <button class="faq-category-chip active" data-category="all">Todas</button>
+                            <button class="faq-category-chip category-general" data-category="general">General</button>
+                            <button class="faq-category-chip category-cobertura" data-category="cobertura">
+                                Coberturas
+                            </button>
+                            <button class="faq-category-chip category-cotizacion" data-category="cotizacion">
+                                Cotización
+                            </button>
+                            <button class="faq-category-chip category-art" data-category="art">ART</button>
+                            <button class="faq-category-chip category-siniestro" data-category="siniestro">
+                                Siniestros
+                            </button>
+                            <button class="faq-category-chip category-vehiculos" data-category="vehiculos">
+                                Vehículos
+                            </button>
+                        </div>
                     </div>
 
-                    <!-- Category Filter Chips -->
-                    <div class="faq-categories is-loading" inert>
-                        <button class="faq-category-chip active" data-category="all">
-                            Todas
-                        </button>
-                        <button class="faq-category-chip category-general" data-category="general">
-                            General
-                        </button>
-                        <button class="faq-category-chip category-cobertura" data-category="cobertura">
-                            Coberturas
-                        </button>
-                        <button class="faq-category-chip category-cotizacion" data-category="cotizacion">
-                            Cotización
-                        </button>
-                        <button class="faq-category-chip category-art" data-category="art">
-                            ART
-                        </button>
-                        <button class="faq-category-chip category-siniestro" data-category="siniestro">
-                            Siniestros
-                        </button>
-                        <button class="faq-category-chip category-vehiculos" data-category="vehiculos">
-                            Vehículos
-                        </button>
+                    <div class="faq-results">
+                        <!-- FAQ List -->
+                        <div class="faq-list accordion-list" id="faq-list" aria-busy="true">
+                            <!-- Skeleton: real accordion rows with .skeleton-line bars (faq.js replaces it) -->
+                            <div class="accordion-item" aria-hidden="true">
+                                <div class="accordion-question">
+                                    <span
+                                        ><span class="skeleton-line" style="--w: 78%"></span
+                                        ><span class="skeleton-line skeleton-line--m" style="--w: 55%"></span></span
+                                    ><img src="../assets/icons/chevron-down.svg" alt="" />
+                                </div>
+                            </div>
+                            <div class="accordion-item" aria-hidden="true">
+                                <div class="accordion-question">
+                                    <span
+                                        ><span class="skeleton-line" style="--w: 64%"></span
+                                        ><span class="skeleton-line skeleton-line--m" style="--w: 40%"></span></span
+                                    ><img src="../assets/icons/chevron-down.svg" alt="" />
+                                </div>
+                            </div>
+                            <div class="accordion-item" aria-hidden="true">
+                                <div class="accordion-question">
+                                    <span
+                                        ><span class="skeleton-line" style="--w: 70%"></span
+                                        ><span class="skeleton-line skeleton-line--m" style="--w: 48%"></span></span
+                                    ><img src="../assets/icons/chevron-down.svg" alt="" />
+                                </div>
+                            </div>
+                            <div class="accordion-item" aria-hidden="true">
+                                <div class="accordion-question">
+                                    <span><span class="skeleton-line" style="--w: 42%"></span></span
+                                    ><img src="../assets/icons/chevron-down.svg" alt="" />
+                                </div>
+                            </div>
+                            <div class="accordion-item" aria-hidden="true">
+                                <div class="accordion-question">
+                                    <span
+                                        ><span class="skeleton-line" style="--w: 82%"></span
+                                        ><span class="skeleton-line skeleton-line--m" style="--w: 35%"></span></span
+                                    ><img src="../assets/icons/chevron-down.svg" alt="" />
+                                </div>
+                            </div>
+                            <div class="accordion-item" aria-hidden="true">
+                                <div class="accordion-question">
+                                    <span
+                                        ><span class="skeleton-line" style="--w: 60%"></span
+                                        ><span class="skeleton-line skeleton-line--m" style="--w: 52%"></span></span
+                                    ><img src="../assets/icons/chevron-down.svg" alt="" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Empty State (shown when no FAQs) -->
+                        <div class="faq-empty" id="faq-empty" aria-live="polite"></div>
+
+                        <!-- No Results Message -->
+                        <div class="faq-no-results" id="no-results">
+                            <p>No se encontraron preguntas que coincidan con tu búsqueda.</p>
+                            <p>Probá con otras palabras, elegí otra categoría o contactanos directamente.</p>
+                        </div>
                     </div>
                 </div>
 
-                <div class="faq-results">
-                    <!-- FAQ List -->
-                    <div class="faq-list accordion-list" id="faq-list" aria-busy="true">
-                        <!-- Skeleton: real accordion rows with .skeleton-line bars (faq.js replaces it) -->
-                        <div class="accordion-item" aria-hidden="true"><div class="accordion-question"><span><span class="skeleton-line" style="--w: 78%"></span><span class="skeleton-line skeleton-line--m" style="--w: 55%"></span></span><img src="../assets/icons/chevron-down.svg" alt=""></div></div>
-                        <div class="accordion-item" aria-hidden="true"><div class="accordion-question"><span><span class="skeleton-line" style="--w: 64%"></span><span class="skeleton-line skeleton-line--m" style="--w: 40%"></span></span><img src="../assets/icons/chevron-down.svg" alt=""></div></div>
-                        <div class="accordion-item" aria-hidden="true"><div class="accordion-question"><span><span class="skeleton-line" style="--w: 70%"></span><span class="skeleton-line skeleton-line--m" style="--w: 48%"></span></span><img src="../assets/icons/chevron-down.svg" alt=""></div></div>
-                        <div class="accordion-item" aria-hidden="true"><div class="accordion-question"><span><span class="skeleton-line" style="--w: 42%"></span></span><img src="../assets/icons/chevron-down.svg" alt=""></div></div>
-                        <div class="accordion-item" aria-hidden="true"><div class="accordion-question"><span><span class="skeleton-line" style="--w: 82%"></span><span class="skeleton-line skeleton-line--m" style="--w: 35%"></span></span><img src="../assets/icons/chevron-down.svg" alt=""></div></div>
-                        <div class="accordion-item" aria-hidden="true"><div class="accordion-question"><span><span class="skeleton-line" style="--w: 60%"></span><span class="skeleton-line skeleton-line--m" style="--w: 52%"></span></span><img src="../assets/icons/chevron-down.svg" alt=""></div></div>
-                    </div>
+                <!-- Contact Cards -->
+                <div class="faq-contact">
+                    <a href="mailto:mariano.pas@onseguros.net" class="faq-contact-card">
+                        <div class="faq-contact-card__icon">
+                            <img src="../assets/icons/mail.svg" alt="" />
+                        </div>
+                        <h2 class="faq-contact-card__title">Enviar Email</h2>
+                        <p class="faq-contact-card__description">
+                            ¿Tenés preguntas o necesitas ayuda? Contactanos por email y te responderemos pronto.
+                        </p>
+                    </a>
 
-                    <!-- Empty State (shown when no FAQs) -->
-                    <div class="faq-empty" id="faq-empty" aria-live="polite"></div>
-
-                    <!-- No Results Message -->
-                    <div class="faq-no-results" id="no-results">
-                        <p>No se encontraron preguntas que coincidan con tu búsqueda.</p>
-                        <p>Probá con otras palabras, elegí otra categoría o contactanos directamente.</p>
-                    </div>
+                    <a
+                        href="https://wa.me/543584921111"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="faq-contact-card"
+                    >
+                        <div class="faq-contact-card__icon">
+                            <img src="../assets/icons/whatsapp.svg" alt="" />
+                        </div>
+                        <h2 class="faq-contact-card__title">WhatsApp</h2>
+                        <p class="faq-contact-card__description">
+                            ¿Necesitás ayuda o tenés consultas? Hablemos por WhatsApp, estamos para ayudarte.
+                        </p>
+                    </a>
                 </div>
             </div>
+        </main>
 
-            <!-- Contact Cards -->
-            <div class="faq-contact">
-                <a href="mailto:mariano.pas@onseguros.net" class="faq-contact-card">
-                    <div class="faq-contact-card__icon">
-                        <img src="../assets/icons/mail.svg" alt="">
-                    </div>
-                    <h2 class="faq-contact-card__title">Enviar Email</h2>
-                    <p class="faq-contact-card__description">
-                        ¿Tenés preguntas o necesitas ayuda? Contactanos por email y te responderemos pronto.
-                    </p>
-                </a>
+        <!-- Footer Component -->
+        <div id="footer-placeholder"></div>
 
-                <a href="https://wa.me/543584921111" target="_blank" rel="noopener noreferrer" class="faq-contact-card">
-                    <div class="faq-contact-card__icon">
-                        <img src="../assets/icons/whatsapp.svg" alt="">
-                    </div>
-                    <h2 class="faq-contact-card__title">WhatsApp</h2>
-                    <p class="faq-contact-card__description">
-                        ¿Necesitás ayuda o tenés consultas? Hablemos por WhatsApp, estamos para ayudarte.
-                    </p>
-                </a>
-            </div>
-        </div>
-    </main>
-
-    <!-- Footer Component -->
-    <div id="footer-placeholder"></div>
-
-    <!-- Scripts -->
-    <script src="../assets/js/env-config.js?v=3"></script>
-    <script src="../components/component-loader.js?v=9"></script>
-    <script src="../components/accordion.js"></script>
-    <script src="../assets/js/script.js?v=4"></script>
-    <script src="faq.js?v=6"></script>
-</body>
+        <!-- Scripts -->
+        <script src="../assets/js/env-config.js?v=3"></script>
+        <script src="../components/component-loader.js?v=9"></script>
+        <script src="../components/accordion.js"></script>
+        <script src="../assets/js/script.js?v=4"></script>
+        <script src="faq.js?v=6"></script>
+    </body>
 </html>

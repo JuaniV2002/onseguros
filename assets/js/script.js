@@ -15,16 +15,16 @@ class ThemeToggle {
         this.sunIcon = document.querySelector('.theme-toggle__icon--sun');
         this.moonIcon = document.querySelector('.theme-toggle__icon--moon');
         this.storageKey = 'onseguros-theme';
-        
+
         if (!this.toggle) return;
-        
+
         this.init();
     }
 
     init() {
         // Always use system preference
         const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        
+
         if (systemPrefersDark) {
             this.enableDarkMode(false); // false = don't save to localStorage
         } else {
@@ -57,10 +57,10 @@ class ThemeToggle {
             localStorage.setItem(this.storageKey, 'dark');
         }
         this.updateIcons(true);
-        
+
         // Update header background
         this.updateNavigationHeader();
-        
+
         // Announce to screen readers
         this.announceThemeChange('Modo oscuro activado');
     }
@@ -72,10 +72,10 @@ class ThemeToggle {
             localStorage.setItem(this.storageKey, 'light');
         }
         this.updateIcons(false);
-        
+
         // Update header background
         this.updateNavigationHeader();
-        
+
         // Announce to screen readers
         this.announceThemeChange('Modo claro activado');
     }
@@ -107,7 +107,7 @@ class ThemeToggle {
         announcement.className = 'sr-only';
         announcement.textContent = message;
         document.body.appendChild(announcement);
-        
+
         setTimeout(() => {
             document.body.removeChild(announcement);
         }, 1000);
@@ -138,13 +138,13 @@ const Utils = {
     // Throttle function for scroll events
     throttle(func, limit) {
         let inThrottle;
-        return function() {
+        return function () {
             const args = arguments;
             const context = this;
             if (!inThrottle) {
                 func.apply(context, args);
                 inThrottle = true;
-                setTimeout(() => inThrottle = false, limit);
+                setTimeout(() => (inThrottle = false), limit);
             }
         };
     },
@@ -153,18 +153,18 @@ const Utils = {
     observeElements(elements, callback, options = {}) {
         const defaultOptions = {
             threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
+            rootMargin: '0px 0px -50px 0px',
         };
 
         const observer = new IntersectionObserver(callback, { ...defaultOptions, ...options });
-        elements.forEach(element => observer.observe(element));
+        elements.forEach((element) => observer.observe(element));
         return observer;
     },
 
     // Focus trap for modals and mobile menu
     trapFocus(element) {
         const focusableElements = element.querySelectorAll(
-            'a[href], button, textarea, input[type="text"], input[type="radio"], input[type="checkbox"], select'
+            'a[href], button, textarea, input[type="text"], input[type="radio"], input[type="checkbox"], select',
         );
         const firstElement = focusableElements[0];
         const lastElement = focusableElements[focusableElements.length - 1];
@@ -192,7 +192,7 @@ const Utils = {
         if (!targetElement) return;
 
         const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        
+
         if (prefersReducedMotion) {
             targetElement.scrollIntoView();
             return;
@@ -213,13 +213,13 @@ const Utils = {
 
         function ease(t, b, c, d) {
             t /= d / 2;
-            if (t < 1) return c / 2 * t * t + b;
+            if (t < 1) return (c / 2) * t * t + b;
             t--;
-            return -c / 2 * (t * (t - 2) - 1) + b;
+            return (-c / 2) * (t * (t - 2) - 1) + b;
         }
 
         requestAnimationFrame(animation);
-    }
+    },
 };
 
 // ==========================================================================
@@ -233,7 +233,7 @@ class Navigation {
         this.navMenu = document.querySelector('.nav__menu');
         this.navLinks = document.querySelectorAll('.nav__link');
         this.header = document.querySelector('.header');
-        
+
         this.isMenuOpen = false;
         this.lastScrollY = window.scrollY;
 
@@ -253,15 +253,21 @@ class Navigation {
         }
 
         // Smooth scroll for navigation links
-        this.navLinks.forEach(link => {
+        this.navLinks.forEach((link) => {
             link.addEventListener('click', (e) => this.handleNavClick(e));
         });
 
         // Scroll behavior
-        window.addEventListener('scroll', Utils.throttle(() => this.handleScroll(), 100));
+        window.addEventListener(
+            'scroll',
+            Utils.throttle(() => this.handleScroll(), 100),
+        );
 
         // Close mobile menu on window resize
-        window.addEventListener('resize', Utils.debounce(() => this.handleResize(), 250));
+        window.addEventListener(
+            'resize',
+            Utils.debounce(() => this.handleResize(), 250),
+        );
 
         // Close mobile menu on escape key
         document.addEventListener('keydown', (e) => {
@@ -273,23 +279,23 @@ class Navigation {
 
     updateHeaderBackground() {
         const currentScrollY = window.scrollY;
-        
+
         this.header.classList.toggle('header--scrolled', currentScrollY > 50);
     }
 
     toggleMobileMenu() {
         this.isMenuOpen = !this.isMenuOpen;
-        
+
         this.navToggle.setAttribute('aria-expanded', this.isMenuOpen);
         this.navMenu.setAttribute('aria-expanded', this.isMenuOpen);
-        
+
         // Toggle hamburger to X animation
         if (this.isMenuOpen) {
             this.navToggle.classList.add('nav__toggle--active');
         } else {
             this.navToggle.classList.remove('nav__toggle--active');
         }
-        
+
         if (this.isMenuOpen) {
             this.openMobileMenu();
         } else {
@@ -302,14 +308,14 @@ class Navigation {
         // Force reflow
         this.navMenu.offsetHeight;
         this.navMenu.setAttribute('aria-expanded', 'true');
-        
+
         // Trap focus in mobile menu
         Utils.trapFocus(this.navMenu);
-        
+
         // Focus first menu item
         const firstLink = this.navMenu.querySelector('.nav__link');
         if (firstLink) firstLink.focus();
-        
+
         // Prevent body scroll
         document.body.style.overflow = 'hidden';
     }
@@ -318,29 +324,29 @@ class Navigation {
         this.isMenuOpen = false;
         this.navToggle.setAttribute('aria-expanded', 'false');
         this.navMenu.setAttribute('aria-expanded', 'false');
-        
+
         // Remove X animation class
         this.navToggle.classList.remove('nav__toggle--active');
-        
+
         // Restore body scroll
         document.body.style.overflow = '';
-        
+
         // Return focus to toggle button
         this.navToggle.focus();
     }
 
     handleNavClick(e) {
         const href = e.target.getAttribute('href');
-        
+
         if (href && href.startsWith('#')) {
             e.preventDefault();
             Utils.smoothScroll(href);
-            
+
             // Close mobile menu if open
             if (this.isMenuOpen) {
                 this.closeMobileMenu();
             }
-            
+
             // Update URL without triggering scroll
             history.pushState(null, null, href);
         }
@@ -392,7 +398,7 @@ class NewsletterFormValidator {
 
     init() {
         this.form.addEventListener('submit', (e) => this.handleSubmit(e));
-        
+
         // Real-time validation
         if (this.emailField) {
             // Live checks skip an email that was just submitted, so a fast
@@ -448,7 +454,7 @@ class NewsletterFormValidator {
         if (this.successElement) {
             this.successElement.textContent = '✓ ¡Gracias! Te has suscrito al newsletter exitosamente.';
             this.successElement.style.display = 'block';
-            
+
             setTimeout(() => {
                 this.successElement.style.display = 'none';
             }, 3000);
@@ -491,14 +497,14 @@ class NewsletterFormValidator {
             const response = await fetch(`${SUPABASE_URL}/rest/v1/subscribers`, {
                 method: 'POST',
                 headers: {
-                    'apikey': SUPABASE_ANON_KEY,
-                    'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+                    apikey: SUPABASE_ANON_KEY,
+                    Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
                     'Content-Type': 'application/json',
-                    'Prefer': 'return=minimal'
+                    Prefer: 'return=minimal',
                 },
                 // Only email: anon may insert just that column (subscribed_at and
                 // confirmed come from column defaults).
-                body: JSON.stringify([{ email: email }])
+                body: JSON.stringify([{ email: email }]),
             });
 
             if (!response.ok) {
@@ -510,12 +516,11 @@ class NewsletterFormValidator {
             }
 
             this.showSuccess();
-            
+
             // Reset form
             setTimeout(() => {
                 this.form.reset();
             }, 1000);
-            
         } catch (error) {
             console.error('Newsletter subscription error:', error);
             this.showError('Hubo un error al suscribirte. Por favor intenta nuevamente.');
@@ -540,10 +545,10 @@ class ScrollAnimations {
     init() {
         // Check if user prefers reduced motion
         const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        
+
         if (prefersReducedMotion) {
             // Make all elements visible immediately
-            this.animatedElements.forEach(element => {
+            this.animatedElements.forEach((element) => {
                 element.style.opacity = '1';
                 element.style.transform = 'none';
             });
@@ -555,13 +560,13 @@ class ScrollAnimations {
 
     setupAnimations() {
         // Add initial state
-        this.animatedElements.forEach(element => {
+        this.animatedElements.forEach((element) => {
             element.classList.add('animate-on-scroll');
         });
 
         // Observe elements
         Utils.observeElements(this.animatedElements, (entries) => {
-            entries.forEach(entry => {
+            entries.forEach((entry) => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('is-visible');
                 }
@@ -589,11 +594,11 @@ class AccessibilityEnhancements {
     setupKeyboardNavigation() {
         // Enhanced keyboard navigation for cards
         const interactiveCards = document.querySelectorAll('.service-card, .testimonial-card');
-        
-        interactiveCards.forEach(card => {
+
+        interactiveCards.forEach((card) => {
             card.setAttribute('tabindex', '0');
             card.setAttribute('role', 'article');
-            
+
             card.addEventListener('keydown', (e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                     const link = card.querySelector('a');
@@ -633,16 +638,20 @@ class AccessibilityEnhancements {
 
         // Announce page sections as they come into view
         const sections = document.querySelectorAll('section[id]');
-        Utils.observeElements(sections, (entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const sectionTitle = entry.target.querySelector('h2');
-                    if (sectionTitle) {
-                        liveRegion.textContent = `Now viewing: ${sectionTitle.textContent}`;
+        Utils.observeElements(
+            sections,
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        const sectionTitle = entry.target.querySelector('h2');
+                        if (sectionTitle) {
+                            liveRegion.textContent = `Now viewing: ${sectionTitle.textContent}`;
+                        }
                     }
-                }
-            });
-        }, { threshold: 0.5 });
+                });
+            },
+            { threshold: 0.5 },
+        );
     }
 
     setupColorContrastToggle() {
@@ -660,7 +669,7 @@ class AccessibilityEnhancements {
         toggleButton.style.borderRadius = '4px';
         toggleButton.style.fontSize = '12px';
         toggleButton.style.display = 'none';
-        
+
         // Only show for users who might need it
         const mediaQuery = window.matchMedia('(prefers-contrast: high)');
         if (mediaQuery.matches) {
@@ -696,7 +705,7 @@ class LazyLoader {
 
     setupIntersectionObserver() {
         const imageObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
+            entries.forEach((entry) => {
                 if (entry.isIntersecting) {
                     this.loadImage(entry.target);
                     imageObserver.unobserve(entry.target);
@@ -704,7 +713,7 @@ class LazyLoader {
             });
         });
 
-        this.images.forEach(img => imageObserver.observe(img));
+        this.images.forEach((img) => imageObserver.observe(img));
     }
 
     loadImage(img) {
@@ -714,7 +723,7 @@ class LazyLoader {
     }
 
     loadAllImages() {
-        this.images.forEach(img => this.loadImage(img));
+        this.images.forEach((img) => this.loadImage(img));
     }
 }
 
@@ -786,7 +795,6 @@ class SecureGuardApp {
 
             // Set up error boundaries
             this.setupErrorHandling();
-
         } catch (error) {
             console.error('Error initializing components:', error);
         }
@@ -821,6 +829,6 @@ if (typeof module !== 'undefined' && module.exports) {
         FormValidator,
         ScrollAnimations,
         AccessibilityEnhancements,
-        SecureGuardApp
+        SecureGuardApp,
     };
 }

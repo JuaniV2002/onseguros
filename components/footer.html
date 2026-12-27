@@ -30,7 +30,9 @@
         border: 1px solid var(--float-border);
         border-radius: var(--radius-xl);
         box-shadow: var(--float-shadow);
-        transition: background-color var(--transition-normal), border-color var(--transition-normal);
+        transition:
+            background-color var(--transition-normal),
+            border-color var(--transition-normal);
     }
 
     /* Phones: no room for the wordmark, it just reads as clutter */
@@ -75,7 +77,7 @@
        is pure decoration (exempt from contrast rules), and keeping it out of
        the text layer stops contrast checkers flagging it. */
     .footer__watermark::after {
-        content: "Seguros";
+        content: 'Seguros';
     }
 
     /* "On" tinted toward the logo blue, as in the real wordmark */
@@ -84,7 +86,7 @@
     }
 
     .footer__watermark-on::before {
-        content: "On";
+        content: 'On';
     }
 
     .footer__content {
@@ -245,7 +247,8 @@
     .footer__safety-icon {
         width: 20px;
         height: 20px;
-        filter: brightness(0) saturate(100%) invert(46%) sepia(88%) saturate(2618%) hue-rotate(207deg) brightness(99%) contrast(93%);
+        filter: brightness(0) saturate(100%) invert(46%) sepia(88%) saturate(2618%) hue-rotate(207deg) brightness(99%)
+            contrast(93%);
     }
 
     .footer__legal-links {
@@ -286,7 +289,7 @@
         filter: brightness(0) saturate(100%) invert(50%) sepia(0%) saturate(0%) hue-rotate(0deg);
     }
 
-    [data-theme="dark"] .theme-toggle__icons img {
+    [data-theme='dark'] .theme-toggle__icons img {
         filter: brightness(0) saturate(100%) invert(70%) sepia(0%) saturate(0%) hue-rotate(0deg);
     }
 
@@ -345,7 +348,7 @@
 
     .theme-toggle__slider:before {
         position: absolute;
-        content: "";
+        content: '';
         height: 20px;
         width: 20px;
         left: 2px;
@@ -355,26 +358,26 @@
         border-radius: var(--radius-full);
     }
 
-    .theme-toggle__switch input:checked+.theme-toggle__slider:before {
+    .theme-toggle__switch input:checked + .theme-toggle__slider:before {
         transform: translateX(24px);
     }
 
-    .theme-toggle__switch input:focus-visible+.theme-toggle__slider {
+    .theme-toggle__switch input:focus-visible + .theme-toggle__slider {
         outline: 2px solid var(--focus-ring);
         outline-offset: 2px;
     }
 
     /* Dark theme overrides */
-    [data-theme="dark"] .theme-toggle__switch {
+    [data-theme='dark'] .theme-toggle__switch {
         background-color: #6b6b6b;
         border-color: #5a5a5a;
     }
 
-    [data-theme="dark"] .theme-toggle__switch:hover {
+    [data-theme='dark'] .theme-toggle__switch:hover {
         background-color: #7a7a7a;
     }
 
-    [data-theme="dark"] .theme-toggle__slider:before {
+    [data-theme='dark'] .theme-toggle__slider:before {
         background-color: #ffffff;
     }
 
@@ -419,10 +422,20 @@
                     </p>
                     <div class="footer__safety">
                         <div class="footer__safety-icons">
-                            <img src="/assets/icons/helmet.svg" alt="Casco" class="footer__safety-icon" width="20"
-                                height="20">
-                            <img src="/assets/icons/seatbelt.svg" alt="Cinturón de seguridad"
-                                class="footer__safety-icon" width="20" height="20">
+                            <img
+                                src="/assets/icons/helmet.svg"
+                                alt="Casco"
+                                class="footer__safety-icon"
+                                width="20"
+                                height="20"
+                            />
+                            <img
+                                src="/assets/icons/seatbelt.svg"
+                                alt="Cinturón de seguridad"
+                                class="footer__safety-icon"
+                                width="20"
+                                height="20"
+                            />
                         </div>
                         <span>Usalos siempre</span>
                     </div>
@@ -451,8 +464,15 @@
             <nav class="footer__section" aria-labelledby="footer-support-heading">
                 <h2 id="footer-support-heading" class="footer__title">Soporte</h2>
                 <ul class="footer__links">
-                    <li><a href="https://wa.me/543584921111" target="_blank" rel="noopener noreferrer"
-                            class="footer__link">WhatsApp</a></li>
+                    <li>
+                        <a
+                            href="https://wa.me/543584921111"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="footer__link"
+                            >WhatsApp</a
+                        >
+                    </li>
                     <li><a href="/blog/" class="footer__link">Blog</a></li>
                     <li><a href="/faq/" class="footer__link">Preguntas Frecuentes</a></li>
                     <li><a href="/siniestros/" class="footer__link">Reportar Siniestro</a></li>
@@ -469,21 +489,22 @@
                 <div class="theme-toggle" role="group" aria-label="Selector de tema">
                     <span class="theme-toggle__label" id="theme-label">Tema:</span>
                     <div class="theme-toggle__icons" aria-hidden="true">
-                        <img src="/assets/icons/sun.svg" width="15" height="15" alt="sun icon">
+                        <img src="/assets/icons/sun.svg" width="15" height="15" alt="sun icon" />
                     </div>
                     <label class="theme-toggle__switch">
-                        <input type="checkbox" id="theme-toggle-checkbox" aria-labelledby="theme-label">
+                        <input type="checkbox" id="theme-toggle-checkbox" aria-labelledby="theme-label" />
                         <span class="theme-toggle__slider" aria-hidden="true"></span>
                     </label>
                     <div class="theme-toggle__icons" aria-hidden="true">
-                        <img src="/assets/icons/moon.svg" width="15" height="15" alt="moon icon">
+                        <img src="/assets/icons/moon.svg" width="15" height="15" alt="moon icon" />
                     </div>
                 </div>
             </div>
             <div class="footer__copyright">
                 <p>&copy; 2026 OnSeguros. Todos los derechos reservados.</p>
                 <p class="footer__credit">
-                    Diseñado y desarrollado por <a href="https://juani.me" target="_blank" rel="noopener noreferrer">Juani Villanueva</a>
+                    Diseñado y desarrollado por
+                    <a href="https://juani.me" target="_blank" rel="noopener noreferrer">Juani Villanueva</a>
                 </p>
             </div>
         </div>
@@ -491,9 +512,13 @@
 </footer>
 
 <!-- WhatsApp Floating Button -->
-<a href="https://wa.me/543584921111" target="_blank" rel="noopener noreferrer"
-   class="whatsapp-fab"
-   aria-label="Hablanos por WhatsApp">
-    <img src="/assets/icons/whatsapp.svg" width="28" height="28" alt="" aria-hidden="true">
+<a
+    href="https://wa.me/543584921111"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="whatsapp-fab"
+    aria-label="Hablanos por WhatsApp"
+>
+    <img src="/assets/icons/whatsapp.svg" width="28" height="28" alt="" aria-hidden="true" />
     <span class="whatsapp-fab__tooltip">Hablanos por WhatsApp</span>
 </a>

@@ -11,28 +11,28 @@ function updateBreadcrumbSchema(post) {
     const breadcrumbSchema = document.getElementById('breadcrumb-schema');
     if (breadcrumbSchema) {
         const schemaData = {
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            "itemListElement": [
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
                 {
-                    "@type": "ListItem",
-                    "position": 1,
-                    "name": "Inicio",
-                    "item": "https://www.onseguros.net/"
+                    '@type': 'ListItem',
+                    position: 1,
+                    name: 'Inicio',
+                    item: 'https://www.onseguros.net/',
                 },
                 {
-                    "@type": "ListItem",
-                    "position": 2,
-                    "name": "Blog",
-                    "item": "https://www.onseguros.net/blog/"
+                    '@type': 'ListItem',
+                    position: 2,
+                    name: 'Blog',
+                    item: 'https://www.onseguros.net/blog/',
                 },
                 {
-                    "@type": "ListItem",
-                    "position": 3,
-                    "name": post.title,
-                    "item": `https://www.onseguros.net/blog/post.html?slug=${post.slug}`
-                }
-            ]
+                    '@type': 'ListItem',
+                    position: 3,
+                    name: post.title,
+                    item: `https://www.onseguros.net/blog/post.html?slug=${post.slug}`,
+                },
+            ],
         };
         breadcrumbSchema.textContent = JSON.stringify(schemaData, null, 2);
     }
@@ -43,7 +43,6 @@ function updateBreadcrumbSchema(post) {
  * @param {Object} post - The blog post object
  */
 function generateBlogPostStructuredData(post) {
-    
     if (!post || !post.title) {
         return;
     }
@@ -59,31 +58,31 @@ function generateBlogPostStructuredData(post) {
     // per-post images are introduced.
     const ogImageUrl = post.og_image_url || 'https://www.onseguros.net/assets/og-image.png';
     const blogSchema = {
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        "headline": post.title,
-        "description": post.description,
-        "image": [ogImageUrl],
-        "datePublished": post.publish_date,
-        "dateModified": post.updated_at || post.publish_date,
-        "author": {
-            "@type": "Person",
-            "name": "Mariano Villanueva",
-            "url": "https://www.onseguros.net/"
+        '@context': 'https://schema.org',
+        '@type': 'BlogPosting',
+        headline: post.title,
+        description: post.description,
+        image: [ogImageUrl],
+        datePublished: post.publish_date,
+        dateModified: post.updated_at || post.publish_date,
+        author: {
+            '@type': 'Person',
+            name: 'Mariano Villanueva',
+            url: 'https://www.onseguros.net/',
         },
-        "publisher": {
-            "@type": "Organization",
-            "name": "OnSeguros",
-            "url": "https://www.onseguros.net/",
-            "logo": {
-                "@type": "ImageObject",
-                "url": "https://www.onseguros.net/assets/logo.svg"
-            }
+        publisher: {
+            '@type': 'Organization',
+            name: 'OnSeguros',
+            url: 'https://www.onseguros.net/',
+            logo: {
+                '@type': 'ImageObject',
+                url: 'https://www.onseguros.net/assets/logo.svg',
+            },
         },
-        "mainEntityOfPage": {
-            "@type": "WebPage",
-            "@id": `https://www.onseguros.net/blog/post.html?slug=${post.slug}`
-        }
+        mainEntityOfPage: {
+            '@type': 'WebPage',
+            '@id': `https://www.onseguros.net/blog/post.html?slug=${post.slug}`,
+        },
     };
 
     // Create script element
@@ -94,7 +93,6 @@ function generateBlogPostStructuredData(post) {
 
     // Inject into head at the end
     document.head.appendChild(script);
-    
 }
 
 class Blog {
@@ -217,7 +215,7 @@ class Blog {
         try {
             const cacheObject = {
                 data,
-                timestamp: Date.now()
+                timestamp: Date.now(),
             };
             sessionStorage.setItem(key, JSON.stringify(cacheObject));
         } catch (error) {
@@ -244,7 +242,7 @@ class Blog {
         }
 
         // Filter posts by title and description
-        const filteredPosts = this.posts.filter(post => {
+        const filteredPosts = this.posts.filter((post) => {
             const titleMatch = post.title.toLowerCase().includes(searchTerm);
             const descriptionMatch = post.description.toLowerCase().includes(searchTerm);
             return titleMatch || descriptionMatch;
@@ -295,7 +293,11 @@ class Blog {
      * @param {boolean} isNewest - Whether this is the newest post
      */
     createPostCard(post, isNewest = false) {
-        const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+        const esc = (value) =>
+            String(value ?? '').replace(
+                /[&<>"']/g,
+                (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
+            );
         const formattedDate = this.formatDate(post.publish_date);
         const postUrl = `/blog/post.html?slug=${encodeURIComponent(post.slug)}`;
         const badgeHtml = isNewest ? '<span class="blog-card__badge" aria-label="Artículo nuevo">¡Nuevo!</span>' : '';
@@ -396,7 +398,6 @@ class Blog {
 
             // Render the post with content from the database
             this.renderPost(post, post.content);
-
         } catch (error) {
             console.error('Error loading post:', error);
             this.showPostNotFound();
@@ -415,7 +416,7 @@ class Blog {
         // Update page title and meta tags
         document.title = `${post.title} | Blog OnSeguros`;
         this.updateMetaTags(post);
-        
+
         // Generate JSON-LD structured data
         if (typeof generateBlogPostStructuredData === 'function') {
             generateBlogPostStructuredData(post);
@@ -453,7 +454,7 @@ class Blog {
                 breaks: true,
                 gfm: true,
                 headerIds: true,
-                mangle: false
+                mangle: false,
             });
 
             postContent.innerHTML = DOMPurify.sanitize(marked.parse(markdownContent));
@@ -535,11 +536,11 @@ class Blog {
         // Handle both "YYYY-MM-DD" and full ISO format
         const [year, month, day] = dateString.split('T')[0].split('-').map(Number);
         const date = new Date(year, month - 1, day); // month is 0-indexed in Date constructor
-        
+
         return date.toLocaleDateString('es-AR', {
             year: 'numeric',
             month: 'long',
-            day: 'numeric'
+            day: 'numeric',
         });
     }
 
@@ -552,7 +553,7 @@ class Blog {
         const updateProgress = () => {
             const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
             const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-            const scrollPercent = (scrollHeight > 0) ? (scrollTop / scrollHeight) * 100 : 0;
+            const scrollPercent = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
 
             this.progressBar.style.width = `${scrollPercent}%`;
         };
@@ -566,9 +567,11 @@ class Blog {
 // Initialize blog when DOM is ready
 // Start even if config.json fails: the fetch errors then land on the empty /
 // not-found state instead of leaving the skeleton up forever
-const startBlog = () => window.envConfig.load()
-    .catch(error => console.error('Error loading config:', error))
-    .then(() => new Blog());
+const startBlog = () =>
+    window.envConfig
+        .load()
+        .catch((error) => console.error('Error loading config:', error))
+        .then(() => new Blog());
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', startBlog);
 } else {

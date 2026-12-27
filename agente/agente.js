@@ -38,8 +38,7 @@ async function init() {
 
     // Welcome message — no API call needed
     appendAgentMessage(
-        '¡Hola! Soy **Oni**, tu Agente de IA de OnSeguros 👋\n\n' +
-        '¿Qué tipo de seguro necesitás cotizar hoy?'
+        '¡Hola! Soy **Oni**, tu Agente de IA de OnSeguros 👋\n\n' + '¿Qué tipo de seguro necesitás cotizar hoy?',
     );
 }
 
@@ -106,7 +105,9 @@ async function handleUserMessage(text) {
  */
 async function fetchAgentReply() {
     if (!apiBaseUrl) {
-        appendAgentMessage('Lo siento, el servicio no está disponible en este momento. Por favor, [contactanos directamente](/#cotizacion).');
+        appendAgentMessage(
+            'Lo siento, el servicio no está disponible en este momento. Por favor, [contactanos directamente](/#cotizacion).',
+        );
         return;
     }
 
@@ -117,8 +118,8 @@ async function fetchAgentReply() {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
-                'apikey': window.envConfig.get('SUPABASE_ANON_KEY') || '',
-                'Authorization': `Bearer ${window.envConfig.get('SUPABASE_ANON_KEY') || ''}`,
+                apikey: window.envConfig.get('SUPABASE_ANON_KEY') || '',
+                Authorization: `Bearer ${window.envConfig.get('SUPABASE_ANON_KEY') || ''}`,
             },
             body: JSON.stringify({ messages: conversationHistory }),
         });
@@ -144,7 +145,6 @@ async function fetchAgentReply() {
             await new Promise((r) => setTimeout(r, 400));
             showWhatsAppAction();
         }
-
     } catch (err) {
         console.error('Error fetching agent reply:', err);
         appendAgentMessage('Ocurrió un error al consultar el servicio. Por favor intentá de nuevo en unos segundos.');
@@ -174,12 +174,9 @@ function extractSummaryBlock(text) {
 function buildWhatsAppUrl() {
     const nameInput = document.getElementById('contact-name');
     const name = nameInput ? nameInput.value.trim() : '';
-    const summary = extractSummaryBlock(agentSummaryText)
-        .replace(/Resumen de tu consulta/, 'Resumen de mi consulta');
+    const summary = extractSummaryBlock(agentSummaryText).replace(/Resumen de tu consulta/, 'Resumen de mi consulta');
 
-    const message =
-        '¡Hola Mariano! ' + (name ? 'Soy ' + name + '. ' : '') + 'Quiero cotizar un seguro.\n\n' +
-        summary;
+    const message = '¡Hola Mariano! ' + (name ? 'Soy ' + name + '. ' : '') + 'Quiero cotizar un seguro.\n\n' + summary;
 
     return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message);
 }
@@ -214,7 +211,9 @@ function showWhatsAppAction() {
 
         const link = actionRow.querySelector('#whatsapp-quote-link');
         const nameInput = actionRow.querySelector('#contact-name');
-        nameInput.addEventListener('input', () => { link.href = buildWhatsAppUrl(); });
+        nameInput.addEventListener('input', () => {
+            link.href = buildWhatsAppUrl();
+        });
         link.addEventListener('click', handleWhatsAppClick);
     }
 
@@ -238,7 +237,7 @@ function handleWhatsAppClick(e) {
     whatsAppOpenedNoticeShown = true;
     appendAgentMessage(
         '✅ **¡Listo!** Se abrió WhatsApp con tu consulta para Mariano. Tocá **enviar** en WhatsApp y te contesta a la brevedad con la cotización 😊\n\n' +
-        'Si no se abrió, tocá de nuevo el botón de arriba.'
+            'Si no se abrió, tocá de nuevo el botón de arriba.',
     );
 }
 
@@ -333,7 +332,10 @@ function renderMarkdown(text) {
     // Inline code
     html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
     // Links [text](url) — only allow http/https
-    html = html.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+    html = html.replace(
+        /\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g,
+        '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>',
+    );
     // Relative links [text](/path)
     html = html.replace(/\[([^\]]+)\]\((\/[^)]+)\)/g, '<a href="$2">$1</a>');
     // Double newline → paragraph break

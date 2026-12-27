@@ -23,20 +23,20 @@ function generateFAQStructuredData(faqs) {
     }
 
     // Create mainEntity array with all FAQs
-    const mainEntity = faqs.map(faq => ({
-        "@type": "Question",
-        "name": faq.question,
-        "acceptedAnswer": {
-            "@type": "Answer",
-            "text": stripHtmlTags(faq.answer) // Remove any HTML tags from answer
-        }
+    const mainEntity = faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+            '@type': 'Answer',
+            text: stripHtmlTags(faq.answer), // Remove any HTML tags from answer
+        },
     }));
 
     // Create FAQPage schema
     const faqSchema = {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": mainEntity
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: mainEntity,
     };
 
     // Create script element
@@ -62,27 +62,27 @@ function stripHtmlTags(html) {
     return new DOMParser().parseFromString(html, 'text/html').body.textContent || '';
 }
 
-document.addEventListener('DOMContentLoaded', async function() {
+document.addEventListener('DOMContentLoaded', async function () {
     const faqListContainer = document.getElementById('faq-list');
     const searchInput = document.getElementById('faq-search');
     const noResults = document.getElementById('no-results');
     const categoryChips = document.querySelectorAll('.faq-category-chip');
 
     // Category filter functionality
-    categoryChips.forEach(chip => {
-        chip.addEventListener('click', function() {
+    categoryChips.forEach((chip) => {
+        chip.addEventListener('click', function () {
             // Update active state
-            categoryChips.forEach(c => c.classList.remove('active'));
+            categoryChips.forEach((c) => c.classList.remove('active'));
             this.classList.add('active');
-            
+
             // Store current category
             currentCategory = this.dataset.category;
-            
+
             // Clear search input
             if (searchInput) {
                 searchInput.value = '';
             }
-            
+
             // Apply filter
             filterFAQs();
         });
@@ -90,7 +90,7 @@ document.addEventListener('DOMContentLoaded', async function() {
 
     // Search functionality
     if (searchInput) {
-        searchInput.addEventListener('input', function() {
+        searchInput.addEventListener('input', function () {
             filterFAQs();
         });
     }
@@ -100,7 +100,7 @@ document.addEventListener('DOMContentLoaded', async function() {
     await loadFAQs();
 
     // Refresh FAQs when page becomes visible (user returns to tab)
-    document.addEventListener('visibilitychange', async function() {
+    document.addEventListener('visibilitychange', async function () {
         if (!document.hidden) {
             // Page is now visible - refresh FAQs to get latest data
             // No skeleton here: the list stays up while it refreshes
@@ -120,17 +120,17 @@ function filterFAQs() {
     const accordionItems = document.querySelectorAll('.accordion-item');
     let hasResults = false;
 
-    accordionItems.forEach(item => {
+    accordionItems.forEach((item) => {
         const category = item.dataset.category;
         const questionText = item.querySelector('.accordion-question span').textContent.toLowerCase();
         const answerText = item.querySelector('.accordion-answer__content').textContent.toLowerCase();
-        
+
         // Check category filter
         const categoryMatch = currentCategory === 'all' || category === currentCategory;
-        
+
         // Check search filter
         const searchMatch = !searchTerm || questionText.includes(searchTerm) || answerText.includes(searchTerm);
-        
+
         if (categoryMatch && searchMatch) {
             item.style.display = 'block';
             hasResults = true;
@@ -153,7 +153,7 @@ function filterFAQs() {
 // Load FAQs from Supabase
 async function loadFAQs(refresh = false) {
     const faqListContainer = document.getElementById('faq-list');
-    
+
     if (!faqListContainer) return;
 
     // Check cache first
@@ -189,11 +189,11 @@ async function loadFAQs(refresh = false) {
         // forever; after 8 s the abort lands on the empty state
         const response = await fetch(apiUrl, {
             headers: {
-                'Authorization': `Bearer ${anonKey}`
+                Authorization: `Bearer ${anonKey}`,
             },
-            signal: AbortSignal.timeout?.(8000)
+            signal: AbortSignal.timeout?.(8000),
         });
-        
+
         if (!response.ok) {
             throw new Error('Failed to fetch FAQs');
         }
@@ -222,7 +222,6 @@ async function loadFAQs(refresh = false) {
 
         // Render FAQs (which also initializes accordion)
         renderFAQs();
-
     } catch (error) {
         console.error('Error loading FAQs:', error);
         hideFAQSkeleton();
@@ -240,7 +239,7 @@ function renderFAQs(failed = false) {
     if (!faqListContainer) return;
 
     // Search + filters leave their skeleton look and become reachable
-    faqTools.forEach(el => {
+    faqTools.forEach((el) => {
         el.classList.remove('is-loading');
         el.removeAttribute('inert');
     });
@@ -249,17 +248,23 @@ function renderFAQs(failed = false) {
     // doesn't collapse, and say why in the list area
     if (allFaqs.length === 0) {
         faqListContainer.innerHTML = '';
-        faqControls.forEach(el => { el.disabled = true; });
+        faqControls.forEach((el) => {
+            el.disabled = true;
+        });
         document.getElementById('no-results')?.classList.remove('visible');
         showEmptyState(failed);
         return;
     }
 
-    faqControls.forEach(el => { el.disabled = false; });
+    faqControls.forEach((el) => {
+        el.disabled = false;
+    });
     // Hide empty state if visible
     hideEmptyState();
 
-    faqListContainer.innerHTML = allFaqs.map(faq => `
+    faqListContainer.innerHTML = allFaqs
+        .map(
+            (faq) => `
         <div class="accordion-item" data-category="${escapeHtml(faq.category)}">
             <button class="accordion-question" aria-expanded="false">
                 <span>${escapeHtml(faq.question)}</span>
@@ -271,7 +276,9 @@ function renderFAQs(failed = false) {
                 </div>
             </div>
         </div>
-    `).join('');
+    `,
+        )
+        .join('');
 
     // Initialize accordion after rendering
     if (window.Accordion) {
@@ -297,14 +304,17 @@ function showEmptyState(failed = false) {
     const faqEmptyContainer = document.getElementById('faq-empty');
     if (!faqEmptyContainer) return;
 
-    const whatsapp = '<a href="https://wa.me/543584921111" target="_blank" rel="noopener noreferrer">escribinos por WhatsApp</a>';
+    const whatsapp =
+        '<a href="https://wa.me/543584921111" target="_blank" rel="noopener noreferrer">escribinos por WhatsApp</a>';
     faqEmptyContainer.classList.add('visible');
-    faqEmptyContainer.innerHTML = failed ? `
+    faqEmptyContainer.innerHTML = failed
+        ? `
         <h2 class="faq-empty__title">No pudimos cargar las preguntas frecuentes</h2>
         <p class="faq-empty__description">
             Probá de nuevo en un rato o ${whatsapp} y te respondemos.
         </p>
-    ` : `
+    `
+        : `
         <h2 class="faq-empty__title">Todavía no hay preguntas publicadas</h2>
         <p class="faq-empty__description">
             Estamos preparando respuestas a las dudas más comunes. Mientras tanto, ${whatsapp} y te ayudamos con lo que necesites.
@@ -376,7 +386,7 @@ function setCachedFAQs(faqs) {
     try {
         const cacheObject = {
             data: faqs,
-            timestamp: Date.now()
+            timestamp: Date.now(),
         };
         sessionStorage.setItem(FAQ_CACHE_KEY, JSON.stringify(cacheObject));
     } catch (error) {

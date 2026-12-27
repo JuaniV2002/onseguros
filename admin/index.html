@@ -1,185 +1,390 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="robots" content="noindex, nofollow" />
+        <title>Panel de Administración | OnSeguros</title>
+        <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="stylesheet" href="admin.css?v=10" />
+        <link rel="icon" type="image/png" href="../assets/icons/favicon.png" />
+        <!-- Supabase JS -->
+        <script
+            src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js"
+            integrity="sha384-Rj26LVGvoeRVR6+mwQmFfcR3QOBEwT+ZmuCWpuiqeTzJpCs0ER4ITAWGb4Hiy3Ok"
+            crossorigin="anonymous"
+        ></script>
+        <!-- Marked.js for Markdown preview -->
+        <script
+            src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"
+            integrity="sha384-948ahk4ZmxYVYOc+rxN1H2gM1EJ2Duhp7uHtZ4WSLkV4Vtx5MUqnV+l7u9B+jFv+"
+            crossorigin="anonymous"
+        ></script>
+        <script
+            src="https://cdn.jsdelivr.net/npm/dompurify@3.4.16/dist/purify.min.js"
+            integrity="sha384-a7SzOxErzJ3ZpQz0zJ32d67dSitNzPcbfybc/ykU9KJhMgZkwqfSxlhhdJRS+XGL"
+            crossorigin="anonymous"
+        ></script>
+    </head>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
-    <title>Panel de Administración | OnSeguros </title>
-    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="admin.css?v=10">
-    <link rel="icon" type="image/png" href="../assets/icons/favicon.png">
-    <!-- Supabase JS -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js" integrity="sha384-Rj26LVGvoeRVR6+mwQmFfcR3QOBEwT+ZmuCWpuiqeTzJpCs0ER4ITAWGb4Hiy3Ok" crossorigin="anonymous"></script>
-    <!-- Marked.js for Markdown preview -->
-    <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js" integrity="sha384-948ahk4ZmxYVYOc+rxN1H2gM1EJ2Duhp7uHtZ4WSLkV4Vtx5MUqnV+l7u9B+jFv+" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.4.16/dist/purify.min.js" integrity="sha384-a7SzOxErzJ3ZpQz0zJ32d67dSitNzPcbfybc/ykU9KJhMgZkwqfSxlhhdJRS+XGL" crossorigin="anonymous"></script>
-</head>
-
-<body>
-    <!-- Login Screen -->
-    <div id="login-screen" class="screen">
-        <div class="login-container">
-            <div class="login-header">
-                <img src="../assets/icons/favicon.png" alt="OnSeguros" class="login-logo">
-                <h1>Panel de Administración</h1>
-                <p>Ingresá tus credenciales para acceder</p>
+    <body>
+        <!-- Login Screen -->
+        <div id="login-screen" class="screen">
+            <div class="login-container">
+                <div class="login-header">
+                    <img src="../assets/icons/favicon.png" alt="OnSeguros" class="login-logo" />
+                    <h1>Panel de Administración</h1>
+                    <p>Ingresá tus credenciales para acceder</p>
+                </div>
+                <form id="login-form" class="login-form">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required placeholder="tu@email.com" />
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Contraseña</label>
+                        <input type="password" id="password" name="password" required placeholder="••••••••" />
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="login-btn">
+                        <span class="btn-text">Iniciar Sesión</span>
+                        <span class="btn-loading" style="display: none">
+                            <svg class="spinner" viewBox="0 0 24 24">
+                                <circle
+                                    cx="12"
+                                    cy="12"
+                                    r="10"
+                                    stroke="currentColor"
+                                    stroke-width="3"
+                                    fill="none"
+                                    stroke-dasharray="31.4 31.4"
+                                    stroke-linecap="round"
+                                />
+                            </svg>
+                        </span>
+                    </button>
+                    <div id="login-error" class="error-message" style="display: none"></div>
+                </form>
             </div>
-            <form id="login-form" class="login-form">
-                <div class="form-group">
-                    <label for="email">Email</label>
-                    <input type="email" id="email" name="email" required placeholder="tu@email.com">
-                </div>
-                <div class="form-group">
-                    <label for="password">Contraseña</label>
-                    <input type="password" id="password" name="password" required placeholder="••••••••">
-                </div>
-                <button type="submit" class="btn btn-primary" id="login-btn">
-                    <span class="btn-text">Iniciar Sesión</span>
-                    <span class="btn-loading" style="display: none;">
-                        <svg class="spinner" viewBox="0 0 24 24">
-                            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none"
-                                stroke-dasharray="31.4 31.4" stroke-linecap="round" />
-                        </svg>
-                    </span>
-                </button>
-                <div id="login-error" class="error-message" style="display: none;"></div>
-            </form>
         </div>
-    </div>
 
-    <!-- Admin Dashboard -->
-    <div id="admin-screen" class="screen" style="display: none;">
-        <!-- Header -->
-        <header class="admin-header">
-            <div class="header-left">
-                <img src="../assets/icons/favicon.png" alt="OnSeguros" class="header-logo">
-                <h1>Panel de Administración</h1>
-            </div>
-            <div class="header-right">
-                <span id="user-email" class="user-email"></span>
-                <button id="logout-btn" class="btn btn-secondary btn-sm">Cerrar Sesión</button>
-            </div>
-        </header>
-
-        <!-- Main Content -->
-        <main class="admin-main">
-            <!-- Posts Management Section -->
-            <div class="posts-management" id="posts-management">
-                <div class="section-header">
-                    <h2>Artículos Publicados</h2>
-                    <div style="display:flex;gap:8px;">
-                        <button id="refresh-blog-btn" class="btn btn-secondary btn-sm">↺ Actualizar</button>
-                        <button id="new-post-toggle-btn" class="btn btn-primary btn-sm">+ Nuevo Artículo</button>
-                    </div>
+        <!-- Admin Dashboard -->
+        <div id="admin-screen" class="screen" style="display: none">
+            <!-- Header -->
+            <header class="admin-header">
+                <div class="header-left">
+                    <img src="../assets/icons/favicon.png" alt="OnSeguros" class="header-logo" />
+                    <h1>Panel de Administración</h1>
                 </div>
-
-                <div id="posts-loading" class="posts-loading" aria-busy="true" style="display: none;">
-                    <!-- Skeleton: real item markup with placeholder bars, so the swap to loaded rows does not shift. -->
-                    <div class="posts-list is-skeleton" aria-hidden="true"><div class="post-item"><div class="post-item-content"><h3 class="post-item-title"><span class="skeleton-line" style="--w:62%"></span></h3><p class="post-item-description"><span class="skeleton-line"></span><span class="skeleton-line" style="--w:72%"></span></p><div class="post-item-meta"><span class="skeleton-line" style="--w:5.4em"></span><span>•</span><span class="post-item-slug"><span class="skeleton-line" style="--w:16em"></span></span></div></div><div class="post-item-actions"><span class="btn btn-sm btn-secondary"><img src="../assets/icons/eye.svg" width="16" height="16" alt="">Ver</span><span class="btn btn-sm btn-primary"><img src="../assets/icons/square-pen.svg" width="16" height="16" alt="">Editar</span><span class="btn btn-sm btn-danger"><img src="../assets/icons/trash-2.svg" width="16" height="16" alt="">Eliminar</span></div></div><div class="post-item"><div class="post-item-content"><h3 class="post-item-title"><span class="skeleton-line" style="--w:48%"></span></h3><p class="post-item-description"><span class="skeleton-line"></span><span class="skeleton-line" style="--w:58%"></span></p><div class="post-item-meta"><span class="skeleton-line" style="--w:5.4em"></span><span>•</span><span class="post-item-slug"><span class="skeleton-line" style="--w:12em"></span></span></div></div><div class="post-item-actions"><span class="btn btn-sm btn-secondary"><img src="../assets/icons/eye.svg" width="16" height="16" alt="">Ver</span><span class="btn btn-sm btn-primary"><img src="../assets/icons/square-pen.svg" width="16" height="16" alt="">Editar</span><span class="btn btn-sm btn-danger"><img src="../assets/icons/trash-2.svg" width="16" height="16" alt="">Eliminar</span></div></div><div class="post-item"><div class="post-item-content"><h3 class="post-item-title"><span class="skeleton-line" style="--w:70%"></span></h3><p class="post-item-description"><span class="skeleton-line"></span><span class="skeleton-line" style="--w:80%"></span></p><div class="post-item-meta"><span class="skeleton-line" style="--w:5.4em"></span><span>•</span><span class="post-item-slug"><span class="skeleton-line" style="--w:14em"></span></span></div></div><div class="post-item-actions"><span class="btn btn-sm btn-secondary"><img src="../assets/icons/eye.svg" width="16" height="16" alt="">Ver</span><span class="btn btn-sm btn-primary"><img src="../assets/icons/square-pen.svg" width="16" height="16" alt="">Editar</span><span class="btn btn-sm btn-danger"><img src="../assets/icons/trash-2.svg" width="16" height="16" alt="">Eliminar</span></div></div></div>
+                <div class="header-right">
+                    <span id="user-email" class="user-email"></span>
+                    <button id="logout-btn" class="btn btn-secondary btn-sm">Cerrar Sesión</button>
                 </div>
+            </header>
 
-                <div id="posts-empty" class="posts-empty" style="display: none;">
-                    <p>No hay artículos publicados todavía.</p>
-                    <button class="btn btn-primary new-post-trigger">Crear Primer Artículo</button>
-                </div>
-
-                <div id="posts-list" class="posts-list"></div>
-            </div>
-
-            <div class="editor-container" id="editor-container" style="display: none;">
-                <!-- Editor Panel -->
-                <div class="editor-panel">
-                    <div class="editor-header">
-                        <h2 id="editor-title">Nuevo Artículo</h2>
-                        <button id="cancel-edit-btn" class="btn btn-secondary btn-sm">← Volver</button>
-                    </div>
-                    <form id="post-form" class="post-form">
-                        <div class="form-group">
-                            <label for="post-title">Título del artículo *</label>
-                            <input type="text" id="post-title" name="title" required
-                                placeholder="Ej: Guía completa para elegir tu seguro de auto" maxlength="100">
-                            <span class="char-count"><span id="title-count">0</span>/100</span>
+            <!-- Main Content -->
+            <main class="admin-main">
+                <!-- Posts Management Section -->
+                <div class="posts-management" id="posts-management">
+                    <div class="section-header">
+                        <h2>Artículos Publicados</h2>
+                        <div style="display: flex; gap: 8px">
+                            <button id="refresh-blog-btn" class="btn btn-secondary btn-sm">↺ Actualizar</button>
+                            <button id="new-post-toggle-btn" class="btn btn-primary btn-sm">+ Nuevo Artículo</button>
                         </div>
+                    </div>
 
-                        <div class="form-group">
-                            <label for="post-description">Descripción corta (SEO) *</label>
-                            <textarea id="post-description" name="description" required
-                                placeholder="Una descripción breve que aparecerá en Google y en las tarjetas del blog (máximo 160 caracteres)"
-                                maxlength="160" rows="3"></textarea>
-                            <span class="char-count"><span id="desc-count">0</span>/160</span>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="post-content">Contenido del artículo (Markdown) *</label>
-                            <div class="markdown-toolbar">
-                                <div class="toolbar-group">
-                                    <button type="button" class="toolbar-btn" data-action="h1"
-                                        title="Título Principal (H1)">
-                                        <img src="../assets/icons/heading-1.svg" width="16" height="16" alt="H1">
-                                    </button>
-                                    <button type="button" class="toolbar-btn" data-action="h2"
-                                        title="Subtítulo (H2)">
-                                        <img src="../assets/icons/heading-2.svg" width="16" height="16" alt="H2">
-                                    </button>
-                                    <button type="button" class="toolbar-btn" data-action="h3"
-                                        title="Sección (H3)">
-                                        <img src="../assets/icons/heading-3.svg" width="16" height="16" alt="H3">
-                                    </button>
+                    <div id="posts-loading" class="posts-loading" aria-busy="true" style="display: none">
+                        <!-- Skeleton: real item markup with placeholder bars, so the swap to loaded rows does not shift. -->
+                        <div class="posts-list is-skeleton" aria-hidden="true">
+                            <div class="post-item">
+                                <div class="post-item-content">
+                                    <h3 class="post-item-title">
+                                        <span class="skeleton-line" style="--w: 62%"></span>
+                                    </h3>
+                                    <p class="post-item-description">
+                                        <span class="skeleton-line"></span
+                                        ><span class="skeleton-line" style="--w: 72%"></span>
+                                    </p>
+                                    <div class="post-item-meta">
+                                        <span class="skeleton-line" style="--w: 5.4em"></span><span>•</span
+                                        ><span class="post-item-slug"
+                                            ><span class="skeleton-line" style="--w: 16em"></span
+                                        ></span>
+                                    </div>
                                 </div>
-                                <span class="toolbar-divider"></span>
-                                <div class="toolbar-group">
-                                    <button type="button" class="toolbar-btn" data-action="bold"
-                                        title="Negrita (Ctrl+B)">
-                                        <img src="../assets/icons/bold.svg" width="16" height="16" alt="Bold">
-                                    </button>
-                                    <button type="button" class="toolbar-btn" data-action="italic"
-                                        title="Cursiva (Ctrl+I)">
-                                        <img src="../assets/icons/italic.svg" width="16" height="16" alt="Italic">
-                                    </button>
-                                    <button type="button" class="toolbar-btn" data-action="strikethrough"
-                                        title="Tachado">
-                                        <img src="../assets/icons/strikethrough.svg" width="16" height="16" alt="Strikethrough">
-                                    </button>
-                                </div>
-                                <span class="toolbar-divider"></span>
-                                <div class="toolbar-group">
-                                    <button type="button" class="toolbar-btn" data-action="quote" title="Cita">
-                                        <img src="../assets/icons/quote.svg" width="16" height="16" alt="Quote">
-                                    </button>
-                                </div>
-                                <span class="toolbar-divider"></span>
-                                <div class="toolbar-group">
-                                    <button type="button" class="toolbar-btn" data-action="ul"
-                                        title="Lista con viñetas">
-                                        <img src="../assets/icons/list.svg" width="16" height="16" alt="Unordered list">
-                                    </button>
-                                    <button type="button" class="toolbar-btn" data-action="ol" title="Lista numerada">
-                                        <img src="../assets/icons/list-ordered.svg" width="16" height="16" alt="Ordered list">
-                                    </button>
-                                    <button type="button" class="toolbar-btn" data-action="checklist"
-                                        title="Lista de tareas">
-                                        <img src="../assets/icons/square-check-big.svg" width="16" height="16" alt="Checklist">
-                                    </button>
-                                </div>
-                                <span class="toolbar-divider"></span>
-                                <div class="toolbar-group">
-                                    <button type="button" class="toolbar-btn" data-action="link" title="Enlace">
-                                        <img src="../assets/icons/link.svg" width="16" height="16" alt="Link">
-                                    </button>
-                                    <button type="button" class="toolbar-btn" data-action="image" title="Imagen">
-                                        <img src="../assets/icons/image.svg" width="16" height="16" alt="Image">
-                                    </button>
-                                    <button type="button" class="toolbar-btn" data-action="table" title="Tabla">
-                                        <img src="../assets/icons/table-2.svg" width="16" height="16" alt="Table">
-                                    </button>
-                                    <button type="button" class="toolbar-btn" data-action="hr" title="Línea horizontal">
-                                        <img src="../assets/icons/minus.svg" width="16" height="16" alt="Horizontal rule">
-                                    </button>
+                                <div class="post-item-actions">
+                                    <span class="btn btn-sm btn-secondary"
+                                        ><img src="../assets/icons/eye.svg" width="16" height="16" alt="" />Ver</span
+                                    ><span class="btn btn-sm btn-primary"
+                                        ><img
+                                            src="../assets/icons/square-pen.svg"
+                                            width="16"
+                                            height="16"
+                                            alt=""
+                                        />Editar</span
+                                    ><span class="btn btn-sm btn-danger"
+                                        ><img
+                                            src="../assets/icons/trash-2.svg"
+                                            width="16"
+                                            height="16"
+                                            alt=""
+                                        />Eliminar</span
+                                    >
                                 </div>
                             </div>
-                            <textarea id="post-content" name="content" required placeholder="Escribí el contenido de tu artículo usando Markdown...
+                            <div class="post-item">
+                                <div class="post-item-content">
+                                    <h3 class="post-item-title">
+                                        <span class="skeleton-line" style="--w: 48%"></span>
+                                    </h3>
+                                    <p class="post-item-description">
+                                        <span class="skeleton-line"></span
+                                        ><span class="skeleton-line" style="--w: 58%"></span>
+                                    </p>
+                                    <div class="post-item-meta">
+                                        <span class="skeleton-line" style="--w: 5.4em"></span><span>•</span
+                                        ><span class="post-item-slug"
+                                            ><span class="skeleton-line" style="--w: 12em"></span
+                                        ></span>
+                                    </div>
+                                </div>
+                                <div class="post-item-actions">
+                                    <span class="btn btn-sm btn-secondary"
+                                        ><img src="../assets/icons/eye.svg" width="16" height="16" alt="" />Ver</span
+                                    ><span class="btn btn-sm btn-primary"
+                                        ><img
+                                            src="../assets/icons/square-pen.svg"
+                                            width="16"
+                                            height="16"
+                                            alt=""
+                                        />Editar</span
+                                    ><span class="btn btn-sm btn-danger"
+                                        ><img
+                                            src="../assets/icons/trash-2.svg"
+                                            width="16"
+                                            height="16"
+                                            alt=""
+                                        />Eliminar</span
+                                    >
+                                </div>
+                            </div>
+                            <div class="post-item">
+                                <div class="post-item-content">
+                                    <h3 class="post-item-title">
+                                        <span class="skeleton-line" style="--w: 70%"></span>
+                                    </h3>
+                                    <p class="post-item-description">
+                                        <span class="skeleton-line"></span
+                                        ><span class="skeleton-line" style="--w: 80%"></span>
+                                    </p>
+                                    <div class="post-item-meta">
+                                        <span class="skeleton-line" style="--w: 5.4em"></span><span>•</span
+                                        ><span class="post-item-slug"
+                                            ><span class="skeleton-line" style="--w: 14em"></span
+                                        ></span>
+                                    </div>
+                                </div>
+                                <div class="post-item-actions">
+                                    <span class="btn btn-sm btn-secondary"
+                                        ><img src="../assets/icons/eye.svg" width="16" height="16" alt="" />Ver</span
+                                    ><span class="btn btn-sm btn-primary"
+                                        ><img
+                                            src="../assets/icons/square-pen.svg"
+                                            width="16"
+                                            height="16"
+                                            alt=""
+                                        />Editar</span
+                                    ><span class="btn btn-sm btn-danger"
+                                        ><img
+                                            src="../assets/icons/trash-2.svg"
+                                            width="16"
+                                            height="16"
+                                            alt=""
+                                        />Eliminar</span
+                                    >
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="posts-empty" class="posts-empty" style="display: none">
+                        <p>No hay artículos publicados todavía.</p>
+                        <button class="btn btn-primary new-post-trigger">Crear Primer Artículo</button>
+                    </div>
+
+                    <div id="posts-list" class="posts-list"></div>
+                </div>
+
+                <div class="editor-container" id="editor-container" style="display: none">
+                    <!-- Editor Panel -->
+                    <div class="editor-panel">
+                        <div class="editor-header">
+                            <h2 id="editor-title">Nuevo Artículo</h2>
+                            <button id="cancel-edit-btn" class="btn btn-secondary btn-sm">← Volver</button>
+                        </div>
+                        <form id="post-form" class="post-form">
+                            <div class="form-group">
+                                <label for="post-title">Título del artículo *</label>
+                                <input
+                                    type="text"
+                                    id="post-title"
+                                    name="title"
+                                    required
+                                    placeholder="Ej: Guía completa para elegir tu seguro de auto"
+                                    maxlength="100"
+                                />
+                                <span class="char-count"><span id="title-count">0</span>/100</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="post-description">Descripción corta (SEO) *</label>
+                                <textarea
+                                    id="post-description"
+                                    name="description"
+                                    required
+                                    placeholder="Una descripción breve que aparecerá en Google y en las tarjetas del blog (máximo 160 caracteres)"
+                                    maxlength="160"
+                                    rows="3"
+                                ></textarea>
+                                <span class="char-count"><span id="desc-count">0</span>/160</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="post-content">Contenido del artículo (Markdown) *</label>
+                                <div class="markdown-toolbar">
+                                    <div class="toolbar-group">
+                                        <button
+                                            type="button"
+                                            class="toolbar-btn"
+                                            data-action="h1"
+                                            title="Título Principal (H1)"
+                                        >
+                                            <img src="../assets/icons/heading-1.svg" width="16" height="16" alt="H1" />
+                                        </button>
+                                        <button
+                                            type="button"
+                                            class="toolbar-btn"
+                                            data-action="h2"
+                                            title="Subtítulo (H2)"
+                                        >
+                                            <img src="../assets/icons/heading-2.svg" width="16" height="16" alt="H2" />
+                                        </button>
+                                        <button type="button" class="toolbar-btn" data-action="h3" title="Sección (H3)">
+                                            <img src="../assets/icons/heading-3.svg" width="16" height="16" alt="H3" />
+                                        </button>
+                                    </div>
+                                    <span class="toolbar-divider"></span>
+                                    <div class="toolbar-group">
+                                        <button
+                                            type="button"
+                                            class="toolbar-btn"
+                                            data-action="bold"
+                                            title="Negrita (Ctrl+B)"
+                                        >
+                                            <img src="../assets/icons/bold.svg" width="16" height="16" alt="Bold" />
+                                        </button>
+                                        <button
+                                            type="button"
+                                            class="toolbar-btn"
+                                            data-action="italic"
+                                            title="Cursiva (Ctrl+I)"
+                                        >
+                                            <img src="../assets/icons/italic.svg" width="16" height="16" alt="Italic" />
+                                        </button>
+                                        <button
+                                            type="button"
+                                            class="toolbar-btn"
+                                            data-action="strikethrough"
+                                            title="Tachado"
+                                        >
+                                            <img
+                                                src="../assets/icons/strikethrough.svg"
+                                                width="16"
+                                                height="16"
+                                                alt="Strikethrough"
+                                            />
+                                        </button>
+                                    </div>
+                                    <span class="toolbar-divider"></span>
+                                    <div class="toolbar-group">
+                                        <button type="button" class="toolbar-btn" data-action="quote" title="Cita">
+                                            <img src="../assets/icons/quote.svg" width="16" height="16" alt="Quote" />
+                                        </button>
+                                    </div>
+                                    <span class="toolbar-divider"></span>
+                                    <div class="toolbar-group">
+                                        <button
+                                            type="button"
+                                            class="toolbar-btn"
+                                            data-action="ul"
+                                            title="Lista con viñetas"
+                                        >
+                                            <img
+                                                src="../assets/icons/list.svg"
+                                                width="16"
+                                                height="16"
+                                                alt="Unordered list"
+                                            />
+                                        </button>
+                                        <button
+                                            type="button"
+                                            class="toolbar-btn"
+                                            data-action="ol"
+                                            title="Lista numerada"
+                                        >
+                                            <img
+                                                src="../assets/icons/list-ordered.svg"
+                                                width="16"
+                                                height="16"
+                                                alt="Ordered list"
+                                            />
+                                        </button>
+                                        <button
+                                            type="button"
+                                            class="toolbar-btn"
+                                            data-action="checklist"
+                                            title="Lista de tareas"
+                                        >
+                                            <img
+                                                src="../assets/icons/square-check-big.svg"
+                                                width="16"
+                                                height="16"
+                                                alt="Checklist"
+                                            />
+                                        </button>
+                                    </div>
+                                    <span class="toolbar-divider"></span>
+                                    <div class="toolbar-group">
+                                        <button type="button" class="toolbar-btn" data-action="link" title="Enlace">
+                                            <img src="../assets/icons/link.svg" width="16" height="16" alt="Link" />
+                                        </button>
+                                        <button type="button" class="toolbar-btn" data-action="image" title="Imagen">
+                                            <img src="../assets/icons/image.svg" width="16" height="16" alt="Image" />
+                                        </button>
+                                        <button type="button" class="toolbar-btn" data-action="table" title="Tabla">
+                                            <img src="../assets/icons/table-2.svg" width="16" height="16" alt="Table" />
+                                        </button>
+                                        <button
+                                            type="button"
+                                            class="toolbar-btn"
+                                            data-action="hr"
+                                            title="Línea horizontal"
+                                        >
+                                            <img
+                                                src="../assets/icons/minus.svg"
+                                                width="16"
+                                                height="16"
+                                                alt="Horizontal rule"
+                                            />
+                                        </button>
+                                    </div>
+                                </div>
+                                <textarea
+                                    id="post-content"
+                                    name="content"
+                                    required
+                                    placeholder="Escribí el contenido de tu artículo usando Markdown...
 
 Ejemplo:
 ## Introducción
@@ -191,528 +396,1168 @@ Este es el primer párrafo de mi artículo.
 - Punto tres
 
 ### Subsección
-Más contenido aquí..." rows="20"></textarea>
-                            <span class="char-count"><span id="content-count">0</span>/∞</span>
-                        </div>
-
-                        <div class="form-actions">
-                            <button type="button" id="clear-btn" class="btn btn-secondary">Limpiar</button>
-                            <button type="submit" id="publish-btn" class="btn btn-primary">
-                                <span class="btn-text" id="publish-btn-text">Publicar Artículo</span>
-                                <span class="btn-loading" style="display: none;">
-                                    <svg class="spinner" viewBox="0 0 24 24">
-                                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"
-                                            fill="none" stroke-dasharray="31.4 31.4" stroke-linecap="round" />
-                                    </svg>
-                                    <span id="publish-loading-text">Publicando...</span>
-                                </span>
-                            </button>
-                        </div>
-                    </form>
-                </div>
-
-                <!-- Preview Panel -->
-                <div class="preview-panel">
-                    <div class="preview-header">
-                        <h2>Vista Previa</h2>
-                        <span class="preview-badge">En vivo</span>
-                    </div>
-                    <div class="preview-content">
-                        <article class="preview-article">
-                            <h1 id="preview-title" class="preview-title">Tu título aparecerá aquí</h1>
-                            <p id="preview-description" class="preview-description">La descripción aparecerá aquí...</p>
-                            <div class="preview-meta">
-                                <span id="preview-date"></span>
-                                <span>•</span>
-                                <span>Mariano Villanueva</span>
-                            </div>
-                            <hr>
-                            <div id="preview-body" class="preview-body">
-                                <p class="placeholder-text">El contenido de tu artículo se mostrará aquí mientras
-                                    escribís...</p>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-            </div>
-
-            <!-- FAQ Management Section -->
-            <div class="faq-management" id="faq-management" style="display: none;">
-                <div class="section-header">
-                    <h2>Preguntas Frecuentes</h2>
-                    <div style="display:flex;gap:8px;">
-                        <button id="refresh-faq-btn" class="btn btn-secondary btn-sm">↺ Actualizar</button>
-                        <button id="new-faq-toggle-btn" class="btn btn-primary btn-sm">+ Nueva Pregunta</button>
-                    </div>
-                </div>
-
-                <div id="faq-loading" class="posts-loading" aria-busy="true" style="display: none;">
-                    <!-- Skeleton: real item markup with placeholder bars, so the swap to loaded rows does not shift. -->
-                    <div class="is-skeleton" aria-hidden="true"><div class="faq-item"><div class="faq-item-content"><div class="faq-item-question"><span class="faq-item-drag-handle"><img src="../assets/icons/grip-vertical.svg" width="16" height="16" alt=""></span><span style="flex:1"><span class="skeleton-line" style="--w:64%"></span><span class="skeleton-line skeleton-line--m"></span><span class="skeleton-line skeleton-line--m" style="--w:60%"></span></span></div><div class="faq-item-meta"><span class="faq-item-category-badge">General</span></div></div><div class="faq-item-actions"><span class="btn btn-sm btn-primary"><img src="../assets/icons/square-pen.svg" width="16" height="16" alt="">Editar</span><span class="btn btn-sm btn-danger"><img src="../assets/icons/trash-2.svg" width="16" height="16" alt="">Eliminar</span></div></div><div class="faq-item"><div class="faq-item-content"><div class="faq-item-question"><span class="faq-item-drag-handle"><img src="../assets/icons/grip-vertical.svg" width="16" height="16" alt=""></span><span style="flex:1"><span class="skeleton-line" style="--w:48%"></span><span class="skeleton-line skeleton-line--m"></span><span class="skeleton-line skeleton-line--m" style="--w:82%"></span></span></div><div class="faq-item-meta"><span class="faq-item-category-badge">General</span></div></div><div class="faq-item-actions"><span class="btn btn-sm btn-primary"><img src="../assets/icons/square-pen.svg" width="16" height="16" alt="">Editar</span><span class="btn btn-sm btn-danger"><img src="../assets/icons/trash-2.svg" width="16" height="16" alt="">Eliminar</span></div></div><div class="faq-item"><div class="faq-item-content"><div class="faq-item-question"><span class="faq-item-drag-handle"><img src="../assets/icons/grip-vertical.svg" width="16" height="16" alt=""></span><span style="flex:1"><span class="skeleton-line" style="--w:56%"></span><span class="skeleton-line skeleton-line--m"></span><span class="skeleton-line skeleton-line--m" style="--w:45%"></span></span></div><div class="faq-item-meta"><span class="faq-item-category-badge">General</span></div></div><div class="faq-item-actions"><span class="btn btn-sm btn-primary"><img src="../assets/icons/square-pen.svg" width="16" height="16" alt="">Editar</span><span class="btn btn-sm btn-danger"><img src="../assets/icons/trash-2.svg" width="16" height="16" alt="">Eliminar</span></div></div></div>
-                </div>
-
-                <div id="faq-empty" class="posts-empty" style="display: none;">
-                    <p>No hay preguntas frecuentes todavía.</p>
-                    <button class="btn btn-primary new-faq-trigger">Crear Primera Pregunta</button>
-                </div>
-
-                <div id="faq-list" class="posts-list"></div>
-            </div>
-
-            <!-- FAQ Editor Section -->
-            <div class="editor-container" id="faq-editor-container" style="display: none;">
-                <!-- Editor Panel -->
-                <div class="editor-panel">
-                    <div class="editor-header">
-                        <h2 id="faq-editor-title">Nueva Pregunta</h2>
-                        <button id="cancel-faq-edit-btn" class="btn btn-secondary btn-sm">← Volver</button>
-                    </div>
-
-                    <form id="faq-form" class="post-form">
-                        <div class="form-group">
-                            <label for="faq-question">Pregunta <span class="required">*</span></label>
-                            <div class="input-with-count">
-                                <input type="text" id="faq-question" name="question" placeholder="¿Cómo...?" required maxlength="200">
-                                <span class="char-count"><span id="question-count">0</span>/200</span>
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="faq-category">Categoría <span class="required">*</span></label>
-                            <select id="faq-category" name="category" required>
-                                <option value="">Seleccioná una categoría</option>
-                                <option value="general">General</option>
-                                <option value="cobertura">Coberturas</option>
-                                <option value="cotizacion">Cotización</option>
-                                <option value="art">ART</option>
-                                <option value="siniestro">Siniestros</option>
-                                <option value="vehiculos">Vehículos</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="faq-answer">Respuesta <span class="required">*</span></label>
-                            
-                            <!-- Simple Formatting Toolbar -->
-                            <div class="faq-toolbar">
-                                <div class="toolbar-group">
-                                    <button type="button" class="toolbar-btn" data-action="bold" title="Negrita">
-                                        <img src="../assets/icons/bold.svg" width="16" height="16" alt="Bold">
-                                    </button>
-                                    <button type="button" class="toolbar-btn" data-action="italic" title="Cursiva">
-                                        <img src="../assets/icons/italic.svg" width="16" height="16" alt="Italic">
-                                    </button>
-                                </div>
-                                <span class="toolbar-divider"></span>
-                                <div class="toolbar-group">
-                                    <button type="button" class="toolbar-btn" data-action="ul" title="Lista">
-                                        <img src="../assets/icons/list.svg" width="16" height="16" alt="Unordered list">
-                                    </button>
-                                    <button type="button" class="toolbar-btn" data-action="ol" title="Lista numerada">
-                                        <img src="../assets/icons/list-ordered.svg" width="16" height="16" alt="Ordered list">
-                                    </button>
-                                </div>
-                                <span class="toolbar-divider"></span>
-                                <div class="toolbar-group">
-                                    <button type="button" class="toolbar-btn" data-action="link" title="Insertar enlace">
-                                        <img src="../assets/icons/link.svg" width="16" height="16" alt="Link">
-                                    </button>
-                                    <button type="button" class="toolbar-btn" data-action="p" title="Párrafo">
-                                        <img src="../assets/icons/text-align-start.svg" width="16" height="16" alt="Paragraph">
-                                    </button>
-                                </div>
+Más contenido aquí..."
+                                    rows="20"
+                                ></textarea>
+                                <span class="char-count"><span id="content-count">0</span>/∞</span>
                             </div>
 
-                            <textarea id="faq-answer" name="answer" rows="12" placeholder="Escribí la respuesta aquí." required></textarea>
-                            <span class="char-count"><span id="answer-count">0</span>/∞</span>
-                        </div>
-
-                        <div class="form-actions">
-                            <button type="button" id="clear-faq-btn" class="btn btn-secondary">Limpiar</button>
-                            <button type="submit" id="save-faq-btn" class="btn btn-primary">
-                                <span class="btn-text">Guardar Pregunta</span>
-                                <span class="btn-loading" style="display: none;">
-                                    <svg class="spinner" viewBox="0 0 24 24">
-                                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none"
-                                            stroke-dasharray="31.4 31.4" stroke-linecap="round" />
-                                    </svg>
-                                    <span id="save-loading-text">Guardando...</span>
-                                </span>
-                            </button>
-                        </div>
-                    </form>
-                </div>
-
-                <!-- FAQ Preview Panel -->
-                <div class="preview-panel faq-preview">
-                    <div class="preview-header">
-                        <h2>Vista Previa</h2>
-                        <span class="preview-badge">En vivo</span>
-                    </div>
-                    <div class="preview-content">
-                        <div class="faq-preview-item">
-                            <div class="faq-preview-question">
-                                <span id="faq-preview-question">Tu pregunta aparecerá aquí</span>
-                                <span class="faq-preview-category" id="faq-preview-category">general</span>
-                            </div>
-                            <div class="faq-preview-answer" id="faq-preview-answer">
-                                <p class="placeholder-text">La respuesta aparecerá aquí mientras escribís...</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Newsletter Management Section -->
-            <div class="newsletter-management" id="newsletter-management" style="display: none;">
-                <div class="section-header">
-                    <h2>Suscriptores al Newsletter</h2>
-                    <button id="refresh-newsletter-btn" class="btn btn-secondary btn-sm">↺ Actualizar</button>
-                </div>
-
-                <div id="newsletter-loading" class="posts-loading" aria-busy="true" style="display: none;">
-                    <!-- Skeleton: real item markup with placeholder bars, so the swap to loaded rows does not shift. -->
-                    <div class="subscribers-table-wrapper is-skeleton" aria-hidden="true"><table class="subscribers-table"><thead><tr><th>#</th><th>Email</th><th>Fecha de Suscripción</th><th>Acciones</th></tr></thead><tbody><tr><td><span class="skeleton-line" style="--w:1ch"></span></td><td><span class="skeleton-line" style="--w:13em"></span></td><td><span class="skeleton-line" style="--w:8em"></span><span class="skeleton-line skeleton-line--m" style="--w:3em"></span></td><td><span class="btn btn-sm btn-danger"><img src="../assets/icons/trash-2.svg" width="16" height="16" alt="">Eliminar</span></td></tr><tr><td><span class="skeleton-line" style="--w:1ch"></span></td><td><span class="skeleton-line" style="--w:10em"></span></td><td><span class="skeleton-line" style="--w:8em"></span><span class="skeleton-line skeleton-line--m" style="--w:3em"></span></td><td><span class="btn btn-sm btn-danger"><img src="../assets/icons/trash-2.svg" width="16" height="16" alt="">Eliminar</span></td></tr><tr><td><span class="skeleton-line" style="--w:1ch"></span></td><td><span class="skeleton-line" style="--w:12em"></span></td><td><span class="skeleton-line" style="--w:8em"></span><span class="skeleton-line skeleton-line--m" style="--w:3em"></span></td><td><span class="btn btn-sm btn-danger"><img src="../assets/icons/trash-2.svg" width="16" height="16" alt="">Eliminar</span></td></tr></tbody></table></div>
-                </div>
-
-                <div id="newsletter-empty" class="posts-empty" style="display: none;">
-                    <p>No hay suscriptores todavía.</p>
-                </div>
-
-                <div id="newsletter-table-container" style="display: none;">
-                    <div class="subscribers-table-wrapper">
-                        <table class="subscribers-table">
-                            <thead>
-                                <tr>
-                                    <th>#</th>
-                                    <th>Email</th>
-                                    <th>Fecha de Suscripción</th>
-                                    <th>Acciones</th>
-                                </tr>
-                            </thead>
-                            <tbody id="subscribers-list">
-                                <!-- Subscribers will be rendered here -->
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Drafts (AI) Management Section -->
-            <div class="drafts-management" id="drafts-management" style="display: none;">
-                <div class="drafts-subnav" role="tablist" aria-label="Tipo de borrador">
-                    <button id="drafts-pill-blog" class="subpill active" type="button" role="tab" aria-selected="true" data-target="blog"><img src="../assets/icons/scroll-text.svg" width="14" height="14" alt=""> Blog</button>
-                    <button id="drafts-pill-faq" class="subpill" type="button" role="tab" aria-selected="false" data-target="faq"><img src="../assets/icons/message-circle-question-mark.svg" width="14" height="14" alt=""> FAQ</button>
-                </div>
-
-                <div id="blog-drafts-panel">
-                    <div class="section-header">
-                        <h2>Borradores de blog generados por IA</h2>
-                        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                            <button id="refresh-drafts-btn" class="btn btn-secondary btn-sm">↺ Actualizar</button>
-                            <button id="generate-draft-btn" class="btn btn-primary btn-sm" title="Forzar la generación ahora (sin esperar al viernes)">Generar borrador ahora</button>
-                        </div>
-                    </div>
-
-                    <!-- Topic hint card -->
-                    <div class="post-item" style="display:block;margin-bottom:24px;padding:20px;background:#fffbf0;border-color:#f5d99a;">
-                        <h3 class="post-item-title" style="margin-bottom:8px;">Próximo tema</h3>
-                        <p class="post-item-description" style="margin-bottom:12px;">Si esta semana hay alguna novedad que quieras que el borrador del viernes desarrolle, dejala acá. La IA va a buscar en fuentes oficiales y armar el artículo en base a tu sugerencia.</p>
-                        <form id="hint-form">
-                            <textarea id="hint-input" name="hint" rows="3" maxlength="500" placeholder="Ej: La SSN sacó la resolución 1234/2026 sobre seguros de motovehículos." style="width:100%;padding:12px;border:1px solid rgba(16,16,22,.15);border-radius:8px;font-family:inherit;font-size:14px;resize:vertical;"></textarea>
-                            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
-                                <span class="char-count"><span id="hint-count">0</span>/500</span>
-                                <button id="hint-submit-btn" type="submit" class="btn btn-primary btn-sm">Guardar tema</button>
+                            <div class="form-actions">
+                                <button type="button" id="clear-btn" class="btn btn-secondary">Limpiar</button>
+                                <button type="submit" id="publish-btn" class="btn btn-primary">
+                                    <span class="btn-text" id="publish-btn-text">Publicar Artículo</span>
+                                    <span class="btn-loading" style="display: none">
+                                        <svg class="spinner" viewBox="0 0 24 24">
+                                            <circle
+                                                cx="12"
+                                                cy="12"
+                                                r="10"
+                                                stroke="currentColor"
+                                                stroke-width="3"
+                                                fill="none"
+                                                stroke-dasharray="31.4 31.4"
+                                                stroke-linecap="round"
+                                            />
+                                        </svg>
+                                        <span id="publish-loading-text">Publicando...</span>
+                                    </span>
+                                </button>
                             </div>
                         </form>
-                        <div id="hints-list" style="margin-top:16px;"></div>
                     </div>
 
-                    <div id="drafts-loading" class="posts-loading" aria-busy="true" style="display: none;">
-                        <!-- Skeleton: real item markup with placeholder bars, so the swap to loaded rows does not shift. -->
-                        <div class="posts-list is-skeleton" aria-hidden="true"><div class="post-item"><div class="post-item-content"><h3 class="post-item-title"><span class="skeleton-line" style="--w:62%"></span></h3><p class="post-item-description"><span class="skeleton-line"></span><span class="skeleton-line" style="--w:72%"></span></p><div class="post-item-meta"><span class="skeleton-line" style="--w:5.4em"></span><span>•</span><span class="post-item-slug"><span class="skeleton-line" style="--w:16em"></span></span></div></div><div class="post-item-actions"><span class="btn btn-sm btn-primary">Editar</span><span class="btn btn-sm btn-secondary">Publicar</span><span class="btn btn-sm btn-danger">Descartar</span></div></div><div class="post-item"><div class="post-item-content"><h3 class="post-item-title"><span class="skeleton-line" style="--w:48%"></span></h3><p class="post-item-description"><span class="skeleton-line"></span><span class="skeleton-line" style="--w:58%"></span></p><div class="post-item-meta"><span class="skeleton-line" style="--w:5.4em"></span><span>•</span><span class="post-item-slug"><span class="skeleton-line" style="--w:12em"></span></span></div></div><div class="post-item-actions"><span class="btn btn-sm btn-primary">Editar</span><span class="btn btn-sm btn-secondary">Publicar</span><span class="btn btn-sm btn-danger">Descartar</span></div></div><div class="post-item"><div class="post-item-content"><h3 class="post-item-title"><span class="skeleton-line" style="--w:70%"></span></h3><p class="post-item-description"><span class="skeleton-line"></span><span class="skeleton-line" style="--w:80%"></span></p><div class="post-item-meta"><span class="skeleton-line" style="--w:5.4em"></span><span>•</span><span class="post-item-slug"><span class="skeleton-line" style="--w:14em"></span></span></div></div><div class="post-item-actions"><span class="btn btn-sm btn-primary">Editar</span><span class="btn btn-sm btn-secondary">Publicar</span><span class="btn btn-sm btn-danger">Descartar</span></div></div></div>
+                    <!-- Preview Panel -->
+                    <div class="preview-panel">
+                        <div class="preview-header">
+                            <h2>Vista Previa</h2>
+                            <span class="preview-badge">En vivo</span>
+                        </div>
+                        <div class="preview-content">
+                            <article class="preview-article">
+                                <h1 id="preview-title" class="preview-title">Tu título aparecerá aquí</h1>
+                                <p id="preview-description" class="preview-description">
+                                    La descripción aparecerá aquí...
+                                </p>
+                                <div class="preview-meta">
+                                    <span id="preview-date"></span>
+                                    <span>•</span>
+                                    <span>Mariano Villanueva</span>
+                                </div>
+                                <hr />
+                                <div id="preview-body" class="preview-body">
+                                    <p class="placeholder-text">
+                                        El contenido de tu artículo se mostrará aquí mientras escribís...
+                                    </p>
+                                </div>
+                            </article>
+                        </div>
                     </div>
-
-                    <div id="drafts-empty" class="posts-empty" style="display: none;">
-                        <p>No hay borradores pendientes. El próximo se genera el viernes a las 8:00 AM.</p>
-                    </div>
-
-                    <div id="drafts-list" class="posts-list"></div>
                 </div>
 
-                <div id="faq-drafts-panel" style="display:none;">
+                <!-- FAQ Management Section -->
+                <div class="faq-management" id="faq-management" style="display: none">
                     <div class="section-header">
-                        <h2>Borradores de FAQ generados por IA</h2>
-                        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                            <button id="refresh-faq-drafts-btn" class="btn btn-secondary btn-sm">↺ Actualizar</button>
-                            <button id="generate-faq-draft-btn" class="btn btn-primary btn-sm" title="Forzar la generación ahora">Generar FAQ ahora</button>
+                        <h2>Preguntas Frecuentes</h2>
+                        <div style="display: flex; gap: 8px">
+                            <button id="refresh-faq-btn" class="btn btn-secondary btn-sm">↺ Actualizar</button>
+                            <button id="new-faq-toggle-btn" class="btn btn-primary btn-sm">+ Nueva Pregunta</button>
                         </div>
                     </div>
 
-                    <!-- FAQ topic hint card -->
-                    <div class="post-item" style="display:block;margin-bottom:24px;padding:20px;background:#fffbf0;border-color:#f5d99a;">
-                        <h3 class="post-item-title" style="margin-bottom:8px;">Próxima FAQ</h3>
-                        <p class="post-item-description" style="margin-bottom:12px;">Si te llega una consulta recurrente que querés que la IA convierta en FAQ, dejala acá. La IA va a buscar el fundamento legal en fuentes oficiales argentinas y proponer la respuesta.</p>
-                        <form id="faq-hint-form">
-                            <textarea id="faq-hint-input" name="hint" rows="3" maxlength="500" placeholder="Ej: ¿Qué pasa si denuncio un siniestro fuera del plazo de 3 días?" style="width:100%;padding:12px;border:1px solid rgba(16,16,22,.15);border-radius:8px;font-family:inherit;font-size:14px;resize:vertical;"></textarea>
-                            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
-                                <span class="char-count"><span id="faq-hint-count">0</span>/500</span>
-                                <button id="faq-hint-submit-btn" type="submit" class="btn btn-primary btn-sm">Guardar tema</button>
+                    <div id="faq-loading" class="posts-loading" aria-busy="true" style="display: none">
+                        <!-- Skeleton: real item markup with placeholder bars, so the swap to loaded rows does not shift. -->
+                        <div class="is-skeleton" aria-hidden="true">
+                            <div class="faq-item">
+                                <div class="faq-item-content">
+                                    <div class="faq-item-question">
+                                        <span class="faq-item-drag-handle"
+                                            ><img
+                                                src="../assets/icons/grip-vertical.svg"
+                                                width="16"
+                                                height="16"
+                                                alt="" /></span
+                                        ><span style="flex: 1"
+                                            ><span class="skeleton-line" style="--w: 64%"></span
+                                            ><span class="skeleton-line skeleton-line--m"></span
+                                            ><span class="skeleton-line skeleton-line--m" style="--w: 60%"></span
+                                        ></span>
+                                    </div>
+                                    <div class="faq-item-meta">
+                                        <span class="faq-item-category-badge">General</span>
+                                    </div>
+                                </div>
+                                <div class="faq-item-actions">
+                                    <span class="btn btn-sm btn-primary"
+                                        ><img
+                                            src="../assets/icons/square-pen.svg"
+                                            width="16"
+                                            height="16"
+                                            alt=""
+                                        />Editar</span
+                                    ><span class="btn btn-sm btn-danger"
+                                        ><img
+                                            src="../assets/icons/trash-2.svg"
+                                            width="16"
+                                            height="16"
+                                            alt=""
+                                        />Eliminar</span
+                                    >
+                                </div>
+                            </div>
+                            <div class="faq-item">
+                                <div class="faq-item-content">
+                                    <div class="faq-item-question">
+                                        <span class="faq-item-drag-handle"
+                                            ><img
+                                                src="../assets/icons/grip-vertical.svg"
+                                                width="16"
+                                                height="16"
+                                                alt="" /></span
+                                        ><span style="flex: 1"
+                                            ><span class="skeleton-line" style="--w: 48%"></span
+                                            ><span class="skeleton-line skeleton-line--m"></span
+                                            ><span class="skeleton-line skeleton-line--m" style="--w: 82%"></span
+                                        ></span>
+                                    </div>
+                                    <div class="faq-item-meta">
+                                        <span class="faq-item-category-badge">General</span>
+                                    </div>
+                                </div>
+                                <div class="faq-item-actions">
+                                    <span class="btn btn-sm btn-primary"
+                                        ><img
+                                            src="../assets/icons/square-pen.svg"
+                                            width="16"
+                                            height="16"
+                                            alt=""
+                                        />Editar</span
+                                    ><span class="btn btn-sm btn-danger"
+                                        ><img
+                                            src="../assets/icons/trash-2.svg"
+                                            width="16"
+                                            height="16"
+                                            alt=""
+                                        />Eliminar</span
+                                    >
+                                </div>
+                            </div>
+                            <div class="faq-item">
+                                <div class="faq-item-content">
+                                    <div class="faq-item-question">
+                                        <span class="faq-item-drag-handle"
+                                            ><img
+                                                src="../assets/icons/grip-vertical.svg"
+                                                width="16"
+                                                height="16"
+                                                alt="" /></span
+                                        ><span style="flex: 1"
+                                            ><span class="skeleton-line" style="--w: 56%"></span
+                                            ><span class="skeleton-line skeleton-line--m"></span
+                                            ><span class="skeleton-line skeleton-line--m" style="--w: 45%"></span
+                                        ></span>
+                                    </div>
+                                    <div class="faq-item-meta">
+                                        <span class="faq-item-category-badge">General</span>
+                                    </div>
+                                </div>
+                                <div class="faq-item-actions">
+                                    <span class="btn btn-sm btn-primary"
+                                        ><img
+                                            src="../assets/icons/square-pen.svg"
+                                            width="16"
+                                            height="16"
+                                            alt=""
+                                        />Editar</span
+                                    ><span class="btn btn-sm btn-danger"
+                                        ><img
+                                            src="../assets/icons/trash-2.svg"
+                                            width="16"
+                                            height="16"
+                                            alt=""
+                                        />Eliminar</span
+                                    >
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="faq-empty" class="posts-empty" style="display: none">
+                        <p>No hay preguntas frecuentes todavía.</p>
+                        <button class="btn btn-primary new-faq-trigger">Crear Primera Pregunta</button>
+                    </div>
+
+                    <div id="faq-list" class="posts-list"></div>
+                </div>
+
+                <!-- FAQ Editor Section -->
+                <div class="editor-container" id="faq-editor-container" style="display: none">
+                    <!-- Editor Panel -->
+                    <div class="editor-panel">
+                        <div class="editor-header">
+                            <h2 id="faq-editor-title">Nueva Pregunta</h2>
+                            <button id="cancel-faq-edit-btn" class="btn btn-secondary btn-sm">← Volver</button>
+                        </div>
+
+                        <form id="faq-form" class="post-form">
+                            <div class="form-group">
+                                <label for="faq-question">Pregunta <span class="required">*</span></label>
+                                <div class="input-with-count">
+                                    <input
+                                        type="text"
+                                        id="faq-question"
+                                        name="question"
+                                        placeholder="¿Cómo...?"
+                                        required
+                                        maxlength="200"
+                                    />
+                                    <span class="char-count"><span id="question-count">0</span>/200</span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="faq-category">Categoría <span class="required">*</span></label>
+                                <select id="faq-category" name="category" required>
+                                    <option value="">Seleccioná una categoría</option>
+                                    <option value="general">General</option>
+                                    <option value="cobertura">Coberturas</option>
+                                    <option value="cotizacion">Cotización</option>
+                                    <option value="art">ART</option>
+                                    <option value="siniestro">Siniestros</option>
+                                    <option value="vehiculos">Vehículos</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="faq-answer">Respuesta <span class="required">*</span></label>
+
+                                <!-- Simple Formatting Toolbar -->
+                                <div class="faq-toolbar">
+                                    <div class="toolbar-group">
+                                        <button type="button" class="toolbar-btn" data-action="bold" title="Negrita">
+                                            <img src="../assets/icons/bold.svg" width="16" height="16" alt="Bold" />
+                                        </button>
+                                        <button type="button" class="toolbar-btn" data-action="italic" title="Cursiva">
+                                            <img src="../assets/icons/italic.svg" width="16" height="16" alt="Italic" />
+                                        </button>
+                                    </div>
+                                    <span class="toolbar-divider"></span>
+                                    <div class="toolbar-group">
+                                        <button type="button" class="toolbar-btn" data-action="ul" title="Lista">
+                                            <img
+                                                src="../assets/icons/list.svg"
+                                                width="16"
+                                                height="16"
+                                                alt="Unordered list"
+                                            />
+                                        </button>
+                                        <button
+                                            type="button"
+                                            class="toolbar-btn"
+                                            data-action="ol"
+                                            title="Lista numerada"
+                                        >
+                                            <img
+                                                src="../assets/icons/list-ordered.svg"
+                                                width="16"
+                                                height="16"
+                                                alt="Ordered list"
+                                            />
+                                        </button>
+                                    </div>
+                                    <span class="toolbar-divider"></span>
+                                    <div class="toolbar-group">
+                                        <button
+                                            type="button"
+                                            class="toolbar-btn"
+                                            data-action="link"
+                                            title="Insertar enlace"
+                                        >
+                                            <img src="../assets/icons/link.svg" width="16" height="16" alt="Link" />
+                                        </button>
+                                        <button type="button" class="toolbar-btn" data-action="p" title="Párrafo">
+                                            <img
+                                                src="../assets/icons/text-align-start.svg"
+                                                width="16"
+                                                height="16"
+                                                alt="Paragraph"
+                                            />
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <textarea
+                                    id="faq-answer"
+                                    name="answer"
+                                    rows="12"
+                                    placeholder="Escribí la respuesta aquí."
+                                    required
+                                ></textarea>
+                                <span class="char-count"><span id="answer-count">0</span>/∞</span>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" id="clear-faq-btn" class="btn btn-secondary">Limpiar</button>
+                                <button type="submit" id="save-faq-btn" class="btn btn-primary">
+                                    <span class="btn-text">Guardar Pregunta</span>
+                                    <span class="btn-loading" style="display: none">
+                                        <svg class="spinner" viewBox="0 0 24 24">
+                                            <circle
+                                                cx="12"
+                                                cy="12"
+                                                r="10"
+                                                stroke="currentColor"
+                                                stroke-width="3"
+                                                fill="none"
+                                                stroke-dasharray="31.4 31.4"
+                                                stroke-linecap="round"
+                                            />
+                                        </svg>
+                                        <span id="save-loading-text">Guardando...</span>
+                                    </span>
+                                </button>
                             </div>
                         </form>
-                        <div id="faq-hints-list" style="margin-top:16px;"></div>
                     </div>
 
-                    <div id="faq-drafts-loading" class="posts-loading" aria-busy="true" style="display: none;">
+                    <!-- FAQ Preview Panel -->
+                    <div class="preview-panel faq-preview">
+                        <div class="preview-header">
+                            <h2>Vista Previa</h2>
+                            <span class="preview-badge">En vivo</span>
+                        </div>
+                        <div class="preview-content">
+                            <div class="faq-preview-item">
+                                <div class="faq-preview-question">
+                                    <span id="faq-preview-question">Tu pregunta aparecerá aquí</span>
+                                    <span class="faq-preview-category" id="faq-preview-category">general</span>
+                                </div>
+                                <div class="faq-preview-answer" id="faq-preview-answer">
+                                    <p class="placeholder-text">La respuesta aparecerá aquí mientras escribís...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Newsletter Management Section -->
+                <div class="newsletter-management" id="newsletter-management" style="display: none">
+                    <div class="section-header">
+                        <h2>Suscriptores al Newsletter</h2>
+                        <button id="refresh-newsletter-btn" class="btn btn-secondary btn-sm">↺ Actualizar</button>
+                    </div>
+
+                    <div id="newsletter-loading" class="posts-loading" aria-busy="true" style="display: none">
                         <!-- Skeleton: real item markup with placeholder bars, so the swap to loaded rows does not shift. -->
-                        <div class="posts-list is-skeleton" aria-hidden="true"><div class="post-item"><div class="post-item-content"><h3 class="post-item-title"><span class="skeleton-line" style="--w:62%"></span></h3><p class="post-item-description"><span class="skeleton-line"></span><span class="skeleton-line" style="--w:72%"></span></p><div class="post-item-meta"><span class="skeleton-line" style="--w:5.4em"></span><span>•</span><span class="faq-preview-category" style="display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;">General</span></div></div><div class="post-item-actions"><span class="btn btn-sm btn-primary">Editar</span><span class="btn btn-sm btn-secondary">Publicar</span><span class="btn btn-sm btn-danger">Descartar</span></div></div><div class="post-item"><div class="post-item-content"><h3 class="post-item-title"><span class="skeleton-line" style="--w:48%"></span></h3><p class="post-item-description"><span class="skeleton-line"></span><span class="skeleton-line" style="--w:58%"></span></p><div class="post-item-meta"><span class="skeleton-line" style="--w:5.4em"></span><span>•</span><span class="faq-preview-category" style="display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;">General</span></div></div><div class="post-item-actions"><span class="btn btn-sm btn-primary">Editar</span><span class="btn btn-sm btn-secondary">Publicar</span><span class="btn btn-sm btn-danger">Descartar</span></div></div><div class="post-item"><div class="post-item-content"><h3 class="post-item-title"><span class="skeleton-line" style="--w:70%"></span></h3><p class="post-item-description"><span class="skeleton-line"></span><span class="skeleton-line" style="--w:80%"></span></p><div class="post-item-meta"><span class="skeleton-line" style="--w:5.4em"></span><span>•</span><span class="faq-preview-category" style="display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;">General</span></div></div><div class="post-item-actions"><span class="btn btn-sm btn-primary">Editar</span><span class="btn btn-sm btn-secondary">Publicar</span><span class="btn btn-sm btn-danger">Descartar</span></div></div></div>
+                        <div class="subscribers-table-wrapper is-skeleton" aria-hidden="true">
+                            <table class="subscribers-table">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Email</th>
+                                        <th>Fecha de Suscripción</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><span class="skeleton-line" style="--w: 1ch"></span></td>
+                                        <td><span class="skeleton-line" style="--w: 13em"></span></td>
+                                        <td>
+                                            <span class="skeleton-line" style="--w: 8em"></span
+                                            ><span class="skeleton-line skeleton-line--m" style="--w: 3em"></span>
+                                        </td>
+                                        <td>
+                                            <span class="btn btn-sm btn-danger"
+                                                ><img
+                                                    src="../assets/icons/trash-2.svg"
+                                                    width="16"
+                                                    height="16"
+                                                    alt=""
+                                                />Eliminar</span
+                                            >
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="skeleton-line" style="--w: 1ch"></span></td>
+                                        <td><span class="skeleton-line" style="--w: 10em"></span></td>
+                                        <td>
+                                            <span class="skeleton-line" style="--w: 8em"></span
+                                            ><span class="skeleton-line skeleton-line--m" style="--w: 3em"></span>
+                                        </td>
+                                        <td>
+                                            <span class="btn btn-sm btn-danger"
+                                                ><img
+                                                    src="../assets/icons/trash-2.svg"
+                                                    width="16"
+                                                    height="16"
+                                                    alt=""
+                                                />Eliminar</span
+                                            >
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="skeleton-line" style="--w: 1ch"></span></td>
+                                        <td><span class="skeleton-line" style="--w: 12em"></span></td>
+                                        <td>
+                                            <span class="skeleton-line" style="--w: 8em"></span
+                                            ><span class="skeleton-line skeleton-line--m" style="--w: 3em"></span>
+                                        </td>
+                                        <td>
+                                            <span class="btn btn-sm btn-danger"
+                                                ><img
+                                                    src="../assets/icons/trash-2.svg"
+                                                    width="16"
+                                                    height="16"
+                                                    alt=""
+                                                />Eliminar</span
+                                            >
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
 
-                    <div id="faq-drafts-empty" class="posts-empty" style="display: none;">
-                        <p>No hay borradores de FAQ pendientes. El próximo se genera cada dos semanas.</p>
+                    <div id="newsletter-empty" class="posts-empty" style="display: none">
+                        <p>No hay suscriptores todavía.</p>
                     </div>
 
-                    <div id="faq-drafts-list" class="posts-list"></div>
+                    <div id="newsletter-table-container" style="display: none">
+                        <div class="subscribers-table-wrapper">
+                            <table class="subscribers-table">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Email</th>
+                                        <th>Fecha de Suscripción</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="subscribers-list">
+                                    <!-- Subscribers will be rendered here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
                 </div>
-            </div>
 
-            <!-- Draft Editor Section -->
-            <div class="editor-container" id="draft-editor-container" style="display: none;">
-                <div class="editor-panel">
-                    <div class="editor-header">
-                        <h2 id="draft-editor-title">Editar borrador</h2>
-                        <button id="cancel-draft-edit-btn" type="button" class="btn btn-secondary btn-sm">← Volver</button>
+                <!-- Drafts (AI) Management Section -->
+                <div class="drafts-management" id="drafts-management" style="display: none">
+                    <div class="drafts-subnav" role="tablist" aria-label="Tipo de borrador">
+                        <button
+                            id="drafts-pill-blog"
+                            class="subpill active"
+                            type="button"
+                            role="tab"
+                            aria-selected="true"
+                            data-target="blog"
+                        >
+                            <img src="../assets/icons/scroll-text.svg" width="14" height="14" alt="" /> Blog
+                        </button>
+                        <button
+                            id="drafts-pill-faq"
+                            class="subpill"
+                            type="button"
+                            role="tab"
+                            aria-selected="false"
+                            data-target="faq"
+                        >
+                            <img src="../assets/icons/message-circle-question-mark.svg" width="14" height="14" alt="" />
+                            FAQ
+                        </button>
                     </div>
-                    <form id="draft-form" class="post-form">
-                        <div class="form-group">
-                            <label for="draft-title">Título *</label>
-                            <input type="text" id="draft-title" name="title" required maxlength="100" />
-                            <span class="char-count"><span id="draft-title-count">0</span>/100</span>
-                        </div>
-                        <div class="form-group">
-                            <label for="draft-slug">Slug (URL)</label>
-                            <input type="text" id="draft-slug" name="slug" maxlength="60" placeholder="se-genera-del-titulo" />
-                        </div>
-                        <div class="form-group">
-                            <label for="draft-description">Descripción (SEO) *</label>
-                            <textarea id="draft-description" name="description" rows="3" maxlength="160" required></textarea>
-                            <span class="char-count"><span id="draft-desc-count">0</span>/160</span>
-                        </div>
-                        <div class="form-group">
-                            <label for="draft-content">Contenido (Markdown) *</label>
-                            <textarea id="draft-content" name="content" rows="20" required></textarea>
-                            <span class="char-count"><span id="draft-content-count">0</span>/∞</span>
-                        </div>
-                        <div id="draft-sources" class="form-group" style="display:none;">
-                            <label>Fuentes consultadas por la IA</label>
-                            <ul id="draft-sources-list" style="margin:0;padding-left:20px;color:#5a5a64;font-size:13px;line-height:1.6;"></ul>
-                        </div>
-                        <div class="form-actions" style="flex-wrap:wrap;gap:8px;">
-                            <button type="button" id="draft-discard-btn" class="btn btn-danger btn-sm">Descartar</button>
-                            <button type="submit" id="draft-save-btn" class="btn btn-secondary">Guardar cambios</button>
-                            <button type="button" id="draft-publish-btn" class="btn btn-primary">Publicar y enviar newsletter</button>
-                        </div>
-                    </form>
-                </div>
-                <div class="preview-panel">
-                    <div class="preview-header">
-                        <h2>Vista Previa</h2>
-                        <span class="preview-badge">En vivo</span>
-                    </div>
-                    <div class="preview-content">
-                        <article class="preview-article">
-                            <h1 id="draft-preview-title" class="preview-title">Tu título aparecerá aquí</h1>
-                            <p id="draft-preview-description" class="preview-description">La descripción aparecerá aquí…</p>
-                            <hr>
-                            <div id="draft-preview-body" class="preview-body">
-                                <p class="placeholder-text">El contenido de tu artículo se mostrará aquí mientras editás…</p>
+
+                    <div id="blog-drafts-panel">
+                        <div class="section-header">
+                            <h2>Borradores de blog generados por IA</h2>
+                            <div style="display: flex; gap: 8px; flex-wrap: wrap">
+                                <button id="refresh-drafts-btn" class="btn btn-secondary btn-sm">↺ Actualizar</button>
+                                <button
+                                    id="generate-draft-btn"
+                                    class="btn btn-primary btn-sm"
+                                    title="Forzar la generación ahora (sin esperar al viernes)"
+                                >
+                                    Generar borrador ahora
+                                </button>
                             </div>
-                        </article>
-                    </div>
-                </div>
-            </div>
-
-            <!-- FAQ Draft Editor Section -->
-            <div class="editor-container" id="faq-draft-editor-container" style="display: none;">
-                <div class="editor-panel">
-                    <div class="editor-header">
-                        <h2 id="faq-draft-editor-title">Editar borrador de FAQ</h2>
-                        <button id="cancel-faq-draft-edit-btn" type="button" class="btn btn-secondary btn-sm">← Volver</button>
-                    </div>
-                    <form id="faq-draft-form" class="post-form">
-                        <div class="form-group">
-                            <label for="faq-draft-question">Pregunta <span class="required">*</span></label>
-                            <div class="input-with-count">
-                                <input type="text" id="faq-draft-question" name="question" required maxlength="200" />
-                                <span class="char-count"><span id="faq-draft-question-count">0</span>/200</span>
-                            </div>
                         </div>
 
-                        <div class="form-group">
-                            <label for="faq-draft-category">Categoría <span class="required">*</span></label>
-                            <select id="faq-draft-category" name="category" required>
-                                <option value="general">General</option>
-                                <option value="cobertura">Coberturas</option>
-                                <option value="cotizacion">Cotización</option>
-                                <option value="art">ART</option>
-                                <option value="siniestro">Siniestros</option>
-                                <option value="vehiculos">Vehículos</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="faq-draft-answer">Respuesta <span class="required">*</span></label>
-                            <div class="faq-toolbar" data-target="faq-draft-answer">
-                                <div class="toolbar-group">
-                                    <button type="button" class="toolbar-btn" data-action="bold" title="Negrita">
-                                        <img src="../assets/icons/bold.svg" width="16" height="16" alt="Bold">
-                                    </button>
-                                    <button type="button" class="toolbar-btn" data-action="italic" title="Cursiva">
-                                        <img src="../assets/icons/italic.svg" width="16" height="16" alt="Italic">
+                        <!-- Topic hint card -->
+                        <div
+                            class="post-item"
+                            style="
+                                display: block;
+                                margin-bottom: 24px;
+                                padding: 20px;
+                                background: #fffbf0;
+                                border-color: #f5d99a;
+                            "
+                        >
+                            <h3 class="post-item-title" style="margin-bottom: 8px">Próximo tema</h3>
+                            <p class="post-item-description" style="margin-bottom: 12px">
+                                Si esta semana hay alguna novedad que quieras que el borrador del viernes desarrolle,
+                                dejala acá. La IA va a buscar en fuentes oficiales y armar el artículo en base a tu
+                                sugerencia.
+                            </p>
+                            <form id="hint-form">
+                                <textarea
+                                    id="hint-input"
+                                    name="hint"
+                                    rows="3"
+                                    maxlength="500"
+                                    placeholder="Ej: La SSN sacó la resolución 1234/2026 sobre seguros de motovehículos."
+                                    style="
+                                        width: 100%;
+                                        padding: 12px;
+                                        border: 1px solid rgba(16, 16, 22, 0.15);
+                                        border-radius: 8px;
+                                        font-family: inherit;
+                                        font-size: 14px;
+                                        resize: vertical;
+                                    "
+                                ></textarea>
+                                <div
+                                    style="
+                                        display: flex;
+                                        justify-content: space-between;
+                                        align-items: center;
+                                        margin-top: 8px;
+                                    "
+                                >
+                                    <span class="char-count"><span id="hint-count">0</span>/500</span>
+                                    <button id="hint-submit-btn" type="submit" class="btn btn-primary btn-sm">
+                                        Guardar tema
                                     </button>
                                 </div>
-                                <span class="toolbar-divider"></span>
-                                <div class="toolbar-group">
-                                    <button type="button" class="toolbar-btn" data-action="ul" title="Lista">
-                                        <img src="../assets/icons/list.svg" width="16" height="16" alt="Unordered list">
-                                    </button>
-                                    <button type="button" class="toolbar-btn" data-action="ol" title="Lista numerada">
-                                        <img src="../assets/icons/list-ordered.svg" width="16" height="16" alt="Ordered list">
+                            </form>
+                            <div id="hints-list" style="margin-top: 16px"></div>
+                        </div>
+
+                        <div id="drafts-loading" class="posts-loading" aria-busy="true" style="display: none">
+                            <!-- Skeleton: real item markup with placeholder bars, so the swap to loaded rows does not shift. -->
+                            <div class="posts-list is-skeleton" aria-hidden="true">
+                                <div class="post-item">
+                                    <div class="post-item-content">
+                                        <h3 class="post-item-title">
+                                            <span class="skeleton-line" style="--w: 62%"></span>
+                                        </h3>
+                                        <p class="post-item-description">
+                                            <span class="skeleton-line"></span
+                                            ><span class="skeleton-line" style="--w: 72%"></span>
+                                        </p>
+                                        <div class="post-item-meta">
+                                            <span class="skeleton-line" style="--w: 5.4em"></span><span>•</span
+                                            ><span class="post-item-slug"
+                                                ><span class="skeleton-line" style="--w: 16em"></span
+                                            ></span>
+                                        </div>
+                                    </div>
+                                    <div class="post-item-actions">
+                                        <span class="btn btn-sm btn-primary">Editar</span
+                                        ><span class="btn btn-sm btn-secondary">Publicar</span
+                                        ><span class="btn btn-sm btn-danger">Descartar</span>
+                                    </div>
+                                </div>
+                                <div class="post-item">
+                                    <div class="post-item-content">
+                                        <h3 class="post-item-title">
+                                            <span class="skeleton-line" style="--w: 48%"></span>
+                                        </h3>
+                                        <p class="post-item-description">
+                                            <span class="skeleton-line"></span
+                                            ><span class="skeleton-line" style="--w: 58%"></span>
+                                        </p>
+                                        <div class="post-item-meta">
+                                            <span class="skeleton-line" style="--w: 5.4em"></span><span>•</span
+                                            ><span class="post-item-slug"
+                                                ><span class="skeleton-line" style="--w: 12em"></span
+                                            ></span>
+                                        </div>
+                                    </div>
+                                    <div class="post-item-actions">
+                                        <span class="btn btn-sm btn-primary">Editar</span
+                                        ><span class="btn btn-sm btn-secondary">Publicar</span
+                                        ><span class="btn btn-sm btn-danger">Descartar</span>
+                                    </div>
+                                </div>
+                                <div class="post-item">
+                                    <div class="post-item-content">
+                                        <h3 class="post-item-title">
+                                            <span class="skeleton-line" style="--w: 70%"></span>
+                                        </h3>
+                                        <p class="post-item-description">
+                                            <span class="skeleton-line"></span
+                                            ><span class="skeleton-line" style="--w: 80%"></span>
+                                        </p>
+                                        <div class="post-item-meta">
+                                            <span class="skeleton-line" style="--w: 5.4em"></span><span>•</span
+                                            ><span class="post-item-slug"
+                                                ><span class="skeleton-line" style="--w: 14em"></span
+                                            ></span>
+                                        </div>
+                                    </div>
+                                    <div class="post-item-actions">
+                                        <span class="btn btn-sm btn-primary">Editar</span
+                                        ><span class="btn btn-sm btn-secondary">Publicar</span
+                                        ><span class="btn btn-sm btn-danger">Descartar</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="drafts-empty" class="posts-empty" style="display: none">
+                            <p>No hay borradores pendientes. El próximo se genera el viernes a las 8:00 AM.</p>
+                        </div>
+
+                        <div id="drafts-list" class="posts-list"></div>
+                    </div>
+
+                    <div id="faq-drafts-panel" style="display: none">
+                        <div class="section-header">
+                            <h2>Borradores de FAQ generados por IA</h2>
+                            <div style="display: flex; gap: 8px; flex-wrap: wrap">
+                                <button id="refresh-faq-drafts-btn" class="btn btn-secondary btn-sm">
+                                    ↺ Actualizar
+                                </button>
+                                <button
+                                    id="generate-faq-draft-btn"
+                                    class="btn btn-primary btn-sm"
+                                    title="Forzar la generación ahora"
+                                >
+                                    Generar FAQ ahora
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- FAQ topic hint card -->
+                        <div
+                            class="post-item"
+                            style="
+                                display: block;
+                                margin-bottom: 24px;
+                                padding: 20px;
+                                background: #fffbf0;
+                                border-color: #f5d99a;
+                            "
+                        >
+                            <h3 class="post-item-title" style="margin-bottom: 8px">Próxima FAQ</h3>
+                            <p class="post-item-description" style="margin-bottom: 12px">
+                                Si te llega una consulta recurrente que querés que la IA convierta en FAQ, dejala acá.
+                                La IA va a buscar el fundamento legal en fuentes oficiales argentinas y proponer la
+                                respuesta.
+                            </p>
+                            <form id="faq-hint-form">
+                                <textarea
+                                    id="faq-hint-input"
+                                    name="hint"
+                                    rows="3"
+                                    maxlength="500"
+                                    placeholder="Ej: ¿Qué pasa si denuncio un siniestro fuera del plazo de 3 días?"
+                                    style="
+                                        width: 100%;
+                                        padding: 12px;
+                                        border: 1px solid rgba(16, 16, 22, 0.15);
+                                        border-radius: 8px;
+                                        font-family: inherit;
+                                        font-size: 14px;
+                                        resize: vertical;
+                                    "
+                                ></textarea>
+                                <div
+                                    style="
+                                        display: flex;
+                                        justify-content: space-between;
+                                        align-items: center;
+                                        margin-top: 8px;
+                                    "
+                                >
+                                    <span class="char-count"><span id="faq-hint-count">0</span>/500</span>
+                                    <button id="faq-hint-submit-btn" type="submit" class="btn btn-primary btn-sm">
+                                        Guardar tema
                                     </button>
                                 </div>
-                                <span class="toolbar-divider"></span>
-                                <div class="toolbar-group">
-                                    <button type="button" class="toolbar-btn" data-action="link" title="Insertar enlace">
-                                        <img src="../assets/icons/link.svg" width="16" height="16" alt="Link">
-                                    </button>
-                                    <button type="button" class="toolbar-btn" data-action="p" title="Párrafo">
-                                        <img src="../assets/icons/text-align-start.svg" width="16" height="16" alt="Paragraph">
-                                    </button>
+                            </form>
+                            <div id="faq-hints-list" style="margin-top: 16px"></div>
+                        </div>
+
+                        <div id="faq-drafts-loading" class="posts-loading" aria-busy="true" style="display: none">
+                            <!-- Skeleton: real item markup with placeholder bars, so the swap to loaded rows does not shift. -->
+                            <div class="posts-list is-skeleton" aria-hidden="true">
+                                <div class="post-item">
+                                    <div class="post-item-content">
+                                        <h3 class="post-item-title">
+                                            <span class="skeleton-line" style="--w: 62%"></span>
+                                        </h3>
+                                        <p class="post-item-description">
+                                            <span class="skeleton-line"></span
+                                            ><span class="skeleton-line" style="--w: 72%"></span>
+                                        </p>
+                                        <div class="post-item-meta">
+                                            <span class="skeleton-line" style="--w: 5.4em"></span><span>•</span
+                                            ><span
+                                                class="faq-preview-category"
+                                                style="
+                                                    display: inline-block;
+                                                    padding: 2px 8px;
+                                                    border-radius: 4px;
+                                                    font-size: 11px;
+                                                    font-weight: 600;
+                                                    text-transform: uppercase;
+                                                    letter-spacing: 0.04em;
+                                                "
+                                                >General</span
+                                            >
+                                        </div>
+                                    </div>
+                                    <div class="post-item-actions">
+                                        <span class="btn btn-sm btn-primary">Editar</span
+                                        ><span class="btn btn-sm btn-secondary">Publicar</span
+                                        ><span class="btn btn-sm btn-danger">Descartar</span>
+                                    </div>
+                                </div>
+                                <div class="post-item">
+                                    <div class="post-item-content">
+                                        <h3 class="post-item-title">
+                                            <span class="skeleton-line" style="--w: 48%"></span>
+                                        </h3>
+                                        <p class="post-item-description">
+                                            <span class="skeleton-line"></span
+                                            ><span class="skeleton-line" style="--w: 58%"></span>
+                                        </p>
+                                        <div class="post-item-meta">
+                                            <span class="skeleton-line" style="--w: 5.4em"></span><span>•</span
+                                            ><span
+                                                class="faq-preview-category"
+                                                style="
+                                                    display: inline-block;
+                                                    padding: 2px 8px;
+                                                    border-radius: 4px;
+                                                    font-size: 11px;
+                                                    font-weight: 600;
+                                                    text-transform: uppercase;
+                                                    letter-spacing: 0.04em;
+                                                "
+                                                >General</span
+                                            >
+                                        </div>
+                                    </div>
+                                    <div class="post-item-actions">
+                                        <span class="btn btn-sm btn-primary">Editar</span
+                                        ><span class="btn btn-sm btn-secondary">Publicar</span
+                                        ><span class="btn btn-sm btn-danger">Descartar</span>
+                                    </div>
+                                </div>
+                                <div class="post-item">
+                                    <div class="post-item-content">
+                                        <h3 class="post-item-title">
+                                            <span class="skeleton-line" style="--w: 70%"></span>
+                                        </h3>
+                                        <p class="post-item-description">
+                                            <span class="skeleton-line"></span
+                                            ><span class="skeleton-line" style="--w: 80%"></span>
+                                        </p>
+                                        <div class="post-item-meta">
+                                            <span class="skeleton-line" style="--w: 5.4em"></span><span>•</span
+                                            ><span
+                                                class="faq-preview-category"
+                                                style="
+                                                    display: inline-block;
+                                                    padding: 2px 8px;
+                                                    border-radius: 4px;
+                                                    font-size: 11px;
+                                                    font-weight: 600;
+                                                    text-transform: uppercase;
+                                                    letter-spacing: 0.04em;
+                                                "
+                                                >General</span
+                                            >
+                                        </div>
+                                    </div>
+                                    <div class="post-item-actions">
+                                        <span class="btn btn-sm btn-primary">Editar</span
+                                        ><span class="btn btn-sm btn-secondary">Publicar</span
+                                        ><span class="btn btn-sm btn-danger">Descartar</span>
+                                    </div>
                                 </div>
                             </div>
-                            <textarea id="faq-draft-answer" name="answer" rows="14" required placeholder="Escribí la respuesta en HTML simple."></textarea>
-                            <span class="char-count"><span id="faq-draft-answer-count">0</span>/∞</span>
                         </div>
 
-                        <div id="faq-draft-sources" class="form-group" style="display:none;">
-                            <label>Fuentes consultadas por la IA</label>
-                            <ul id="faq-draft-sources-list" style="margin:0;padding-left:20px;color:#5a5a64;font-size:13px;line-height:1.6;"></ul>
+                        <div id="faq-drafts-empty" class="posts-empty" style="display: none">
+                            <p>No hay borradores de FAQ pendientes. El próximo se genera cada dos semanas.</p>
                         </div>
 
-                        <div class="form-actions" style="flex-wrap:wrap;gap:8px;">
-                            <button type="button" id="faq-draft-discard-btn" class="btn btn-danger btn-sm">Descartar</button>
-                            <button type="submit" id="faq-draft-save-btn" class="btn btn-secondary">Guardar cambios</button>
-                            <button type="button" id="faq-draft-publish-btn" class="btn btn-primary">Publicar FAQ</button>
-                        </div>
-                    </form>
-                </div>
-                <div class="preview-panel faq-preview">
-                    <div class="preview-header">
-                        <h2>Vista Previa</h2>
-                        <span class="preview-badge">En vivo</span>
-                    </div>
-                    <div class="preview-content">
-                        <div class="faq-preview-item">
-                            <div class="faq-preview-question">
-                                <span id="faq-draft-preview-question">Tu pregunta aparecerá aquí</span>
-                                <span class="faq-preview-category" id="faq-draft-preview-category">general</span>
-                            </div>
-                            <div class="faq-preview-answer" id="faq-draft-preview-answer">
-                                <p class="placeholder-text">La respuesta aparecerá aquí mientras editás…</p>
-                            </div>
-                        </div>
+                        <div id="faq-drafts-list" class="posts-list"></div>
                     </div>
                 </div>
-            </div>
 
-            <!-- Navigation Toggle -->
-            <div class="admin-nav">
-                <button id="show-drafts-btn" class="nav-btn"><img src="../assets/icons/scroll-text.svg" width="16" height="16" alt="" style="vertical-align: middle; margin-right: 4px;"> Borradores</button>
-                <button id="show-blog-btn" class="nav-btn active"><img src="../assets/icons/scroll-text.svg" width="16" height="16" alt="" style="vertical-align: middle; margin-right: 4px;"> Blog</button>
-                <button id="show-faq-btn" class="nav-btn"><img src="../assets/icons/message-circle-question-mark.svg" width="16" height="16" alt="" style="vertical-align: middle; margin-right: 4px;"> FAQ</button>
-                <button id="show-newsletter-btn" class="nav-btn"><img src="../assets/icons/newspaper.svg" width="16" height="16" alt="" style="vertical-align: middle; margin-right: 4px;"> Suscriptores</button>
-            </div>
-        </main>
-
-        <!-- Success Modal -->
-        <div id="success-modal" class="modal" style="display: none;">
-            <div class="modal-content">
-                <div class="modal-icon success">✓</div>
-                <h2>¡Artículo Publicado!</h2>
-                <p>Tu artículo fue publicado exitosamente. En unos minutos estará disponible en el blog.</p>
-                <div class="modal-actions">
-                    <a id="view-post-link" href="#" target="_blank" class="btn btn-primary">Ver Artículo</a>
-                    <button id="new-post-btn" class="btn btn-secondary">Escribir Otro</button>
+                <!-- Draft Editor Section -->
+                <div class="editor-container" id="draft-editor-container" style="display: none">
+                    <div class="editor-panel">
+                        <div class="editor-header">
+                            <h2 id="draft-editor-title">Editar borrador</h2>
+                            <button id="cancel-draft-edit-btn" type="button" class="btn btn-secondary btn-sm">
+                                ← Volver
+                            </button>
+                        </div>
+                        <form id="draft-form" class="post-form">
+                            <div class="form-group">
+                                <label for="draft-title">Título *</label>
+                                <input type="text" id="draft-title" name="title" required maxlength="100" />
+                                <span class="char-count"><span id="draft-title-count">0</span>/100</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="draft-slug">Slug (URL)</label>
+                                <input
+                                    type="text"
+                                    id="draft-slug"
+                                    name="slug"
+                                    maxlength="60"
+                                    placeholder="se-genera-del-titulo"
+                                />
+                            </div>
+                            <div class="form-group">
+                                <label for="draft-description">Descripción (SEO) *</label>
+                                <textarea
+                                    id="draft-description"
+                                    name="description"
+                                    rows="3"
+                                    maxlength="160"
+                                    required
+                                ></textarea>
+                                <span class="char-count"><span id="draft-desc-count">0</span>/160</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="draft-content">Contenido (Markdown) *</label>
+                                <textarea id="draft-content" name="content" rows="20" required></textarea>
+                                <span class="char-count"><span id="draft-content-count">0</span>/∞</span>
+                            </div>
+                            <div id="draft-sources" class="form-group" style="display: none">
+                                <label>Fuentes consultadas por la IA</label>
+                                <ul
+                                    id="draft-sources-list"
+                                    style="
+                                        margin: 0;
+                                        padding-left: 20px;
+                                        color: #5a5a64;
+                                        font-size: 13px;
+                                        line-height: 1.6;
+                                    "
+                                ></ul>
+                            </div>
+                            <div class="form-actions" style="flex-wrap: wrap; gap: 8px">
+                                <button type="button" id="draft-discard-btn" class="btn btn-danger btn-sm">
+                                    Descartar
+                                </button>
+                                <button type="submit" id="draft-save-btn" class="btn btn-secondary">
+                                    Guardar cambios
+                                </button>
+                                <button type="button" id="draft-publish-btn" class="btn btn-primary">
+                                    Publicar y enviar newsletter
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="preview-panel">
+                        <div class="preview-header">
+                            <h2>Vista Previa</h2>
+                            <span class="preview-badge">En vivo</span>
+                        </div>
+                        <div class="preview-content">
+                            <article class="preview-article">
+                                <h1 id="draft-preview-title" class="preview-title">Tu título aparecerá aquí</h1>
+                                <p id="draft-preview-description" class="preview-description">
+                                    La descripción aparecerá aquí…
+                                </p>
+                                <hr />
+                                <div id="draft-preview-body" class="preview-body">
+                                    <p class="placeholder-text">
+                                        El contenido de tu artículo se mostrará aquí mientras editás…
+                                    </p>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
 
-        <!-- Error Modal -->
-        <div id="error-modal" class="modal" style="display: none;">
-            <div class="modal-content">
-                <div class="modal-icon error">✕</div>
-                <h2>Error al Publicar</h2>
-                <p id="error-message">Ocurrió un error inesperado. Por favor, intentá de nuevo.</p>
-                <div class="modal-actions">
-                    <button id="close-error-btn" class="btn btn-primary">Entendido</button>
+                <!-- FAQ Draft Editor Section -->
+                <div class="editor-container" id="faq-draft-editor-container" style="display: none">
+                    <div class="editor-panel">
+                        <div class="editor-header">
+                            <h2 id="faq-draft-editor-title">Editar borrador de FAQ</h2>
+                            <button id="cancel-faq-draft-edit-btn" type="button" class="btn btn-secondary btn-sm">
+                                ← Volver
+                            </button>
+                        </div>
+                        <form id="faq-draft-form" class="post-form">
+                            <div class="form-group">
+                                <label for="faq-draft-question">Pregunta <span class="required">*</span></label>
+                                <div class="input-with-count">
+                                    <input
+                                        type="text"
+                                        id="faq-draft-question"
+                                        name="question"
+                                        required
+                                        maxlength="200"
+                                    />
+                                    <span class="char-count"><span id="faq-draft-question-count">0</span>/200</span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="faq-draft-category">Categoría <span class="required">*</span></label>
+                                <select id="faq-draft-category" name="category" required>
+                                    <option value="general">General</option>
+                                    <option value="cobertura">Coberturas</option>
+                                    <option value="cotizacion">Cotización</option>
+                                    <option value="art">ART</option>
+                                    <option value="siniestro">Siniestros</option>
+                                    <option value="vehiculos">Vehículos</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="faq-draft-answer">Respuesta <span class="required">*</span></label>
+                                <div class="faq-toolbar" data-target="faq-draft-answer">
+                                    <div class="toolbar-group">
+                                        <button type="button" class="toolbar-btn" data-action="bold" title="Negrita">
+                                            <img src="../assets/icons/bold.svg" width="16" height="16" alt="Bold" />
+                                        </button>
+                                        <button type="button" class="toolbar-btn" data-action="italic" title="Cursiva">
+                                            <img src="../assets/icons/italic.svg" width="16" height="16" alt="Italic" />
+                                        </button>
+                                    </div>
+                                    <span class="toolbar-divider"></span>
+                                    <div class="toolbar-group">
+                                        <button type="button" class="toolbar-btn" data-action="ul" title="Lista">
+                                            <img
+                                                src="../assets/icons/list.svg"
+                                                width="16"
+                                                height="16"
+                                                alt="Unordered list"
+                                            />
+                                        </button>
+                                        <button
+                                            type="button"
+                                            class="toolbar-btn"
+                                            data-action="ol"
+                                            title="Lista numerada"
+                                        >
+                                            <img
+                                                src="../assets/icons/list-ordered.svg"
+                                                width="16"
+                                                height="16"
+                                                alt="Ordered list"
+                                            />
+                                        </button>
+                                    </div>
+                                    <span class="toolbar-divider"></span>
+                                    <div class="toolbar-group">
+                                        <button
+                                            type="button"
+                                            class="toolbar-btn"
+                                            data-action="link"
+                                            title="Insertar enlace"
+                                        >
+                                            <img src="../assets/icons/link.svg" width="16" height="16" alt="Link" />
+                                        </button>
+                                        <button type="button" class="toolbar-btn" data-action="p" title="Párrafo">
+                                            <img
+                                                src="../assets/icons/text-align-start.svg"
+                                                width="16"
+                                                height="16"
+                                                alt="Paragraph"
+                                            />
+                                        </button>
+                                    </div>
+                                </div>
+                                <textarea
+                                    id="faq-draft-answer"
+                                    name="answer"
+                                    rows="14"
+                                    required
+                                    placeholder="Escribí la respuesta en HTML simple."
+                                ></textarea>
+                                <span class="char-count"><span id="faq-draft-answer-count">0</span>/∞</span>
+                            </div>
+
+                            <div id="faq-draft-sources" class="form-group" style="display: none">
+                                <label>Fuentes consultadas por la IA</label>
+                                <ul
+                                    id="faq-draft-sources-list"
+                                    style="
+                                        margin: 0;
+                                        padding-left: 20px;
+                                        color: #5a5a64;
+                                        font-size: 13px;
+                                        line-height: 1.6;
+                                    "
+                                ></ul>
+                            </div>
+
+                            <div class="form-actions" style="flex-wrap: wrap; gap: 8px">
+                                <button type="button" id="faq-draft-discard-btn" class="btn btn-danger btn-sm">
+                                    Descartar
+                                </button>
+                                <button type="submit" id="faq-draft-save-btn" class="btn btn-secondary">
+                                    Guardar cambios
+                                </button>
+                                <button type="button" id="faq-draft-publish-btn" class="btn btn-primary">
+                                    Publicar FAQ
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="preview-panel faq-preview">
+                        <div class="preview-header">
+                            <h2>Vista Previa</h2>
+                            <span class="preview-badge">En vivo</span>
+                        </div>
+                        <div class="preview-content">
+                            <div class="faq-preview-item">
+                                <div class="faq-preview-question">
+                                    <span id="faq-draft-preview-question">Tu pregunta aparecerá aquí</span>
+                                    <span class="faq-preview-category" id="faq-draft-preview-category">general</span>
+                                </div>
+                                <div class="faq-preview-answer" id="faq-draft-preview-answer">
+                                    <p class="placeholder-text">La respuesta aparecerá aquí mientras editás…</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
 
-        <!-- Delete Confirmation Modal -->
-        <div id="delete-modal" class="modal" style="display: none;">
-            <div class="modal-content">
-                <div class="modal-icon warning">⚠</div>
-                <h2>¿Eliminar Artículo?</h2>
-                <p id="delete-message">¿Estás seguro de que querés eliminar este artículo? Esta acción no se puede
-                    deshacer.</p>
-                <p id="delete-post-title" class="delete-post-title"></p>
-                <div class="modal-actions">
-                    <button id="cancel-delete-btn" class="btn btn-secondary">Cancelar</button>
-                    <button id="confirm-delete-btn" class="btn btn-danger">
-                        <span class="btn-text">Eliminar</span>
-                        <span class="btn-loading" style="display: none;">
-                            <svg class="spinner" viewBox="0 0 24 24">
-                                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none"
-                                    stroke-dasharray="31.4 31.4" stroke-linecap="round" />
-                            </svg>
-                            Eliminando...
-                        </span>
+                <!-- Navigation Toggle -->
+                <div class="admin-nav">
+                    <button id="show-drafts-btn" class="nav-btn">
+                        <img
+                            src="../assets/icons/scroll-text.svg"
+                            width="16"
+                            height="16"
+                            alt=""
+                            style="vertical-align: middle; margin-right: 4px"
+                        />
+                        Borradores
+                    </button>
+                    <button id="show-blog-btn" class="nav-btn active">
+                        <img
+                            src="../assets/icons/scroll-text.svg"
+                            width="16"
+                            height="16"
+                            alt=""
+                            style="vertical-align: middle; margin-right: 4px"
+                        />
+                        Blog
+                    </button>
+                    <button id="show-faq-btn" class="nav-btn">
+                        <img
+                            src="../assets/icons/message-circle-question-mark.svg"
+                            width="16"
+                            height="16"
+                            alt=""
+                            style="vertical-align: middle; margin-right: 4px"
+                        />
+                        FAQ
+                    </button>
+                    <button id="show-newsletter-btn" class="nav-btn">
+                        <img
+                            src="../assets/icons/newspaper.svg"
+                            width="16"
+                            height="16"
+                            alt=""
+                            style="vertical-align: middle; margin-right: 4px"
+                        />
+                        Suscriptores
                     </button>
                 </div>
-            </div>
-        </div>
+            </main>
 
-        <!-- Generic Confirmation Modal -->
-        <div id="confirm-modal" class="modal" style="display: none;">
-            <div class="modal-content">
-                <div class="modal-icon warning">⚠</div>
-                <h2 id="confirm-title">Confirmar acción</h2>
-                <p id="confirm-message">¿Estás seguro?</p>
-                <div class="modal-actions">
-                    <button id="confirm-cancel-btn" class="btn btn-secondary">Cancelar</button>
-                    <button id="confirm-ok-btn" class="btn btn-primary">Confirmar</button>
+            <!-- Success Modal -->
+            <div id="success-modal" class="modal" style="display: none">
+                <div class="modal-content">
+                    <div class="modal-icon success">✓</div>
+                    <h2>¡Artículo Publicado!</h2>
+                    <p>Tu artículo fue publicado exitosamente. En unos minutos estará disponible en el blog.</p>
+                    <div class="modal-actions">
+                        <a id="view-post-link" href="#" target="_blank" class="btn btn-primary">Ver Artículo</a>
+                        <button id="new-post-btn" class="btn btn-secondary">Escribir Otro</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Error Modal -->
+            <div id="error-modal" class="modal" style="display: none">
+                <div class="modal-content">
+                    <div class="modal-icon error">✕</div>
+                    <h2>Error al Publicar</h2>
+                    <p id="error-message">Ocurrió un error inesperado. Por favor, intentá de nuevo.</p>
+                    <div class="modal-actions">
+                        <button id="close-error-btn" class="btn btn-primary">Entendido</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Delete Confirmation Modal -->
+            <div id="delete-modal" class="modal" style="display: none">
+                <div class="modal-content">
+                    <div class="modal-icon warning">⚠</div>
+                    <h2>¿Eliminar Artículo?</h2>
+                    <p id="delete-message">
+                        ¿Estás seguro de que querés eliminar este artículo? Esta acción no se puede deshacer.
+                    </p>
+                    <p id="delete-post-title" class="delete-post-title"></p>
+                    <div class="modal-actions">
+                        <button id="cancel-delete-btn" class="btn btn-secondary">Cancelar</button>
+                        <button id="confirm-delete-btn" class="btn btn-danger">
+                            <span class="btn-text">Eliminar</span>
+                            <span class="btn-loading" style="display: none">
+                                <svg class="spinner" viewBox="0 0 24 24">
+                                    <circle
+                                        cx="12"
+                                        cy="12"
+                                        r="10"
+                                        stroke="currentColor"
+                                        stroke-width="3"
+                                        fill="none"
+                                        stroke-dasharray="31.4 31.4"
+                                        stroke-linecap="round"
+                                    />
+                                </svg>
+                                Eliminando...
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Generic Confirmation Modal -->
+            <div id="confirm-modal" class="modal" style="display: none">
+                <div class="modal-content">
+                    <div class="modal-icon warning">⚠</div>
+                    <h2 id="confirm-title">Confirmar acción</h2>
+                    <p id="confirm-message">¿Estás seguro?</p>
+                    <div class="modal-actions">
+                        <button id="confirm-cancel-btn" class="btn btn-secondary">Cancelar</button>
+                        <button id="confirm-ok-btn" class="btn btn-primary">Confirmar</button>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
 
-    <!-- Toast Container -->
-    <div id="toast-container" class="toast-container"></div>
+        <!-- Toast Container -->
+        <div id="toast-container" class="toast-container"></div>
 
-    <script src="../assets/js/env-config.js?v=3"></script>
-    <!-- Core module: config, auth, DOM, utilities (must load first) -->
-    <script src="admin-core.js?v=4"></script>
-    <!-- Blog module: blog CRUD and editor (depends on core) -->
-    <script src="admin-blog.js?v=4"></script>
-    <!-- Drafts module: AI-generated weekly drafts (depends on core, loads after blog) -->
-    <script src="admin-drafts.js?v=6"></script>
-    <!-- FAQ module: FAQ CRUD and editor (depends on core, loads after blog) -->
-    <script src="admin-faq.js?v=4"></script>
-    <!-- FAQ Drafts module: AI-generated FAQ drafts (depends on core, loads after admin-drafts) -->
-    <script src="admin-faq-drafts.js?v=3"></script>
-    <!-- Newsletter module: newsletter subscribers management (depends on core) -->
-    <script src="admin-newsletter.js?v=2"></script>
-</body>
-
+        <script src="../assets/js/env-config.js?v=3"></script>
+        <!-- Core module: config, auth, DOM, utilities (must load first) -->
+        <script src="admin-core.js?v=4"></script>
+        <!-- Blog module: blog CRUD and editor (depends on core) -->
+        <script src="admin-blog.js?v=4"></script>
+        <!-- Drafts module: AI-generated weekly drafts (depends on core, loads after blog) -->
+        <script src="admin-drafts.js?v=6"></script>
+        <!-- FAQ module: FAQ CRUD and editor (depends on core, loads after blog) -->
+        <script src="admin-faq.js?v=4"></script>
+        <!-- FAQ Drafts module: AI-generated FAQ drafts (depends on core, loads after admin-drafts) -->
+        <script src="admin-faq-drafts.js?v=3"></script>
+        <!-- Newsletter module: newsletter subscribers management (depends on core) -->
+        <script src="admin-newsletter.js?v=2"></script>
+    </body>
 </html>

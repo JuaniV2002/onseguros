@@ -113,7 +113,11 @@
         // Descripción
         const descripcion = document.getElementById('descripcion');
         if (!descripcion.value.trim() || descripcion.value.trim().length < 20) {
-            setFieldError('descripcion', 'descripcion-error', 'Por favor describí el accidente (mínimo 20 caracteres).');
+            setFieldError(
+                'descripcion',
+                'descripcion-error',
+                'Por favor describí el accidente (mínimo 20 caracteres).',
+            );
             valid = false;
         }
 
@@ -137,8 +141,12 @@
     // Builds one "*Title*" block with only the filled lines; '' if all empty
     function buildGroup(title, rows) {
         const lines = rows
-            .filter(function (row) { return row[1]; })
-            .map(function (row) { return row[0] + ': ' + row[1]; });
+            .filter(function (row) {
+                return row[1];
+            })
+            .map(function (row) {
+                return row[0] + ': ' + row[1];
+            });
         return lines.length ? '*' + title + '*\n' + lines.join('\n') : '';
     }
 
@@ -164,7 +172,10 @@
                 ['Fecha', fecha ? formatDate(fecha) : ''],
                 ['Hora', fieldValue('hora-siniestro')],
                 ['Lugar', fieldValue('lugar-siniestro')],
-                ['Denuncia policial', denuncia === 'Sí' && numeroDenuncia ? 'Sí (N° ' + numeroDenuncia + ')' : denuncia],
+                [
+                    'Denuncia policial',
+                    denuncia === 'Sí' && numeroDenuncia ? 'Sí (N° ' + numeroDenuncia + ')' : denuncia,
+                ],
                 ['Descripción', fieldValue('descripcion')],
             ]),
             buildGroup('Tercero involucrado', [
@@ -217,4 +228,3 @@
         fechaInput.setAttribute('max', today);
     }
 })();
-

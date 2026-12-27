@@ -13,14 +13,13 @@
  */
 
 const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
+    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
 };
 
-const GEMINI_API_KEY = Deno.env.get("GEMINI_API_KEY") ?? "";
-const GEMINI_MODEL = "gemini-2.5-flash";
+const GEMINI_API_KEY = Deno.env.get('GEMINI_API_KEY') ?? '';
+const GEMINI_MODEL = 'gemini-2.5-flash';
 const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_API_KEY}`;
 
 // ---------------------------------------------------------------------------
@@ -145,92 +144,91 @@ REGLAS ESTRICTAS PARA EL RESUMEN:
 // Types
 // ---------------------------------------------------------------------------
 interface Message {
-  role: "user" | "assistant";
-  content: string;
+    role: 'user' | 'assistant';
+    content: string;
 }
 
 interface RequestBody {
-  messages: Message[];
+    messages: Message[];
 }
 
 interface GeminiContent {
-  role: "user" | "model";
-  parts: Array<{ text: string }>;
+    role: 'user' | 'model';
+    parts: Array<{ text: string }>;
 }
 
 // ---------------------------------------------------------------------------
 // Handler
 // ---------------------------------------------------------------------------
 Deno.serve(async (req: Request): Promise<Response> => {
-  // Handle CORS preflight
-  if (req.method === "OPTIONS") {
-    return new Response("ok", { headers: corsHeaders });
-  }
-
-  try {
-    const { messages } = (await req.json()) as RequestBody;
-
-    if (!Array.isArray(messages) || messages.length === 0) {
-      return new Response(
-        JSON.stringify({ error: "messages array is required" }),
-        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } },
-      );
+    // Handle CORS preflight
+    if (req.method === 'OPTIONS') {
+        return new Response('ok', { headers: corsHeaders });
     }
 
-    // Map conversation history to Gemini format
-    // Gemini uses "model" instead of "assistant"
-    const geminiContents: GeminiContent[] = messages.map((m) => ({
-      role: m.role === "assistant" ? "model" : "user",
-      parts: [{ text: m.content }],
-    }));
+    try {
+        const { messages } = (await req.json()) as RequestBody;
 
-    const geminiPayload = {
-      system_instruction: {
-        parts: [{ text: SYSTEM_PROMPT }],
-      },
-      contents: geminiContents,
-      generationConfig: {
-        temperature: 0.7,
-        maxOutputTokens: 512,
-        topP: 0.9,
-      },
-      safetySettings: [
-        { category: "HARM_CATEGORY_HARASSMENT", threshold: "BLOCK_MEDIUM_AND_ABOVE" },
-        { category: "HARM_CATEGORY_HATE_SPEECH", threshold: "BLOCK_MEDIUM_AND_ABOVE" },
-        { category: "HARM_CATEGORY_SEXUALLY_EXPLICIT", threshold: "BLOCK_MEDIUM_AND_ABOVE" },
-        { category: "HARM_CATEGORY_DANGEROUS_CONTENT", threshold: "BLOCK_MEDIUM_AND_ABOVE" },
-      ],
-    };
+        if (!Array.isArray(messages) || messages.length === 0) {
+            return new Response(JSON.stringify({ error: 'messages array is required' }), {
+                status: 400,
+                headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+            });
+        }
 
-    const geminiRes = await fetch(GEMINI_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(geminiPayload),
-    });
+        // Map conversation history to Gemini format
+        // Gemini uses "model" instead of "assistant"
+        const geminiContents: GeminiContent[] = messages.map((m) => ({
+            role: m.role === 'assistant' ? 'model' : 'user',
+            parts: [{ text: m.content }],
+        }));
 
-    if (!geminiRes.ok) {
-      const errText = await geminiRes.text();
-      console.error("Gemini API error:", geminiRes.status, errText);
-      return new Response(
-        JSON.stringify({ error: `Gemini API error: ${geminiRes.status}` }),
-        { status: 502, headers: { ...corsHeaders, "Content-Type": "application/json" } },
-      );
+        const geminiPayload = {
+            system_instruction: {
+                parts: [{ text: SYSTEM_PROMPT }],
+            },
+            contents: geminiContents,
+            generationConfig: {
+                temperature: 0.7,
+                maxOutputTokens: 512,
+                topP: 0.9,
+            },
+            safetySettings: [
+                { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
+                { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
+                { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
+                { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
+            ],
+        };
+
+        const geminiRes = await fetch(GEMINI_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(geminiPayload),
+        });
+
+        if (!geminiRes.ok) {
+            const errText = await geminiRes.text();
+            console.error('Gemini API error:', geminiRes.status, errText);
+            return new Response(JSON.stringify({ error: `Gemini API error: ${geminiRes.status}` }), {
+                status: 502,
+                headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+            });
+        }
+
+        const geminiData = await geminiRes.json();
+        const reply: string =
+            geminiData?.candidates?.[0]?.content?.parts?.[0]?.text ??
+            'No pude generar una respuesta. Por favor intentá de nuevo.';
+
+        return new Response(JSON.stringify({ reply }), {
+            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+    } catch (err) {
+        console.error('Unhandled error:', err);
+        return new Response(JSON.stringify({ error: 'Internal server error' }), {
+            status: 500,
+            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
     }
-
-    const geminiData = await geminiRes.json();
-    const reply: string =
-      geminiData?.candidates?.[0]?.content?.parts?.[0]?.text ??
-      "No pude generar una respuesta. Por favor intentá de nuevo.";
-
-    return new Response(
-      JSON.stringify({ reply }),
-      { headers: { ...corsHeaders, "Content-Type": "application/json" } },
-    );
-  } catch (err) {
-    console.error("Unhandled error:", err);
-    return new Response(
-      JSON.stringify({ error: "Internal server error" }),
-      { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } },
-    );
-  }
 });

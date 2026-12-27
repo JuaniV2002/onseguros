@@ -7,14 +7,14 @@ class Accordion {
     constructor(containerSelector) {
         this.container = document.querySelector(containerSelector);
         if (!this.container) return;
-        
+
         this.init();
     }
 
     init() {
         // Add click listeners to all accordion questions
         const questions = this.container.querySelectorAll('.accordion-question');
-        questions.forEach(question => {
+        questions.forEach((question) => {
             question.addEventListener('click', () => this.toggle(question));
         });
     }
@@ -24,7 +24,7 @@ class Accordion {
         const wasActive = item.classList.contains('active');
 
         // Close all items
-        this.container.querySelectorAll('.accordion-item').forEach(i => {
+        this.container.querySelectorAll('.accordion-item').forEach((i) => {
             i.classList.remove('active');
             const btn = i.querySelector('.accordion-question');
             if (btn) btn.setAttribute('aria-expanded', 'false');

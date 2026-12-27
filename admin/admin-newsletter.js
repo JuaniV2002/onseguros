@@ -18,7 +18,7 @@ async function loadSubscribers() {
     if (cachedSubscribers) {
         allSubscribers = cachedSubscribers;
         elements.newsletterLoading.style.display = 'none';
-        
+
         if (allSubscribers.length === 0) {
             elements.newsletterEmpty.style.display = 'flex';
             elements.newsletterTableContainer.style.display = 'none';
@@ -36,14 +36,16 @@ async function loadSubscribers() {
     elements.newsletterEmpty.style.display = 'none';
 
     try {
-        const { data: { session } } = await supabaseClient.auth.getSession();
+        const {
+            data: { session },
+        } = await supabaseClient.auth.getSession();
 
         const url = new URL(CONFIG.GET_SUBSCRIBERS_API_URL);
         url.searchParams.append('t', Date.now());
         const response = await fetch(url.toString(), {
             headers: {
-                'Authorization': `Bearer ${session?.access_token}`
-            }
+                Authorization: `Bearer ${session?.access_token}`,
+            },
         });
 
         if (!response.ok) {
@@ -79,7 +81,9 @@ async function loadSubscribers() {
 function renderSubscribers() {
     if (!elements.subscribersList) return;
 
-    elements.subscribersList.innerHTML = allSubscribers.map((subscriber, index) => `
+    elements.subscribersList.innerHTML = allSubscribers
+        .map(
+            (subscriber, index) => `
         <tr>
             <td>${index + 1}</td>
             <td>${escapeHtml(subscriber.email)}</td>
@@ -91,19 +95,21 @@ function renderSubscribers() {
                 </button>
             </td>
         </tr>
-    `).join('');
+    `,
+        )
+        .join('');
 }
 
 // Format subscription date to DD/MM/YYYY HH:MM
 function formatSubscriptionDate(dateString) {
     const date = new Date(dateString);
-    
+
     const day = String(date.getDate()).padStart(2, '0');
     const month = String(date.getMonth() + 1).padStart(2, '0');
     const year = date.getFullYear();
     const hours = String(date.getHours()).padStart(2, '0');
     const minutes = String(date.getMinutes()).padStart(2, '0');
-    
+
     return `${day}/${month}/${year} ${hours}:${minutes}`;
 }
 
@@ -114,15 +120,16 @@ function formatSubscriptionDate(dateString) {
 // Confirm delete subscriber
 function confirmDeleteSubscriber(subscriberId, email) {
     subscriberToDelete = subscriberId;
-    
+
     // Update modal title
     const modalTitle = elements.deleteModal.querySelector('h2');
     if (modalTitle) {
         modalTitle.textContent = '¿Eliminar Suscriptor?';
     }
-    
+
     elements.deletePostTitle.textContent = email;
-    elements.deleteMessage.textContent = '¿Estás seguro de que querés eliminar este suscriptor del newsletter? Esta acción no se puede deshacer.';
+    elements.deleteMessage.textContent =
+        '¿Estás seguro de que querés eliminar este suscriptor del newsletter? Esta acción no se puede deshacer.';
     elements.deleteModal.style.display = 'flex';
 }
 
@@ -138,15 +145,17 @@ async function deleteSubscriber() {
     elements.confirmDeleteBtn.disabled = true;
 
     try {
-        const { data: { session } } = await supabaseClient.auth.getSession();
+        const {
+            data: { session },
+        } = await supabaseClient.auth.getSession();
 
         const response = await fetch(CONFIG.DELETE_SUBSCRIBER_API_URL, {
             method: 'DELETE',
             headers: {
                 'Content-Type': 'application/json',
-                'Authorization': `Bearer ${session?.access_token}`
+                Authorization: `Bearer ${session?.access_token}`,
             },
-            body: JSON.stringify({ id: subscriberToDelete })
+            body: JSON.stringify({ id: subscriberToDelete }),
         });
 
         if (!response.ok) {
@@ -154,7 +163,7 @@ async function deleteSubscriber() {
         }
 
         // Remove from local state
-        allSubscribers = allSubscribers.filter(s => s.id !== subscriberToDelete);
+        allSubscribers = allSubscribers.filter((s) => s.id !== subscriberToDelete);
 
         // Clear cache to force refresh on next load
         clearNewsletterCache();
@@ -175,7 +184,6 @@ async function deleteSubscriber() {
         } else {
             renderSubscribers();
         }
-
     } catch (error) {
         console.error('Error deleting subscriber:', error);
         Toast.error('Error al eliminar el suscriptor', 'Error');
@@ -199,7 +207,7 @@ function showNewsletterManagement() {
     elements.newsletterManagement.style.display = 'block';
     elements.editorContainer.style.display = 'none';
     elements.faqEditorContainer.style.display = 'none';
-    
+
     elements.showBlogBtn.classList.remove('active');
     elements.showFaqBtn.classList.remove('active');
     elements.showNewsletterBtn.classList.add('active');
@@ -231,7 +239,7 @@ function setupNewsletterDeleteHandlers() {
     // The delete confirmation will be handled by existing confirmDeleteBtn listener
     // We just need to override the handler when in newsletter context
     const originalDeleteHandler = elements.confirmDeleteBtn.onclick;
-    
+
     elements.confirmDeleteBtn.addEventListener('click', () => {
         if (subscriberToDelete) {
             deleteSubscriber();

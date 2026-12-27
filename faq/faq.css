@@ -92,7 +92,7 @@
     opacity: 0.7;
 }
 
-[data-theme="dark"] .faq-search img {
+[data-theme='dark'] .faq-search img {
     filter: invert(1);
 }
 
@@ -148,7 +148,9 @@
     color: var(--text-secondary);
     cursor: pointer;
     white-space: nowrap;
-    transition: color var(--transition-fast), border-color var(--transition-fast),
+    transition:
+        color var(--transition-fast),
+        border-color var(--transition-fast),
         background-color var(--transition-fast);
 }
 
@@ -372,7 +374,9 @@ body:has(#faq-list[aria-busy]) #footer-placeholder {
 }
 
 @keyframes busy-reveal {
-    to { visibility: visible; }
+    to {
+        visibility: visible;
+    }
 }
 
 .faq-contact-card {
@@ -398,7 +402,7 @@ body:has(#faq-list[aria-busy]) #footer-placeholder {
     height: 22px;
 }
 
-[data-theme="dark"] .faq-contact-card__icon img {
+[data-theme='dark'] .faq-contact-card__icon img {
     filter: invert(1);
 }
 
@@ -460,12 +464,12 @@ body:has(#faq-list[aria-busy]) #footer-placeholder {
 }
 
 /* No counter number or chevron until the questions arrive */
-.faq-list[aria-busy="true"] .accordion-question {
+.faq-list[aria-busy='true'] .accordion-question {
     cursor: default;
 }
 
-.faq-list[aria-busy="true"] .accordion-question::before,
-.faq-list[aria-busy="true"] .accordion-question img {
+.faq-list[aria-busy='true'] .accordion-question::before,
+.faq-list[aria-busy='true'] .accordion-question img {
     visibility: hidden;
 }
 

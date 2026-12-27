@@ -1,271 +1,368 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es-AR">
+    <head>
+        <script>
+            // Prevent flash of wrong theme - runs before CSS loads
+            (function () {
+                var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
+            })();
+        </script>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<head>
-    <script>
-        // Prevent flash of wrong theme - runs before CSS loads
-        (function () {
-            var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            document.documentElement.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
-        })();
-    </script>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <!-- Primary Meta Tags -->
+        <title>Blog: Noticias y Consejos sobre Seguros | OnSeguros</title>
+        <meta name="title" content="Blog: Noticias y Consejos sobre Seguros | OnSeguros" />
+        <meta
+            name="description"
+            content="Consejos prácticos, guías completas y noticias sobre seguros en Argentina. Aprende a elegir el mejor seguro para tu auto, hogar, empresa y más. Información de expertos con +25 años de experiencia."
+        />
+        <meta
+            name="keywords"
+            content="blog seguros, consejos seguros, noticias seguros, guías seguros, OnSeguros, seguros Río Cuarto, tips seguros"
+        />
+        <meta name="author" content="Mariano Villanueva - OnSeguros" />
+        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+        <link rel="canonical" href="https://www.onseguros.net/blog/" />
 
-    <!-- Primary Meta Tags -->
-    <title>Blog: Noticias y Consejos sobre Seguros | OnSeguros</title>
-    <meta name="title" content="Blog: Noticias y Consejos sobre Seguros | OnSeguros">
-    <meta name="description"
-        content="Consejos prácticos, guías completas y noticias sobre seguros en Argentina. Aprende a elegir el mejor seguro para tu auto, hogar, empresa y más. Información de expertos con +25 años de experiencia.">
-    <meta name="keywords"
-        content="blog seguros, consejos seguros, noticias seguros, guías seguros, OnSeguros, seguros Río Cuarto, tips seguros">
-    <meta name="author" content="Mariano Villanueva - OnSeguros">
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-    <link rel="canonical" href="https://www.onseguros.net/blog/">
+        <!-- Favicon -->
+        <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml" />
+        <link rel="alternate icon" href="../assets/icons/favicon.png" type="image/png" />
+        <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" />
 
-    <!-- Favicon -->
-    <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
-    <link rel="alternate icon" href="../assets/icons/favicon.png" type="image/png">
-    <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+        <!-- Open Graph / Facebook -->
+        <meta property="og:locale" content="es_AR" />
+        <meta property="og:site_name" content="OnSeguros" />
+        <meta property="og:title" content="Blog: Noticias y Consejos sobre Seguros | OnSeguros" />
+        <meta
+            property="og:description"
+            content="Consejos prácticos, guías completas y noticias sobre seguros en Argentina. Aprende a elegir el mejor seguro con información de expertos."
+        />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://www.onseguros.net/blog/" />
+        <meta property="og:image" content="https://www.onseguros.net/assets/og-image.png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="OnSeguros Blog - Noticias y Consejos sobre Seguros" />
 
+        <!-- Twitter -->
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Blog: Noticias y Consejos sobre Seguros | OnSeguros" />
+        <meta
+            name="twitter:description"
+            content="Consejos prácticos, guías completas y noticias sobre seguros en Argentina. Aprende a elegir el mejor seguro con información de expertos."
+        />
+        <meta name="twitter:image" content="https://www.onseguros.net/assets/og-image.png" />
+        <meta name="twitter:image:alt" content="OnSeguros Blog - Noticias y Consejos sobre Seguros" />
 
-    <!-- Open Graph / Facebook -->
-    <meta property="og:locale" content="es_AR">
-    <meta property="og:site_name" content="OnSeguros">
-    <meta property="og:title" content="Blog: Noticias y Consejos sobre Seguros | OnSeguros">
-    <meta property="og:description"
-        content="Consejos prácticos, guías completas y noticias sobre seguros en Argentina. Aprende a elegir el mejor seguro con información de expertos.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://www.onseguros.net/blog/">
-    <meta property="og:image" content="https://www.onseguros.net/assets/og-image.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="OnSeguros Blog - Noticias y Consejos sobre Seguros">
+        <!-- Stylesheets -->
+        <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+        <!-- Content comes from Supabase: open the connection while config.json loads -->
+        <link rel="preconnect" href="https://tgokvwuiiglioegxgcpu.supabase.co" crossorigin />
+        <link rel="stylesheet" href="../assets/css/style.css?v=17" />
+        <link rel="stylesheet" href="blog.css?v=20261019" />
 
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Blog: Noticias y Consejos sobre Seguros | OnSeguros">
-    <meta name="twitter:description"
-        content="Consejos prácticos, guías completas y noticias sobre seguros en Argentina. Aprende a elegir el mejor seguro con información de expertos.">
-    <meta name="twitter:image" content="https://www.onseguros.net/assets/og-image.png">
-    <meta name="twitter:image:alt" content="OnSeguros Blog - Noticias y Consejos sobre Seguros">
-
-    <!-- Stylesheets -->
-    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <!-- Content comes from Supabase: open the connection while config.json loads -->
-    <link rel="preconnect" href="https://tgokvwuiiglioegxgcpu.supabase.co" crossorigin>
-    <link rel="stylesheet" href="../assets/css/style.css?v=17">
-    <link rel="stylesheet" href="blog.css?v=20261019">
-
-    <!-- Breadcrumb Structured Data -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
+        <!-- Breadcrumb Structured Data -->
+        <script type="application/ld+json">
             {
-                "@type": "ListItem",
-                "position": 1,
-                "name": "Inicio",
-                "item": "https://www.onseguros.net/"
-            },
-            {
-                "@type": "ListItem",
-                "position": 2,
-                "name": "Blog",
-                "item": "https://www.onseguros.net/blog/"
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Inicio",
+                        "item": "https://www.onseguros.net/"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Blog",
+                        "item": "https://www.onseguros.net/blog/"
+                    }
+                ]
             }
-        ]
-    }
-    </script>
+        </script>
 
-    <!-- Structured Data -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "Blog",
-        "@id": "https://www.onseguros.net/blog/#blog",
-        "name": "Blog: Noticias y Consejos sobre Seguros | OnSeguros",
-        "description": "Mantente informado con las últimas noticias, consejos prácticos y guías completas sobre seguros en Argentina. Aprende a proteger tu patrimonio con información de expertos.",
-        "url": "https://www.onseguros.net/blog/",
-        "inLanguage": "es-AR",
-        "publisher": {
-            "@type": "InsuranceAgency",
-            "@id": "https://www.onseguros.net/#organization",
-            "name": "OnSeguros",
-            "url": "https://www.onseguros.net/",
-            "telephone": "+54-358-492-1111",
-            "priceRange": "$$",
-            "image": {
-                "@type": "ImageObject",
-                "url": "https://www.onseguros.net/assets/logo.svg"
-            },
-            "address": {
-                "@type": "PostalAddress",
-                "streetAddress": "Constitución 852, Edificio CECIS II (2A)",
-                "addressLocality": "Río Cuarto",
-                "addressRegion": "Córdoba",
-                "postalCode": "5800",
-                "addressCountry": "AR"
-            },
-            "logo": {
-                "@type": "ImageObject",
-                "url": "https://www.onseguros.net/assets/logo.svg"
-            }
-        },
-        "isPartOf": {
-            "@type": "WebSite",
-            "@id": "https://www.onseguros.net/#website",
-            "name": "OnSeguros",
-            "url": "https://www.onseguros.net/"
-        },
-        "breadcrumb": {
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-                {
-                    "@type": "ListItem",
-                    "position": 1,
-                    "name": "Inicio",
-                    "item": "https://www.onseguros.net/"
+        <!-- Structured Data -->
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "Blog",
+                "@id": "https://www.onseguros.net/blog/#blog",
+                "name": "Blog: Noticias y Consejos sobre Seguros | OnSeguros",
+                "description": "Mantente informado con las últimas noticias, consejos prácticos y guías completas sobre seguros en Argentina. Aprende a proteger tu patrimonio con información de expertos.",
+                "url": "https://www.onseguros.net/blog/",
+                "inLanguage": "es-AR",
+                "publisher": {
+                    "@type": "InsuranceAgency",
+                    "@id": "https://www.onseguros.net/#organization",
+                    "name": "OnSeguros",
+                    "url": "https://www.onseguros.net/",
+                    "telephone": "+54-358-492-1111",
+                    "priceRange": "$$",
+                    "image": {
+                        "@type": "ImageObject",
+                        "url": "https://www.onseguros.net/assets/logo.svg"
+                    },
+                    "address": {
+                        "@type": "PostalAddress",
+                        "streetAddress": "Constitución 852, Edificio CECIS II (2A)",
+                        "addressLocality": "Río Cuarto",
+                        "addressRegion": "Córdoba",
+                        "postalCode": "5800",
+                        "addressCountry": "AR"
+                    },
+                    "logo": {
+                        "@type": "ImageObject",
+                        "url": "https://www.onseguros.net/assets/logo.svg"
+                    }
                 },
-                {
-                    "@type": "ListItem",
-                    "position": 2,
-                    "name": "Blog",
-                    "item": "https://www.onseguros.net/blog/"
+                "isPartOf": {
+                    "@type": "WebSite",
+                    "@id": "https://www.onseguros.net/#website",
+                    "name": "OnSeguros",
+                    "url": "https://www.onseguros.net/"
+                },
+                "breadcrumb": {
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        {
+                            "@type": "ListItem",
+                            "position": 1,
+                            "name": "Inicio",
+                            "item": "https://www.onseguros.net/"
+                        },
+                        {
+                            "@type": "ListItem",
+                            "position": 2,
+                            "name": "Blog",
+                            "item": "https://www.onseguros.net/blog/"
+                        }
+                    ]
                 }
-            ]
-        }
-    }
-    </script>
-    <!-- Without JS the list never loads: drop the skeleton, show the newsletter (Formspree fallback) -->
-    <noscript><style>#blog-grid[aria-busy] { display: none; } #newsletter { visibility: visible !important; }</style></noscript>
-</head>
+            }
+        </script>
+        <!-- Without JS the list never loads: drop the skeleton, show the newsletter (Formspree fallback) -->
+        <noscript
+            ><style>
+                #blog-grid[aria-busy] {
+                    display: none;
+                }
+                #newsletter {
+                    visibility: visible !important;
+                }
+            </style></noscript
+        >
+    </head>
 
-<body>
-    <!-- Header Component -->
-    <div id="header-placeholder"></div>
+    <body>
+        <!-- Header Component -->
+        <div id="header-placeholder"></div>
 
-    <!-- Main Content -->
-    <main id="main-content" role="main">
-        <section class="blog-page" aria-labelledby="blog-heading">
-            <div class="blog-page__container">
-                <header class="blog-page__header">
-                    <h1 id="blog-heading" class="blog-page__title">Blog</h1>
-                    <p class="blog-page__description">
-                        Consejos, guías y noticias sobre seguros para proteger lo que más te importa.
-                    </p>
-                </header>
+        <!-- Main Content -->
+        <main id="main-content" role="main">
+            <section class="blog-page" aria-labelledby="blog-heading">
+                <div class="blog-page__container">
+                    <header class="blog-page__header">
+                        <h1 id="blog-heading" class="blog-page__title">Blog</h1>
+                        <p class="blog-page__description">
+                            Consejos, guías y noticias sobre seguros para proteger lo que más te importa.
+                        </p>
+                    </header>
 
-                <!-- Blog Search (inert while loading: blog.js lifts it) -->
-                <div class="blog-search is-loading" id="blog-search-container" inert>
-                    <img src="/assets/icons/search.svg" alt="" aria-hidden="true">
-                    <input type="search" class="blog-search__input" id="blog-search" placeholder="Buscar un artículo..."
-                        aria-label="Buscar artículos del blog">
-                </div>
-
-                <!-- No Results Message -->
-                <div class="blog-no-results" id="blog-no-results" aria-live="polite">
-                    No se encontraron artículos que coincidan con tu búsqueda.
-                </div>
-
-                <!-- Blog Posts Grid -->
-                <section class="blog-grid" id="blog-grid" aria-label="Lista de artículos" aria-busy="true">
-                    <!-- Skeleton: the real .blog-card layout with .skeleton-line bars (blog.js replaces it) -->
-                    <div class="blog-card" aria-hidden="true">
-                        <span class="blog-card__badge"><span class="skeleton-line" style="--w: 4.8em"></span></span>
-                        <span class="blog-card__date"><span class="skeleton-line" style="--w: 10em"></span></span>
-                        <span class="blog-card__title"><span class="skeleton-line" style="--w: 74%"></span><span class="skeleton-line skeleton-line--m"></span><span class="skeleton-line" style="--w: 58%"></span></span>
-                        <span class="blog-card__description"><span class="skeleton-line"></span><span class="skeleton-line skeleton-line--m"></span><span class="skeleton-line skeleton-line--m"></span><span class="skeleton-line" style="--w: 72%"></span></span>
-                        <span class="blog-card__read-more"><span class="skeleton-line" style="--w: 5.9em"></span></span>
+                    <!-- Blog Search (inert while loading: blog.js lifts it) -->
+                    <div class="blog-search is-loading" id="blog-search-container" inert>
+                        <img src="/assets/icons/search.svg" alt="" aria-hidden="true" />
+                        <input
+                            type="search"
+                            class="blog-search__input"
+                            id="blog-search"
+                            placeholder="Buscar un artículo..."
+                            aria-label="Buscar artículos del blog"
+                        />
                     </div>
-                    <div class="blog-card" aria-hidden="true">
-                        <span class="blog-card__date"><span class="skeleton-line" style="--w: 10em"></span></span>
-                        <span class="blog-card__title"><span class="skeleton-line" style="--w: 74%"></span><span class="skeleton-line skeleton-line--m"></span><span class="skeleton-line" style="--w: 64%"></span></span>
-                        <span class="blog-card__description"><span class="skeleton-line"></span><span class="skeleton-line skeleton-line--m"></span><span class="skeleton-line skeleton-line--m"></span><span class="skeleton-line" style="--w: 80%"></span></span>
-                        <span class="blog-card__read-more"><span class="skeleton-line" style="--w: 5.9em"></span></span>
-                    </div>
-                    <div class="blog-card" aria-hidden="true">
-                        <span class="blog-card__date"><span class="skeleton-line" style="--w: 10em"></span></span>
-                        <span class="blog-card__title"><span class="skeleton-line" style="--w: 74%"></span><span class="skeleton-line" style="--w: 46%"></span></span>
-                        <span class="blog-card__description"><span class="skeleton-line"></span><span class="skeleton-line skeleton-line--m"></span><span class="skeleton-line skeleton-line--m"></span><span class="skeleton-line" style="--w: 66%"></span></span>
-                        <span class="blog-card__read-more"><span class="skeleton-line" style="--w: 5.9em"></span></span>
-                    </div>
-                    <div class="blog-card" aria-hidden="true">
-                        <span class="blog-card__date"><span class="skeleton-line" style="--w: 10em"></span></span>
-                        <span class="blog-card__title"><span class="skeleton-line" style="--w: 74%"></span><span class="skeleton-line" style="--w: 70%"></span></span>
-                        <span class="blog-card__description"><span class="skeleton-line"></span><span class="skeleton-line skeleton-line--m"></span><span class="skeleton-line skeleton-line--m"></span><span class="skeleton-line" style="--w: 58%"></span></span>
-                        <span class="blog-card__read-more"><span class="skeleton-line" style="--w: 5.9em"></span></span>
-                    </div>
-                    <div class="blog-card" aria-hidden="true">
-                        <span class="blog-card__date"><span class="skeleton-line" style="--w: 10em"></span></span>
-                        <span class="blog-card__title"><span class="skeleton-line" style="--w: 74%"></span><span class="skeleton-line" style="--w: 52%"></span></span>
-                        <span class="blog-card__description"><span class="skeleton-line"></span><span class="skeleton-line skeleton-line--m"></span><span class="skeleton-line skeleton-line--m"></span><span class="skeleton-line" style="--w: 76%"></span></span>
-                        <span class="blog-card__read-more"><span class="skeleton-line" style="--w: 5.9em"></span></span>
-                    </div>
-                    <div class="blog-card" aria-hidden="true">
-                        <span class="blog-card__date"><span class="skeleton-line" style="--w: 10em"></span></span>
-                        <span class="blog-card__title"><span class="skeleton-line" style="--w: 74%"></span><span class="skeleton-line" style="--w: 62%"></span></span>
-                        <span class="blog-card__description"><span class="skeleton-line"></span><span class="skeleton-line skeleton-line--m"></span><span class="skeleton-line skeleton-line--m"></span><span class="skeleton-line" style="--w: 70%"></span></span>
-                        <span class="blog-card__read-more"><span class="skeleton-line" style="--w: 5.9em"></span></span>
-                    </div>
-                </section>
 
-                <!-- Empty State (shown when no posts) -->
-                <div class="blog-empty blog-empty--hidden" id="blog-empty" aria-live="polite">
-                    <h2 class="blog-empty__title">No hay publicaciones por el momento</h2>
-                    <p class="blog-empty__description">
-                        Estamos trabajando en contenido de calidad para vos. ¡Suscribite al newsletter para ser el
-                        primero en enterarte cuando publiquemos nuevos artículos! Si tenés una consulta,
-                        <a href="https://wa.me/543584921111" target="_blank" rel="noopener noreferrer">escribinos por WhatsApp</a>.
-                    </p>
-                </div>
+                    <!-- No Results Message -->
+                    <div class="blog-no-results" id="blog-no-results" aria-live="polite">
+                        No se encontraron artículos que coincidan con tu búsqueda.
+                    </div>
 
-                <!-- Newsletter Section -->
-                <section id="newsletter" class="newsletter newsletter--compact" aria-labelledby="newsletter-heading">
-                    <div class="newsletter__container">
-                        <div class="newsletter__content">
-                            <h2 id="newsletter-heading" class="newsletter__title">
-                                Suscribite al Newsletter
-                            </h2>
-                            <p class="newsletter__description">
-                                Recibí cada viernes consejos sobre seguros, novedades del sector y contenido exclusivo
-                                directo en tu correo.
-                            </p>
+                    <!-- Blog Posts Grid -->
+                    <section class="blog-grid" id="blog-grid" aria-label="Lista de artículos" aria-busy="true">
+                        <!-- Skeleton: the real .blog-card layout with .skeleton-line bars (blog.js replaces it) -->
+                        <div class="blog-card" aria-hidden="true">
+                            <span class="blog-card__badge"><span class="skeleton-line" style="--w: 4.8em"></span></span>
+                            <span class="blog-card__date"><span class="skeleton-line" style="--w: 10em"></span></span>
+                            <span class="blog-card__title"
+                                ><span class="skeleton-line" style="--w: 74%"></span
+                                ><span class="skeleton-line skeleton-line--m"></span
+                                ><span class="skeleton-line" style="--w: 58%"></span
+                            ></span>
+                            <span class="blog-card__description"
+                                ><span class="skeleton-line"></span><span class="skeleton-line skeleton-line--m"></span
+                                ><span class="skeleton-line skeleton-line--m"></span
+                                ><span class="skeleton-line" style="--w: 72%"></span
+                            ></span>
+                            <span class="blog-card__read-more"
+                                ><span class="skeleton-line" style="--w: 5.9em"></span
+                            ></span>
                         </div>
-                        <form class="newsletter__form" id="newsletter-form" aria-labelledby="newsletter-heading">
-                            <div class="newsletter__form-group">
-                                <label class="sr-only" for="newsletter-email">Tu dirección de email</label>
-                                <input type="email" id="newsletter-email" name="Email Newsletter"
-                                    class="newsletter__input" placeholder="Tu email" required aria-required="true"
-                                    aria-describedby="newsletter-consent newsletter-error">
-                                <button type="submit" class="newsletter__button btn btn--primary">
-                                    Suscribirme
-                                </button>
-                            </div>
-                            <div id="newsletter-error" class="newsletter__error" role="alert" aria-live="polite"></div>
-                            <div id="newsletter-success" class="newsletter__success" role="status" aria-live="polite"
-                                style="display: none;"></div>
-                            <p class="newsletter__consent" id="newsletter-consent">
-                                Al suscribirte aceptás nuestra <a href="/legal/privacidad/">política de privacidad</a>.
-                                Enviamos emails los viernes.
-                            </p>
-                        </form>
+                        <div class="blog-card" aria-hidden="true">
+                            <span class="blog-card__date"><span class="skeleton-line" style="--w: 10em"></span></span>
+                            <span class="blog-card__title"
+                                ><span class="skeleton-line" style="--w: 74%"></span
+                                ><span class="skeleton-line skeleton-line--m"></span
+                                ><span class="skeleton-line" style="--w: 64%"></span
+                            ></span>
+                            <span class="blog-card__description"
+                                ><span class="skeleton-line"></span><span class="skeleton-line skeleton-line--m"></span
+                                ><span class="skeleton-line skeleton-line--m"></span
+                                ><span class="skeleton-line" style="--w: 80%"></span
+                            ></span>
+                            <span class="blog-card__read-more"
+                                ><span class="skeleton-line" style="--w: 5.9em"></span
+                            ></span>
+                        </div>
+                        <div class="blog-card" aria-hidden="true">
+                            <span class="blog-card__date"><span class="skeleton-line" style="--w: 10em"></span></span>
+                            <span class="blog-card__title"
+                                ><span class="skeleton-line" style="--w: 74%"></span
+                                ><span class="skeleton-line" style="--w: 46%"></span
+                            ></span>
+                            <span class="blog-card__description"
+                                ><span class="skeleton-line"></span><span class="skeleton-line skeleton-line--m"></span
+                                ><span class="skeleton-line skeleton-line--m"></span
+                                ><span class="skeleton-line" style="--w: 66%"></span
+                            ></span>
+                            <span class="blog-card__read-more"
+                                ><span class="skeleton-line" style="--w: 5.9em"></span
+                            ></span>
+                        </div>
+                        <div class="blog-card" aria-hidden="true">
+                            <span class="blog-card__date"><span class="skeleton-line" style="--w: 10em"></span></span>
+                            <span class="blog-card__title"
+                                ><span class="skeleton-line" style="--w: 74%"></span
+                                ><span class="skeleton-line" style="--w: 70%"></span
+                            ></span>
+                            <span class="blog-card__description"
+                                ><span class="skeleton-line"></span><span class="skeleton-line skeleton-line--m"></span
+                                ><span class="skeleton-line skeleton-line--m"></span
+                                ><span class="skeleton-line" style="--w: 58%"></span
+                            ></span>
+                            <span class="blog-card__read-more"
+                                ><span class="skeleton-line" style="--w: 5.9em"></span
+                            ></span>
+                        </div>
+                        <div class="blog-card" aria-hidden="true">
+                            <span class="blog-card__date"><span class="skeleton-line" style="--w: 10em"></span></span>
+                            <span class="blog-card__title"
+                                ><span class="skeleton-line" style="--w: 74%"></span
+                                ><span class="skeleton-line" style="--w: 52%"></span
+                            ></span>
+                            <span class="blog-card__description"
+                                ><span class="skeleton-line"></span><span class="skeleton-line skeleton-line--m"></span
+                                ><span class="skeleton-line skeleton-line--m"></span
+                                ><span class="skeleton-line" style="--w: 76%"></span
+                            ></span>
+                            <span class="blog-card__read-more"
+                                ><span class="skeleton-line" style="--w: 5.9em"></span
+                            ></span>
+                        </div>
+                        <div class="blog-card" aria-hidden="true">
+                            <span class="blog-card__date"><span class="skeleton-line" style="--w: 10em"></span></span>
+                            <span class="blog-card__title"
+                                ><span class="skeleton-line" style="--w: 74%"></span
+                                ><span class="skeleton-line" style="--w: 62%"></span
+                            ></span>
+                            <span class="blog-card__description"
+                                ><span class="skeleton-line"></span><span class="skeleton-line skeleton-line--m"></span
+                                ><span class="skeleton-line skeleton-line--m"></span
+                                ><span class="skeleton-line" style="--w: 70%"></span
+                            ></span>
+                            <span class="blog-card__read-more"
+                                ><span class="skeleton-line" style="--w: 5.9em"></span
+                            ></span>
+                        </div>
+                    </section>
+
+                    <!-- Empty State (shown when no posts) -->
+                    <div class="blog-empty blog-empty--hidden" id="blog-empty" aria-live="polite">
+                        <h2 class="blog-empty__title">No hay publicaciones por el momento</h2>
+                        <p class="blog-empty__description">
+                            Estamos trabajando en contenido de calidad para vos. ¡Suscribite al newsletter para ser el
+                            primero en enterarte cuando publiquemos nuevos artículos! Si tenés una consulta,
+                            <a href="https://wa.me/543584921111" target="_blank" rel="noopener noreferrer"
+                                >escribinos por WhatsApp</a
+                            >.
+                        </p>
                     </div>
-                </section>
-            </div>
-        </section>
-    </main>
 
-    <!-- Footer Component -->
-    <div id="footer-placeholder"></div>
+                    <!-- Newsletter Section -->
+                    <section
+                        id="newsletter"
+                        class="newsletter newsletter--compact"
+                        aria-labelledby="newsletter-heading"
+                    >
+                        <div class="newsletter__container">
+                            <div class="newsletter__content">
+                                <h2 id="newsletter-heading" class="newsletter__title">Suscribite al Newsletter</h2>
+                                <p class="newsletter__description">
+                                    Recibí cada viernes consejos sobre seguros, novedades del sector y contenido
+                                    exclusivo directo en tu correo.
+                                </p>
+                            </div>
+                            <form class="newsletter__form" id="newsletter-form" aria-labelledby="newsletter-heading">
+                                <div class="newsletter__form-group">
+                                    <label class="sr-only" for="newsletter-email">Tu dirección de email</label>
+                                    <input
+                                        type="email"
+                                        id="newsletter-email"
+                                        name="Email Newsletter"
+                                        class="newsletter__input"
+                                        placeholder="Tu email"
+                                        required
+                                        aria-required="true"
+                                        aria-describedby="newsletter-consent newsletter-error"
+                                    />
+                                    <button type="submit" class="newsletter__button btn btn--primary">
+                                        Suscribirme
+                                    </button>
+                                </div>
+                                <div
+                                    id="newsletter-error"
+                                    class="newsletter__error"
+                                    role="alert"
+                                    aria-live="polite"
+                                ></div>
+                                <div
+                                    id="newsletter-success"
+                                    class="newsletter__success"
+                                    role="status"
+                                    aria-live="polite"
+                                    style="display: none"
+                                ></div>
+                                <p class="newsletter__consent" id="newsletter-consent">
+                                    Al suscribirte aceptás nuestra
+                                    <a href="/legal/privacidad/">política de privacidad</a>. Enviamos emails los
+                                    viernes.
+                                </p>
+                            </form>
+                        </div>
+                    </section>
+                </div>
+            </section>
+        </main>
 
-    <!-- Scripts -->
-    <script src="../components/component-loader.js?v=9"></script>
-    <script src="../assets/js/script.js?v=4"></script>
-    <script src="../assets/js/env-config.js?v=3"></script>
-    <script src="blog.js?v=20261019"></script>
-</body>
+        <!-- Footer Component -->
+        <div id="footer-placeholder"></div>
 
+        <!-- Scripts -->
+        <script src="../components/component-loader.js?v=9"></script>
+        <script src="../assets/js/script.js?v=4"></script>
+        <script src="../assets/js/env-config.js?v=3"></script>
+        <script src="blog.js?v=20261019"></script>
+    </body>
 </html>

@@ -19,7 +19,7 @@ async function loadFAQs() {
     if (cachedFaqs) {
         allFaqs = cachedFaqs;
         elements.faqLoading.style.display = 'none';
-        
+
         if (allFaqs.length === 0) {
             elements.faqEmpty.style.display = 'flex';
             elements.faqList.style.display = 'none';
@@ -37,8 +37,10 @@ async function loadFAQs() {
     elements.faqEmpty.style.display = 'none';
 
     try {
-        const { data: { session } } = await supabaseClient.auth.getSession();
-        
+        const {
+            data: { session },
+        } = await supabaseClient.auth.getSession();
+
         const headers = {};
         if (session) {
             headers['Authorization'] = `Bearer ${session.access_token}`;
@@ -49,7 +51,7 @@ async function loadFAQs() {
         const url = new URL(CONFIG.GET_FAQS_API_URL);
         url.searchParams.append('t', Date.now());
         const response = await fetch(url.toString(), { headers });
-        
+
         if (!response.ok) {
             throw new Error('Failed to fetch FAQs');
         }
@@ -82,7 +84,9 @@ function renderFAQsList() {
     // Sort by order_number
     const sortedFaqs = [...allFaqs].sort((a, b) => a.order_number - b.order_number);
 
-    elements.faqList.innerHTML = sortedFaqs.map(faq => `
+    elements.faqList.innerHTML = sortedFaqs
+        .map(
+            (faq) => `
         <div class="faq-item" draggable="true" data-faq-id="${faq.id}" data-order="${faq.order_number}">
             <div class="faq-item-content">
                 <div class="faq-item-question">
@@ -106,7 +110,9 @@ function renderFAQsList() {
                 </button>
             </div>
         </div>
-    `).join('');
+    `,
+        )
+        .join('');
 
     // Attach drag and drop handlers
     attachFAQDragHandlers();
@@ -120,7 +126,7 @@ function getCategoryLabel(category) {
         cotizacion: 'Cotización',
         art: 'ART',
         siniestro: 'Siniestros',
-        vehiculos: 'Vehículos'
+        vehiculos: 'Vehículos',
     };
     return labels[category] || category;
 }
@@ -128,8 +134,8 @@ function getCategoryLabel(category) {
 // Attach drag and drop handlers
 function attachFAQDragHandlers() {
     const faqItems = document.querySelectorAll('.faq-item');
-    
-    faqItems.forEach(item => {
+
+    faqItems.forEach((item) => {
         item.addEventListener('dragstart', handleFAQDragStart);
         item.addEventListener('dragend', handleFAQDragEnd);
         item.addEventListener('dragover', handleFAQDragOver);
@@ -148,7 +154,7 @@ function handleFAQDragStart(e) {
 function handleFAQDragEnd(e) {
     this.classList.remove('dragging');
     // Remove drag-over class from all items
-    document.querySelectorAll('.faq-item').forEach(item => {
+    document.querySelectorAll('.faq-item').forEach((item) => {
         item.classList.remove('drag-over');
     });
 }
@@ -176,8 +182,8 @@ function handleFAQDrop(e) {
         const draggedId = draggedFaqElement.dataset.faqId;
         const droppedId = this.dataset.faqId;
 
-        const draggedFaq = allFaqs.find(f => f.id === draggedId);
-        const droppedFaq = allFaqs.find(f => f.id === droppedId);
+        const draggedFaq = allFaqs.find((f) => f.id === draggedId);
+        const droppedFaq = allFaqs.find((f) => f.id === droppedId);
 
         if (draggedFaq && droppedFaq) {
             // Swap order numbers
@@ -202,22 +208,24 @@ function handleFAQDrop(e) {
 // Update FAQ order in backend
 async function updateFAQOrder(faq) {
     try {
-        const { data: { session } } = await supabaseClient.auth.getSession();
+        const {
+            data: { session },
+        } = await supabaseClient.auth.getSession();
         await fetch(CONFIG.UPDATE_FAQ_API_URL, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
-                'Authorization': `Bearer ${session?.access_token}`
+                Authorization: `Bearer ${session?.access_token}`,
             },
             body: JSON.stringify({
                 id: faq.id,
                 question: faq.question,
                 answer: faq.answer,
                 category: faq.category,
-                order_number: faq.order_number
-            })
+                order_number: faq.order_number,
+            }),
         });
-        
+
         // Clear the FAQ cache when order changes
         clearFAQCache();
     } catch (error) {
@@ -239,7 +247,7 @@ function showFAQManagement() {
     elements.showBlogBtn.classList.remove('active');
     elements.showFaqBtn.classList.add('active');
     elements.showNewsletterBtn.classList.remove('active');
-    
+
     // Reload FAQs to ensure proper state
     loadFAQs();
 }
@@ -269,7 +277,7 @@ function showFAQEditor(isEdit = false) {
 
 // Edit FAQ
 async function editFAQ(faqId) {
-    const faq = allFaqs.find(f => f.id === faqId);
+    const faq = allFaqs.find((f) => f.id === faqId);
     if (!faq) {
         Toast.error('Pregunta no encontrada', 'Error');
         return;
@@ -324,14 +332,16 @@ async function saveFAQ(e) {
             ? { id: currentEditingFaq.id, question, answer, category, order_number }
             : { question, answer, category, order_number };
 
-        const { data: { session } } = await supabaseClient.auth.getSession();
+        const {
+            data: { session },
+        } = await supabaseClient.auth.getSession();
         const response = await fetch(apiUrl, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
-                'Authorization': `Bearer ${session?.access_token}`
+                Authorization: `Bearer ${session?.access_token}`,
             },
-            body: JSON.stringify(payload)
+            body: JSON.stringify(payload),
         });
 
         console.log('Response status:', response.status);
@@ -349,13 +359,12 @@ async function saveFAQ(e) {
 
         Toast.success(
             currentEditingFaq ? '¡Pregunta actualizada exitosamente!' : '¡Pregunta creada exitosamente!',
-            currentEditingFaq ? 'Actualizada' : 'Creada'
+            currentEditingFaq ? 'Actualizada' : 'Creada',
         );
 
         // Reload FAQs and show management
         await loadFAQs();
         showFAQManagement();
-
     } catch (error) {
         console.error('Error saving FAQ:', error);
         Toast.error(error.message || 'Error al guardar la pregunta', 'Error');
@@ -371,14 +380,16 @@ async function deleteFAQ() {
     setDeleteLoading(true);
 
     try {
-        const { data: { session } } = await supabaseClient.auth.getSession();
+        const {
+            data: { session },
+        } = await supabaseClient.auth.getSession();
         const response = await fetch(CONFIG.DELETE_FAQ_API_URL, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
-                'Authorization': `Bearer ${session?.access_token}`
+                Authorization: `Bearer ${session?.access_token}`,
             },
-            body: JSON.stringify({ id: currentEditingFaq.id })
+            body: JSON.stringify({ id: currentEditingFaq.id }),
         });
 
         if (!response.ok) {
@@ -395,7 +406,6 @@ async function deleteFAQ() {
         await loadFAQs();
         showFAQManagement();
         currentEditingFaq = null;
-
     } catch (error) {
         console.error('Error deleting FAQ:', error);
         Toast.error('Error al eliminar la pregunta', 'Error');
@@ -406,16 +416,17 @@ async function deleteFAQ() {
 
 // Confirm delete FAQ
 function confirmDeleteFAQ(faqId, question) {
-    const faq = allFaqs.find(f => f.id === faqId);
+    const faq = allFaqs.find((f) => f.id === faqId);
     if (!faq) return;
 
     currentEditingFaq = faq;
-    
+
     // Update modal for FAQ deletion
     const deleteModal = elements.deleteModal;
     const titleElement = deleteModal.querySelector('h2');
     titleElement.textContent = '¿Eliminar Pregunta?';
-    elements.deleteMessage.textContent = '¿Estás seguro de que querés eliminar esta pregunta? Esta acción no se puede deshacer.';
+    elements.deleteMessage.textContent =
+        '¿Estás seguro de que querés eliminar esta pregunta? Esta acción no se puede deshacer.';
     elements.deletePostTitle.textContent = question;
     elements.deleteModal.style.display = 'flex';
 }
@@ -423,11 +434,15 @@ function confirmDeleteFAQ(faqId, question) {
 // Cancel FAQ edit
 async function cancelFAQEdit() {
     if (currentEditingFaq) {
-        confirmAction('¿Descartar cambios?', '¿Querés cancelar la edición? Los cambios no guardados se perderán.', async () => {
-            currentEditingFaq = null;
-            await loadFAQs();
-            showFAQManagement();
-        });
+        confirmAction(
+            '¿Descartar cambios?',
+            '¿Querés cancelar la edición? Los cambios no guardados se perderán.',
+            async () => {
+                currentEditingFaq = null;
+                await loadFAQs();
+                showFAQManagement();
+            },
+        );
     } else {
         currentEditingFaq = null;
         showFAQManagement();
@@ -455,7 +470,8 @@ function updateFAQPreview() {
     if (answer) {
         elements.faqPreviewAnswer.innerHTML = safeHtml(answer);
     } else {
-        elements.faqPreviewAnswer.innerHTML = '<p class="placeholder-text">La respuesta aparecerá aquí mientras escribís...</p>';
+        elements.faqPreviewAnswer.innerHTML =
+            '<p class="placeholder-text">La respuesta aparecerá aquí mientras escribís...</p>';
     }
 }
 
@@ -516,11 +532,11 @@ function setupNavigation() {
         elements.newsletterManagement.style.display = 'none';
         elements.editorContainer.style.display = 'none';
         elements.faqEditorContainer.style.display = 'none';
-        
+
         elements.showBlogBtn.classList.add('active');
         elements.showFaqBtn.classList.remove('active');
         elements.showNewsletterBtn.classList.remove('active');
-        
+
         loadPosts();
     });
 

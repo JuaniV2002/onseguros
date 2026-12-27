@@ -7,8 +7,8 @@
 .siniestro-page {
     /* Local tokens. Error red is darkened/lightened per theme so small text
        and the required asterisk pass AA on every surface. */
-    --sin-error: #c81e1e;                 /* 5.9:1 on white */
-    --sin-success: #15803d;               /* 5.0:1 on white */
+    --sin-error: #c81e1e; /* 5.9:1 on white */
+    --sin-success: #15803d; /* 5.0:1 on white */
     --sin-field-border: color-mix(in srgb, var(--text-primary) 52%, transparent);
     /* Placeholder: just past AA so it still reads lighter than typed text */
     --sin-placeholder: color-mix(in srgb, var(--text-secondary) 85%, var(--bg-primary));
@@ -18,8 +18,8 @@
     background-color: var(--bg-primary);
 }
 
-[data-theme="dark"] .siniestro-page {
-    --sin-error: #f87171;                 /* 7.4:1 on #0a0a0a */
+[data-theme='dark'] .siniestro-page {
+    --sin-error: #f87171; /* 7.4:1 on #0a0a0a */
     --sin-success: #4ade80;
     --sin-placeholder: color-mix(in srgb, var(--text-primary) 55%, var(--bg-primary));
 }
@@ -126,7 +126,7 @@
     margin-top: 1px;
 }
 
-[data-theme="dark"] .siniestro-alert img {
+[data-theme='dark'] .siniestro-alert img {
     filter: invert(1) brightness(1.2);
 }
 
@@ -247,7 +247,7 @@
 }
 
 /* Native date/time picker icons follow the theme */
-[data-theme="dark"] .siniestro-form .form-input {
+[data-theme='dark'] .siniestro-form .form-input {
     color-scheme: dark;
 }
 
@@ -363,7 +363,7 @@
     font-weight: var(--font-weight-semibold);
 }
 
-.siniestro-radio input[type="radio"] {
+.siniestro-radio input[type='radio'] {
     position: absolute;
     opacity: 0;
     width: 0;
@@ -387,7 +387,7 @@
     box-shadow: inset 0 0 0 3px var(--bg-primary);
 }
 
-.siniestro-radio input[type="radio"]:focus-visible ~ .siniestro-radio__box {
+.siniestro-radio input[type='radio']:focus-visible ~ .siniestro-radio__box {
     outline: 2px solid var(--focus-ring);
     outline-offset: 2px;
 }
@@ -465,7 +465,7 @@
     filter: brightness(0) saturate(100%) invert(35%) sepia(60%) saturate(600%) hue-rotate(90deg);
 }
 
-[data-theme="dark"] .siniestro-success img {
+[data-theme='dark'] .siniestro-success img {
     filter: brightness(0) saturate(100%) invert(75%) sepia(40%) saturate(600%) hue-rotate(80deg);
 }
 

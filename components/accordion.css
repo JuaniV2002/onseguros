@@ -55,7 +55,7 @@
     opacity: 0.75;
 }
 
-[data-theme="dark"] .accordion-question img {
+[data-theme='dark'] .accordion-question img {
     filter: invert(1);
 }
 
@@ -69,13 +69,17 @@
     max-height: 0;
     overflow: hidden;
     visibility: hidden;
-    transition: max-height var(--transition-normal), visibility 0s linear 300ms;
+    transition:
+        max-height var(--transition-normal),
+        visibility 0s linear 300ms;
 }
 
 .accordion-item.active .accordion-answer {
     max-height: 2000px;
     visibility: visible;
-    transition: max-height var(--transition-normal), visibility 0s;
+    transition:
+        max-height var(--transition-normal),
+        visibility 0s;
 }
 
 .accordion-answer__content {

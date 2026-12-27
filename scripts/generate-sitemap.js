@@ -1,9 +1,9 @@
 /**
  * Dynamic Sitemap Generator for OnSeguros
  * Fetches blog posts from Supabase API and generates sitemap.xml
- * 
+ *
  * Usage: node generate-sitemap.js
- * 
+ *
  * This script should be run:
  * - After publishing a new blog post
  * - Manually to update the sitemap
@@ -25,8 +25,8 @@ const CONFIG = {
         { loc: '/agente/', priority: '0.8', changefreq: 'monthly' },
         { loc: '/siniestros/', priority: '0.7', changefreq: 'monthly' },
         { loc: '/faq/', priority: '0.8', changefreq: 'monthly' },
-        { loc: '/blog/', priority: '0.8', changefreq: 'weekly' }
-    ]
+        { loc: '/blog/', priority: '0.8', changefreq: 'weekly' },
+    ],
 };
 
 /**
@@ -61,31 +61,33 @@ function generateUrlEntry(loc, lastmod, changefreq, priority) {
  */
 async function fetchBlogPosts() {
     return new Promise((resolve, reject) => {
-        https.get(CONFIG.apiUrl, (res) => {
-            let data = '';
+        https
+            .get(CONFIG.apiUrl, (res) => {
+                let data = '';
 
-            res.on('data', (chunk) => {
-                data += chunk;
-            });
+                res.on('data', (chunk) => {
+                    data += chunk;
+                });
 
-            res.on('end', () => {
-                try {
-                    if (res.statusCode !== 200) {
-                        console.error('API request failed with status:', res.statusCode);
+                res.on('end', () => {
+                    try {
+                        if (res.statusCode !== 200) {
+                            console.error('API request failed with status:', res.statusCode);
+                            resolve([]);
+                            return;
+                        }
+                        const json = JSON.parse(data);
+                        resolve(json.posts || []);
+                    } catch (error) {
+                        console.error('Error parsing API response:', error.message);
                         resolve([]);
-                        return;
                     }
-                    const json = JSON.parse(data);
-                    resolve(json.posts || []);
-                } catch (error) {
-                    console.error('Error parsing API response:', error.message);
-                    resolve([]);
-                }
+                });
+            })
+            .on('error', (error) => {
+                console.error('Error fetching posts from API:', error.message);
+                resolve([]);
             });
-        }).on('error', (error) => {
-            console.error('Error fetching posts from API:', error.message);
-            resolve([]);
-        });
     });
 }
 
@@ -105,7 +107,7 @@ async function generateSitemap() {
 `;
 
     // Add static pages
-    CONFIG.staticPages.forEach(page => {
+    CONFIG.staticPages.forEach((page) => {
         const lastmod = page.loc === '/blog/' ? getCurrentDate() : '2025-11-12';
         xml += generateUrlEntry(page.loc, lastmod, page.changefreq, page.priority) + '\n';
     });
@@ -114,7 +116,7 @@ async function generateSitemap() {
     if (posts.length > 0) {
         xml += '\n    <!-- Blog Posts -->\n';
 
-        posts.forEach(post => {
+        posts.forEach((post) => {
             const postUrl = `/blog/post.html?slug=${post.slug}`;
             const lastmod = formatDate(post.publish_date);
             xml += generateUrlEntry(postUrl, lastmod, 'monthly', '0.7') + '\n';

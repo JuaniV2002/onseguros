@@ -92,7 +92,7 @@
     opacity: 0.6;
 }
 
-[data-theme="dark"] .blog-search img {
+[data-theme='dark'] .blog-search img {
     filter: invert(1);
 }
 
@@ -159,7 +159,9 @@ body:has(#blog-grid[aria-busy]) #footer-placeholder {
 }
 
 @keyframes busy-reveal {
-    to { visibility: visible; }
+    to {
+        visibility: visible;
+    }
 }
 
 .blog-card {
@@ -351,7 +353,7 @@ body:has(#blog-grid[aria-busy]) #footer-placeholder {
 }
 
 .newsletter--compact .newsletter__container,
-[data-theme="dark"] .newsletter--compact .newsletter__container {
+[data-theme='dark'] .newsletter--compact .newsletter__container {
     background: none;
     border: 0;
     border-top: 2px solid var(--rule-strong);
@@ -402,7 +404,7 @@ body:has(#blog-grid[aria-busy]) #footer-placeholder {
 }
 
 .newsletter__input,
-[data-theme="dark"] .newsletter__input {
+[data-theme='dark'] .newsletter__input {
     flex: 1;
     min-width: 0;
     min-height: 48px;
@@ -444,7 +446,7 @@ body:has(#blog-grid[aria-busy]) #footer-placeholder {
     margin: 0;
 }
 
-[data-theme="dark"] .newsletter__error {
+[data-theme='dark'] .newsletter__error {
     color: #f87171; /* error-600 is 4.1:1 on the dark page */
 }
 
@@ -464,13 +466,13 @@ body:has(#blog-grid[aria-busy]) #footer-placeholder {
     text-align: left;
 }
 
-[data-theme="dark"] .newsletter__success {
+[data-theme='dark'] .newsletter__success {
     color: #4ade80;
     background: none;
 }
 
 .newsletter__consent,
-[data-theme="dark"] .newsletter__consent {
+[data-theme='dark'] .newsletter__consent {
     font-size: var(--font-size-xs);
     color: var(--text-secondary);
     text-align: left;
@@ -574,7 +576,9 @@ body:has(#blog-grid[aria-busy]) #footer-placeholder {
     text-decoration: underline;
     text-decoration-color: transparent;
     text-underline-offset: 3px;
-    transition: color var(--transition-fast), text-decoration-color var(--transition-fast);
+    transition:
+        color var(--transition-fast),
+        text-decoration-color var(--transition-fast);
 }
 
 /* Touch: 44px hit area on the small links without moving them */
@@ -829,7 +833,6 @@ body:has(#blog-grid[aria-busy]) #footer-placeholder {
     border-bottom: 2px solid var(--rule-strong);
 }
 
-
 /* Not found */
 .blog-post__not-found {
     padding: var(--space-xl) 0 var(--space-2xl);
@@ -866,7 +869,9 @@ body:has(#blog-grid[aria-busy]) #footer-placeholder {
     text-decoration: underline;
     text-decoration-color: transparent;
     text-underline-offset: 4px;
-    transition: color var(--transition-fast), text-decoration-color var(--transition-fast);
+    transition:
+        color var(--transition-fast),
+        text-decoration-color var(--transition-fast);
 }
 
 .blog-post__back-link:hover {
@@ -916,7 +921,7 @@ body:has(#blog-grid[aria-busy]) #footer-placeholder {
     }
 
     .newsletter__consent,
-    [data-theme="dark"] .newsletter__consent {
+    [data-theme='dark'] .newsletter__consent {
         font-size: 0.8125rem;
     }
 

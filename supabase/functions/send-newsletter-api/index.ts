@@ -1,59 +1,53 @@
-import { serve } from 'https://deno.land/std@0.168.0/http/server.ts'
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
-import { timingSafeEqual } from '../_shared/timing-safe.ts'
+import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { timingSafeEqual } from '../_shared/timing-safe.ts';
 
 const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-webhook-secret',
-}
+    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-webhook-secret',
+};
 
 async function generateUnsubscribeToken(email: string, secret: string): Promise<string> {
-  const encoder = new TextEncoder()
-  const keyData = encoder.encode(secret)
-  const messageData = encoder.encode(email.toLowerCase())
+    const encoder = new TextEncoder();
+    const keyData = encoder.encode(secret);
+    const messageData = encoder.encode(email.toLowerCase());
 
-  const key = await crypto.subtle.importKey(
-    'raw',
-    keyData,
-    { name: 'HMAC', hash: 'SHA-256' },
-    false,
-    ['sign']
-  )
+    const key = await crypto.subtle.importKey('raw', keyData, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
 
-  const signature = await crypto.subtle.sign('HMAC', key, messageData)
-  const hashArray = Array.from(new Uint8Array(signature))
-  const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('')
-  return hashHex
+    const signature = await crypto.subtle.sign('HMAC', key, messageData);
+    const hashArray = Array.from(new Uint8Array(signature));
+    const hashHex = hashArray.map((b) => b.toString(16).padStart(2, '0')).join('');
+    return hashHex;
 }
 
 function escapeHtml(s: string): string {
-  return String(s)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;')
+    return String(s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
 }
 
 function generateEmailHTML(
-  title: string,
-  description: string,
-  slug: string,
-  publishDate: string,
-  unsubscribeUrl: string,
-  blogBaseUrl: string
+    title: string,
+    description: string,
+    slug: string,
+    publishDate: string,
+    unsubscribeUrl: string,
+    blogBaseUrl: string,
 ): string {
-  const postUrl = `${blogBaseUrl}?slug=${encodeURIComponent(slug)}`
-  
-  // Format date in Spanish
-  const date = new Date(publishDate)
-  const formattedDate = date.toLocaleDateString('es-AR', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric'
-  })
-  
-  return `
+    const postUrl = `${blogBaseUrl}?slug=${encodeURIComponent(slug)}`;
+
+    // Format date in Spanish
+    const date = new Date(publishDate);
+    const formattedDate = date.toLocaleDateString('es-AR', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+    });
+
+    return `
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -133,129 +127,128 @@ function generateEmailHTML(
   </table>
 </body>
 </html>
-  `.trim()
+  `.trim();
 }
 
 serve(async (req) => {
-  if (req.method === 'OPTIONS') {
-    return new Response('ok', { headers: corsHeaders })
-  }
-
-  try {
-    const webhookSecret = Deno.env.get('WEBHOOK_SECRET')
-    const providedSecret = req.headers.get('x-webhook-secret')
-
-    if (!timingSafeEqual(providedSecret, webhookSecret)) {
-      return new Response(
-        JSON.stringify({ error: 'Unauthorized: Invalid webhook secret' }),
-        { headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 401 }
-      )
+    if (req.method === 'OPTIONS') {
+        return new Response('ok', { headers: corsHeaders });
     }
 
-    const { title, description, slug } = await req.json()
+    try {
+        const webhookSecret = Deno.env.get('WEBHOOK_SECRET');
+        const providedSecret = req.headers.get('x-webhook-secret');
 
-    if (!title || !description || !slug) {
-      return new Response(
-        JSON.stringify({ error: 'Missing required fields: title, description, slug' }),
-        { headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 400 }
-      )
+        if (!timingSafeEqual(providedSecret, webhookSecret)) {
+            return new Response(JSON.stringify({ error: 'Unauthorized: Invalid webhook secret' }), {
+                headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+                status: 401,
+            });
+        }
+
+        const { title, description, slug } = await req.json();
+
+        if (!title || !description || !slug) {
+            return new Response(JSON.stringify({ error: 'Missing required fields: title, description, slug' }), {
+                headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+                status: 400,
+            });
+        }
+
+        const supabaseAdmin = createClient(
+            Deno.env.get('SUPABASE_URL') ?? '',
+            Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '',
+        );
+
+        // Fetch all confirmed subscribers
+        const { data: subscribers, error } = await supabaseAdmin
+            .from('subscribers')
+            .select('email')
+            .eq('confirmed', true);
+
+        if (error) throw error;
+
+        if (!subscribers || subscribers.length === 0) {
+            return new Response(JSON.stringify({ message: 'No confirmed subscribers found', sent: 0 }), {
+                headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+            });
+        }
+
+        const resendApiKey = Deno.env.get('RESEND_API_KEY');
+        const unsubscribeSecret = Deno.env.get('UNSUBSCRIBE_SECRET');
+        const apiBaseUrl = Deno.env.get('SUPABASE_URL');
+        const blogBaseUrl = Deno.env.get('BLOG_BASE_URL') || 'https://www.onseguros.net/blog/post.html';
+
+        // Get current date for publish date
+        const publishDate = new Date().toISOString();
+
+        if (!resendApiKey) {
+            return new Response(JSON.stringify({ error: 'Resend API key not configured' }), {
+                headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+                status: 500,
+            });
+        }
+
+        // No fallback to the webhook secret: unsubscribe links would leak a token
+        // derived from it.
+        if (!unsubscribeSecret) {
+            return new Response(JSON.stringify({ error: 'Unsubscribe secret not configured' }), {
+                headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+                status: 500,
+            });
+        }
+
+        const batchSize = 100;
+        const emailPromises = [];
+
+        for (let i = 0; i < subscribers.length; i += batchSize) {
+            const batch = subscribers.slice(i, i + batchSize);
+
+            const batchEmails = await Promise.all(
+                batch.map(async (subscriber) => {
+                    const token = await generateUnsubscribeToken(subscriber.email, unsubscribeSecret!);
+                    const unsubscribeUrl = `${apiBaseUrl}/functions/v1/unsubscribe-api?email=${encodeURIComponent(subscriber.email)}&token=${token}`;
+
+                    return {
+                        from: 'OnSeguros Newsletter <newsletter@onseguros.net>',
+                        to: subscriber.email,
+                        subject: `📰 Nuevo artículo: ${title}`,
+                        html: generateEmailHTML(title, description, slug, publishDate, unsubscribeUrl, blogBaseUrl),
+                        headers: {
+                            'List-Unsubscribe': `<${unsubscribeUrl}>`,
+                            'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+                        },
+                    };
+                }),
+            );
+
+            const batchPromise = fetch('https://api.resend.com/emails/batch', {
+                method: 'POST',
+                headers: {
+                    Authorization: `Bearer ${resendApiKey}`,
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(batchEmails),
+            });
+
+            emailPromises.push(batchPromise);
+        }
+
+        await Promise.all(emailPromises);
+
+        return new Response(
+            JSON.stringify({
+                success: true,
+                message: `Newsletter sent to ${subscribers.length} subscribers`,
+                sent: subscribers.length,
+            }),
+            { headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
+        );
+    } catch (error) {
+        console.error('send-newsletter-api:', error);
+        return new Response(JSON.stringify({ error: 'Failed to send newsletter' }), {
+            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+            status: 400,
+        });
     }
-
-    const supabaseAdmin = createClient(
-      Deno.env.get('SUPABASE_URL') ?? '',
-      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''
-    )
-
-    // Fetch all confirmed subscribers
-    const { data: subscribers, error } = await supabaseAdmin
-      .from('subscribers')
-      .select('email')
-      .eq('confirmed', true)
-
-    if (error) throw error
-
-    if (!subscribers || subscribers.length === 0) {
-      return new Response(
-        JSON.stringify({ message: 'No confirmed subscribers found', sent: 0 }),
-        { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-      )
-    }
-
-    const resendApiKey = Deno.env.get('RESEND_API_KEY')
-    const unsubscribeSecret = Deno.env.get('UNSUBSCRIBE_SECRET')
-    const apiBaseUrl = Deno.env.get('SUPABASE_URL')
-    const blogBaseUrl = Deno.env.get('BLOG_BASE_URL') || 'https://www.onseguros.net/blog/post.html'
-    
-    // Get current date for publish date
-    const publishDate = new Date().toISOString()
-
-    if (!resendApiKey) {
-      return new Response(
-        JSON.stringify({ error: 'Resend API key not configured' }),
-        { headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 500 }
-      )
-    }
-
-    // No fallback to the webhook secret: unsubscribe links would leak a token
-    // derived from it.
-    if (!unsubscribeSecret) {
-      return new Response(
-        JSON.stringify({ error: 'Unsubscribe secret not configured' }),
-        { headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 500 }
-      )
-    }
-
-    const batchSize = 100
-    const emailPromises = []
-
-    for (let i = 0; i < subscribers.length; i += batchSize) {
-      const batch = subscribers.slice(i, i + batchSize)
-      
-      const batchEmails = await Promise.all(
-        batch.map(async (subscriber) => {
-          const token = await generateUnsubscribeToken(subscriber.email, unsubscribeSecret!)
-          const unsubscribeUrl = `${apiBaseUrl}/functions/v1/unsubscribe-api?email=${encodeURIComponent(subscriber.email)}&token=${token}`
-          
-          return {
-            from: 'OnSeguros Newsletter <newsletter@onseguros.net>',
-            to: subscriber.email,
-            subject: `📰 Nuevo artículo: ${title}`,
-            html: generateEmailHTML(title, description, slug, publishDate, unsubscribeUrl, blogBaseUrl),
-            headers: {
-              'List-Unsubscribe': `<${unsubscribeUrl}>`,
-              'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
-            },
-          }
-        })
-      )
-
-      const batchPromise = fetch('https://api.resend.com/emails/batch', {
-        method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${resendApiKey}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(batchEmails),
-      })
-
-      emailPromises.push(batchPromise)
-    }
-
-    await Promise.all(emailPromises)
-
-    return new Response(
-      JSON.stringify({ 
-        success: true,
-        message: `Newsletter sent to ${subscribers.length} subscribers`,
-        sent: subscribers.length 
-      }),
-      { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-    )
-  } catch (error) {
-    console.error('send-newsletter-api:', error)
-    return new Response(
-      JSON.stringify({ error: 'Failed to send newsletter' }),
-      { headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 400 }
-    )
-  }
-})
+});

@@ -18,7 +18,7 @@ async function loadPosts() {
     if (cachedPosts) {
         allPosts = cachedPosts;
         elements.postsLoading.style.display = 'none';
-        
+
         if (allPosts.length === 0) {
             elements.postsEmpty.style.display = 'flex';
         } else {
@@ -34,12 +34,14 @@ async function loadPosts() {
     elements.postsEmpty.style.display = 'none';
 
     try {
-        const { data: { session } } = await supabaseClient.auth.getSession();
+        const {
+            data: { session },
+        } = await supabaseClient.auth.getSession();
 
         const response = await fetch(CONFIG.GET_POSTS_API_URL, {
             headers: {
-                'Authorization': `Bearer ${session?.access_token}`
-            }
+                Authorization: `Bearer ${session?.access_token}`,
+            },
         });
 
         console.log('Response status:', response.status);
@@ -72,7 +74,9 @@ async function loadPosts() {
 
 // Render posts list
 function renderPosts() {
-    elements.postsList.innerHTML = allPosts.map(post => `
+    elements.postsList.innerHTML = allPosts
+        .map(
+            (post) => `
         <div class="post-item" data-slug="${post.slug}">
             <div class="post-item-content">
                 <h3 class="post-item-title">${escapeHtml(post.title)}</h3>
@@ -98,7 +102,9 @@ function renderPosts() {
                 </button>
             </div>
         </div>
-    `).join('');
+    `,
+        )
+        .join('');
 }
 
 // Show posts management section
@@ -129,7 +135,7 @@ function showEditor(isEdit = false) {
 
 // Edit post
 async function editPost(slug) {
-    const post = allPosts.find(p => p.slug === slug);
+    const post = allPosts.find((p) => p.slug === slug);
     if (!post) {
         Toast.error('No se encontró el artículo', 'Error');
         return;
@@ -152,16 +158,17 @@ async function editPost(slug) {
 
 // Confirm delete
 function confirmDelete(slug) {
-    const post = allPosts.find(p => p.slug === slug);
+    const post = allPosts.find((p) => p.slug === slug);
     if (!post) return;
 
     currentEditingPost = post;
-    
+
     // Update modal for blog post deletion
     const deleteModal = elements.deleteModal;
     const titleElement = deleteModal.querySelector('h2');
     titleElement.textContent = '¿Eliminar Artículo?';
-    elements.deleteMessage.textContent = '¿Estás seguro de que querés eliminar este artículo? Esta acción no se puede deshacer.';
+    elements.deleteMessage.textContent =
+        '¿Estás seguro de que querés eliminar este artículo? Esta acción no se puede deshacer.';
     elements.deletePostTitle.textContent = `"${post.title}"`;
     elements.deleteModal.style.display = 'flex';
 }
@@ -173,7 +180,10 @@ async function deletePost() {
     setDeleteLoading(true);
 
     try {
-        const { data: { session }, error: sessionError } = await supabaseClient.auth.getSession();
+        const {
+            data: { session },
+            error: sessionError,
+        } = await supabaseClient.auth.getSession();
 
         if (sessionError || !session || !session.access_token) {
             console.error('Session error:', sessionError);
@@ -184,9 +194,9 @@ async function deletePost() {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
-                'Authorization': `Bearer ${session.access_token}`
+                Authorization: `Bearer ${session.access_token}`,
             },
-            body: JSON.stringify({ id: currentEditingPost.id })
+            body: JSON.stringify({ id: currentEditingPost.id }),
         });
 
         const result = await response.json();
@@ -200,7 +210,6 @@ async function deletePost() {
         hideDeleteModal();
         await loadPosts(); // Reload posts
         Toast.success('¡Artículo eliminado exitosamente!', 'Eliminado');
-
     } catch (error) {
         console.error('Delete error:', error);
         hideDeleteModal();
@@ -213,11 +222,15 @@ async function deletePost() {
 // Cancel edit
 async function cancelEdit() {
     if (currentEditingPost) {
-        confirmAction('¿Descartar cambios?', '¿Querés cancelar la edición? Los cambios no guardados se perderán.', async () => {
-            currentEditingPost = null;
-            await loadPosts();
-            showPostsManagement();
-        });
+        confirmAction(
+            '¿Descartar cambios?',
+            '¿Querés cancelar la edición? Los cambios no guardados se perderán.',
+            async () => {
+                currentEditingPost = null;
+                await loadPosts();
+                showPostsManagement();
+            },
+        );
     } else {
         currentEditingPost = null;
         showPostsManagement();
@@ -257,7 +270,8 @@ function updatePreview() {
     if (content) {
         elements.previewBody.innerHTML = safeHtml(marked.parse(content));
     } else {
-        elements.previewBody.innerHTML = '<p class="placeholder-text">El contenido de tu artículo se mostrará aquí mientras escribís...</p>';
+        elements.previewBody.innerHTML =
+            '<p class="placeholder-text">El contenido de tu artículo se mostrará aquí mientras escribís...</p>';
     }
 }
 
@@ -267,11 +281,11 @@ function generateSlug(title) {
         .toLowerCase()
         .normalize('NFD')
         .replace(/[\u0300-\u036f]/g, '') // Remove accents
-        .replace(/[^a-z0-9\s-]/g, '')    // Remove special chars
-        .replace(/\s+/g, '-')            // Replace spaces with -
-        .replace(/-+/g, '-')             // Replace multiple - with single -
-        .replace(/^-|-$/g, '')           // Remove leading/trailing -
-        .substring(0, 60);               // Limit length
+        .replace(/[^a-z0-9\s-]/g, '') // Remove special chars
+        .replace(/\s+/g, '-') // Replace spaces with -
+        .replace(/-+/g, '-') // Replace multiple - with single -
+        .replace(/^-|-$/g, '') // Remove leading/trailing -
+        .substring(0, 60); // Limit length
 }
 
 // Clear form
@@ -421,12 +435,14 @@ async function handlePublish(e) {
 
     try {
         // Get current session for auth
-        const { data: { session }, error: sessionError } = await supabaseClient.auth.getSession();
+        const {
+            data: { session },
+            error: sessionError,
+        } = await supabaseClient.auth.getSession();
 
         if (sessionError || !session || !session.access_token) {
             throw new Error('No estás autenticado. Por favor, volvé a iniciar sesión.');
         }
-
 
         const isEditing = currentEditingPost !== null;
         const slug = isEditing ? currentEditingPost.slug : generateSlug(title);
@@ -437,7 +453,7 @@ async function handlePublish(e) {
             description,
             content,
             slug,
-            publishDate
+            publishDate,
         };
 
         // Include ID when editing
@@ -452,9 +468,9 @@ async function handlePublish(e) {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
-                'Authorization': `Bearer ${session.access_token}`
+                Authorization: `Bearer ${session.access_token}`,
             },
-            body: JSON.stringify(postData)
+            body: JSON.stringify(postData),
         });
 
         const result = await response.json();
@@ -467,11 +483,16 @@ async function handlePublish(e) {
         clearBlogCache();
         await loadPosts(); // Reload posts list
         showPostsManagement();
-        Toast.success(isEditing ? '¡Artículo actualizado exitosamente!' : '¡Artículo publicado exitosamente!', isEditing ? 'Actualizado' : 'Publicado');
-
+        Toast.success(
+            isEditing ? '¡Artículo actualizado exitosamente!' : '¡Artículo publicado exitosamente!',
+            isEditing ? 'Actualizado' : 'Publicado',
+        );
     } catch (error) {
         console.error('Publish error:', error);
-        Toast.error(error.message || `Error al ${currentEditingPost ? 'actualizar' : 'publicar'} el artículo. Intentá de nuevo.`);
+        Toast.error(
+            error.message ||
+                `Error al ${currentEditingPost ? 'actualizar' : 'publicar'} el artículo. Intentá de nuevo.`,
+        );
     } finally {
         setPublishLoading(false);
     }
@@ -530,7 +551,7 @@ elements.postForm.addEventListener('submit', handlePublish);
 elements.clearBtn.addEventListener('click', clearForm);
 
 // Markdown toolbar
-document.querySelectorAll('.toolbar-btn').forEach(btn => {
+document.querySelectorAll('.toolbar-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
         insertMarkdown(btn.dataset.action);
     });

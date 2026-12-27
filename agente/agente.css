@@ -9,13 +9,13 @@
 .cotizar-page {
     --chat-surface: var(--bg-primary);
     --chat-agent-bg: var(--surface-band);
-    --chat-user-bg: var(--brand-ink);          /* logo navy; white text 16.5:1 */
+    --chat-user-bg: var(--brand-ink); /* logo navy; white text 16.5:1 */
     --chat-user-fg: #ffffff;
 }
 
-[data-theme="dark"] .cotizar-page {
+[data-theme='dark'] .cotizar-page {
     --chat-surface: var(--surface-base);
-    --chat-user-bg: hsl(198, 100%, 16%);       /* lifted logo navy so it reads on near-black */
+    --chat-user-bg: hsl(198, 100%, 16%); /* lifted logo navy so it reads on near-black */
 }
 
 /* Page Layout */
@@ -238,12 +238,22 @@
     animation: typing-fade 1.4s ease-in-out infinite;
 }
 
-.typing-dots span:nth-child(2) { animation-delay: 0.2s; }
-.typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+.typing-dots span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+.typing-dots span:nth-child(3) {
+    animation-delay: 0.4s;
+}
 
 @keyframes typing-fade {
-    0%, 60%, 100% { opacity: 0.35; }
-    30%           { opacity: 1; }
+    0%,
+    60%,
+    100% {
+        opacity: 0.35;
+    }
+    30% {
+        opacity: 1;
+    }
 }
 
 /* ==========================================================================
@@ -270,7 +280,9 @@
     line-height: 1.4;
     min-height: 36px;
     cursor: pointer;
-    transition: border-color var(--transition-fast), color var(--transition-fast);
+    transition:
+        border-color var(--transition-fast),
+        color var(--transition-fast);
 }
 
 .suggestion-chip:hover {
@@ -344,7 +356,9 @@
     cursor: pointer;
     flex-shrink: 0;
     box-shadow: none;
-    transition: background-color var(--transition-fast), opacity var(--transition-fast);
+    transition:
+        background-color var(--transition-fast),
+        opacity var(--transition-fast);
 }
 
 .chat-send-btn:hover:not(:disabled) {
@@ -465,7 +479,9 @@
     border-radius: var(--radius-md);
     box-shadow: none;
     cursor: pointer;
-    transition: background-color var(--transition-fast), opacity var(--transition-fast);
+    transition:
+        background-color var(--transition-fast),
+        opacity var(--transition-fast);
     margin-top: var(--space-xs);
 }
 

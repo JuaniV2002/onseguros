@@ -29,13 +29,18 @@
         [/niebla|neblina|bruma|humo|polvo/i, '🌫️', '🌫️'],
         [/parcialmente nublado|algo nublado/i, '⛅', '☁️'],
         [/cubierto|nublado/i, '☁️', '☁️'],
-        [/despejado|claro/i, '☀️', '🌙']
+        [/despejado|claro/i, '☀️', '🌙'],
     ];
 
     const pesos = new Intl.NumberFormat('es-AR', { maximumFractionDigits: 2 });
     const grados = new Intl.NumberFormat('es-AR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
     const fechaHora = new Intl.DateTimeFormat('es-AR', {
-        day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: TZ
+        day: '2-digit',
+        month: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false,
+        timeZone: TZ,
     });
 
     const $ = (id) => document.getElementById(id);
@@ -95,9 +100,11 @@
 
         // El detalle va en el tooltip para no agrandar la píldora.
         const detalle = [];
-        if (d.sensacion !== null && d.sensacion !== undefined) detalle.push('Sensación ' + grados.format(d.sensacion) + '°');
+        if (d.sensacion !== null && d.sensacion !== undefined)
+            detalle.push('Sensación ' + grados.format(d.sensacion) + '°');
         if (d.humedad !== null) detalle.push('Humedad ' + Math.round(d.humedad) + '%');
-        if (d.viento && d.viento.velocidad) detalle.push('Viento ' + d.viento.direccion + ' ' + Math.round(d.viento.velocidad) + ' km/h');
+        if (d.viento && d.viento.velocidad)
+            detalle.push('Viento ' + d.viento.direccion + ' ' + Math.round(d.viento.velocidad) + ' km/h');
         else if (d.viento && d.viento.direccion) detalle.push('Viento ' + d.viento.direccion);
         if (d.visibilidad) detalle.push('Visibilidad ' + d.visibilidad);
         if (d.presion !== null) detalle.push('Presión ' + Math.round(d.presion) + ' hPa');
@@ -116,8 +123,9 @@
 
         // Se muestra siempre la fecha: el oficial no se mueve sábados, domingos ni feriados.
         const updated = new Date(d.fechaActualizacion);
-        $('dolar-card').title = 'Pizarra de Banco Nación · venta = tipo vendedor'
-            + (isNaN(updated) ? '' : ' · Actualizado ' + fechaHora.format(updated).replace(', ', ' ') + ' hs');
+        $('dolar-card').title =
+            'Pizarra de Banco Nación · venta = tipo vendedor' +
+            (isNaN(updated) ? '' : ' · Actualizado ' + fechaHora.format(updated).replace(', ', ' ') + ' hs');
 
         ready('dolar-card');
     }

@@ -70,7 +70,7 @@ function setCachedBlogPosts(posts) {
     try {
         const cacheObject = {
             data: posts,
-            timestamp: Date.now()
+            timestamp: Date.now(),
         };
         sessionStorage.setItem(BLOG_CACHE_KEY, JSON.stringify(cacheObject));
     } catch (error) {
@@ -109,7 +109,7 @@ function setCachedAdminFAQs(faqs) {
     try {
         const cacheObject = {
             data: faqs,
-            timestamp: Date.now()
+            timestamp: Date.now(),
         };
         sessionStorage.setItem(FAQ_CACHE_KEY, JSON.stringify(cacheObject));
     } catch (error) {
@@ -148,7 +148,7 @@ function setCachedNewsletterSubscribers(subscribers) {
     try {
         const cacheObject = {
             data: subscribers,
-            timestamp: Date.now()
+            timestamp: Date.now(),
         };
         sessionStorage.setItem(NEWSLETTER_CACHE_KEY, JSON.stringify(cacheObject));
     } catch (error) {
@@ -190,7 +190,7 @@ async function loadConfig() {
             UPDATE_FAQ_DRAFT_API_URL: window.envConfig.get('UPDATE_FAQ_DRAFT_API_URL'),
             DISCARD_FAQ_DRAFT_API_URL: window.envConfig.get('DISCARD_FAQ_DRAFT_API_URL'),
             PUBLISH_FAQ_DRAFT_API_URL: window.envConfig.get('PUBLISH_FAQ_DRAFT_API_URL'),
-            GENERATE_FAQ_DRAFT_API_URL: window.envConfig.get('GENERATE_FAQ_DRAFT_API_URL')
+            GENERATE_FAQ_DRAFT_API_URL: window.envConfig.get('GENERATE_FAQ_DRAFT_API_URL'),
         };
 
         // Initialize Supabase client after config is loaded
@@ -396,7 +396,7 @@ const elements = {
     faqDraftPreviewQuestion: document.getElementById('faq-draft-preview-question'),
     faqDraftPreviewCategory: document.getElementById('faq-draft-preview-category'),
     faqDraftPreviewAnswer: document.getElementById('faq-draft-preview-answer'),
-    faqDraftSourcesList: document.getElementById('faq-draft-sources-list')
+    faqDraftSourcesList: document.getElementById('faq-draft-sources-list'),
 };
 
 /* =====================================================
@@ -416,13 +416,13 @@ class ToastManager {
         const iconMap = {
             success: '✓',
             error: '✕',
-            info: 'ℹ'
+            info: 'ℹ',
         };
 
         const defaultTitles = {
             success: 'Éxito',
             error: 'Error',
-            info: 'Información'
+            info: 'Información',
         };
 
         const displayTitle = title || defaultTitles[type] || '';
@@ -461,9 +461,15 @@ class ToastManager {
         });
     }
 
-    success(message, title) { this.show(message, 'success', title); }
-    error(message, title) { this.show(message, 'error', title); }
-    info(message, title) { this.show(message, 'info', title); }
+    success(message, title) {
+        this.show(message, 'success', title);
+    }
+    error(message, title) {
+        this.show(message, 'error', title);
+    }
+    info(message, title) {
+        this.show(message, 'info', title);
+    }
 }
 
 const Toast = new ToastManager();
@@ -514,7 +520,9 @@ function confirmAction(title, message, onConfirm) {
 
 // Check auth state on page load
 async function checkAuth() {
-    const { data: { session } } = await supabaseClient.auth.getSession();
+    const {
+        data: { session },
+    } = await supabaseClient.auth.getSession();
 
     if (session) {
         showAdminScreen(session.user, true);
@@ -573,11 +581,10 @@ async function handleLogin(e) {
     try {
         const { data, error } = await supabaseClient.auth.signInWithPassword({
             email,
-            password
+            password,
         });
 
         if (error) throw error;
-
     } catch (error) {
         console.error('Login error:', error);
         showLoginError(getAuthErrorMessage(error));
@@ -615,7 +622,7 @@ function getAuthErrorMessage(error) {
         'Invalid login credentials': 'Email o contraseña incorrectos',
         'Email not confirmed': 'Por favor, confirmá tu email primero',
         'Too many requests': 'Demasiados intentos. Esperá un momento.',
-        'User not found': 'Usuario no encontrado'
+        'User not found': 'Usuario no encontrado',
     };
     return messages[error.message] || 'Error al iniciar sesión. Intentá de nuevo.';
 }
@@ -628,7 +635,7 @@ function formatDate(dateString) {
     // Parse the date string as a local date (not UTC)
     // Handle both "YYYY-MM-DD" and full ISO format
     const [year, month, day] = dateString.split('T')[0].split('-').map(Number);
-    
+
     // Format as DD/MM/YYYY
     const dayStr = String(day).padStart(2, '0');
     const monthStr = String(month).padStart(2, '0');
@@ -650,10 +657,10 @@ function safeHtml(html) {
 function updateCharCount(input, countElement, min, max) {
     const count = input.value.length;
     const parent = countElement.closest('.char-count');
-    
+
     // Update the count number
     countElement.textContent = count;
-    
+
     // Turn green when minimum is reached, otherwise gray
     if (min && count >= min) {
         parent.style.color = 'var(--success)';

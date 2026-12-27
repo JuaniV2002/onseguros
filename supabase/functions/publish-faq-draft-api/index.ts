@@ -1,43 +1,43 @@
-import { serve } from 'https://deno.land/std@0.168.0/http/server.ts'
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
-import { corsHeaders, htmlResponse, jsonResponse } from '../_shared/cors.ts'
-import { sanitizeFaqHtml } from '../_shared/sanitize.ts'
+import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { corsHeaders, htmlResponse, jsonResponse } from '../_shared/cors.ts';
+import { sanitizeFaqHtml } from '../_shared/sanitize.ts';
 
 // publish_token is the HMAC-signed value stored at draft creation/edit.
 // We don't recompute it here — direct timing-safe compare against the stored
 // value. Status flip ('published') is the single-use guard; editing a draft
 // rotates publish_token via update-faq-draft-api, invalidating older email links.
 function timingSafeEqualString(a: string, b: string): boolean {
-  if (a.length !== b.length) return false
-  let diff = 0
-  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i)
-  return diff === 0
+    if (a.length !== b.length) return false;
+    let diff = 0;
+    for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+    return diff === 0;
 }
 
-const ALLOWED_PUBLISH_STATUSES = ['pending', 'edited']
+const ALLOWED_PUBLISH_STATUSES = ['pending', 'edited'];
 
 function categoryLabel(c: string): string {
-  const map: Record<string, string> = {
-    general: 'General',
-    cobertura: 'Coberturas',
-    cotizacion: 'Cotización',
-    art: 'ART',
-    siniestro: 'Siniestros',
-    vehiculos: 'Vehículos',
-  }
-  return map[c] ?? c
+    const map: Record<string, string> = {
+        general: 'General',
+        cobertura: 'Coberturas',
+        cotizacion: 'Cotización',
+        art: 'ART',
+        siniestro: 'Siniestros',
+        vehiculos: 'Vehículos',
+    };
+    return map[c] ?? c;
 }
 
 function confirmPage(opts: {
-  id: string
-  token: string
-  question: string
-  category: string
-  answer: string
-  faqUrl: string
+    id: string;
+    token: string;
+    question: string;
+    category: string;
+    answer: string;
+    faqUrl: string;
 }): string {
-  const fnUrl = `${Deno.env.get('SUPABASE_URL')}/functions/v1/publish-faq-draft-api`
-  return `<!DOCTYPE html>
+    const fnUrl = `${Deno.env.get('SUPABASE_URL')}/functions/v1/publish-faq-draft-api`;
+    return `<!DOCTYPE html>
 <html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Confirmar publicación de FAQ · OnSeguros</title>
 <style>
@@ -97,176 +97,178 @@ button,.btn{display:inline-block;padding:12px 24px;border-radius:8px;font-weight
     }
   });
 })();
-</script></body></html>`
+</script></body></html>`;
 }
 
 function errorPage(title: string, message: string, status = 400): Response {
-  return htmlResponse(
-    `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>${title}</title>
+    return htmlResponse(
+        `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>${title}</title>
 <style>body{font-family:sans-serif;background:#fbfbfe;color:#101016;padding:48px 20px;text-align:center;}
 .card{max-width:480px;margin:0 auto;background:#fff;border-radius:12px;padding:32px;border:1px solid rgba(16,16,22,.1);}
 h1{margin:0 0 12px;color:#b3261e;}p{color:#5a5a64;line-height:1.6;}</style></head>
 <body><div class="card"><h1>${title}</h1><p>${message}</p></div></body></html>`,
-    status,
-  )
+        status,
+    );
 }
 
 serve(async (req) => {
-  if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
+    if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
 
-  const supabaseAdmin = createClient(
-    Deno.env.get('SUPABASE_URL') ?? '',
-    Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '',
-  )
-  const faqUrl = Deno.env.get('FAQ_PAGE_URL') || 'https://www.onseguros.net/faq/'
+    const supabaseAdmin = createClient(
+        Deno.env.get('SUPABASE_URL') ?? '',
+        Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '',
+    );
+    const faqUrl = Deno.env.get('FAQ_PAGE_URL') || 'https://www.onseguros.net/faq/';
 
-  const url = new URL(req.url)
-  let id: string | null
-  let token: string | null
+    const url = new URL(req.url);
+    let id: string | null;
+    let token: string | null;
 
-  if (req.method === 'GET') {
-    id = url.searchParams.get('id')
-    token = url.searchParams.get('token')
-    if (!id || !token) return errorPage('Falta información', 'El enlace está incompleto.', 400)
-    const { data: draft, error } = await supabaseAdmin
-      .from('faq_drafts')
-      .select('id, question, category, answer, status, publish_token')
-      .eq('id', id)
-      .single()
-    if (error || !draft) return errorPage('No encontrado', 'No se encontró el borrador.', 404)
-    if (!ALLOWED_PUBLISH_STATUSES.includes(draft.status)) {
-      return errorPage(
-        'Borrador no publicable',
-        `Este borrador está en estado "${draft.status}". Si ya lo editaste, abrí el panel y publicalo desde ahí.`,
-        409,
-      )
-    }
-    if (!timingSafeEqualString(draft.publish_token, token)) {
-      return errorPage(
-        'Enlace vencido',
-        'Este enlace ya no es válido (probablemente porque editaste el borrador). Publicalo desde el panel.',
-        401,
-      )
-    }
-    return htmlResponse(
-      confirmPage({
-        id: draft.id,
-        token,
-        question: draft.question,
-        category: draft.category,
-        answer: sanitizeFaqHtml(draft.answer),
-        faqUrl,
-      }),
-    )
-  }
-
-  if (req.method !== 'POST') return jsonResponse({ error: 'Method not allowed' }, 405)
-
-  try {
-    const body = await req.json().catch(() => ({}))
-    id = body?.id ?? null
-    token = body?.token ?? null
-
-    const authHeader = req.headers.get('authorization') || ''
-    const adminBearer = authHeader.startsWith('Bearer ') ? authHeader.substring(7) : null
-    let isAdminAuthenticated = false
-    if (adminBearer) {
-      const { data: userData } = await supabaseAdmin.auth.getUser(adminBearer)
-      if (userData?.user) isAdminAuthenticated = true
-    }
-
-    if (!id) return jsonResponse({ error: 'id is required' }, 400)
-    if (!token && !isAdminAuthenticated) return jsonResponse({ error: 'token is required' }, 400)
-
-    const { data: draft, error: fetchErr } = await supabaseAdmin
-      .from('faq_drafts')
-      .select('*')
-      .eq('id', id)
-      .single()
-    if (fetchErr || !draft) return jsonResponse({ error: 'Draft not found' }, 404)
-    if (!ALLOWED_PUBLISH_STATUSES.includes(draft.status)) {
-      return jsonResponse({ error: `Draft status is ${draft.status}, cannot publish` }, 409)
-    }
-
-    if (!isAdminAuthenticated) {
-      if (!timingSafeEqualString(draft.publish_token, token!)) {
-        return jsonResponse({ error: 'Invalid or expired token' }, 401)
-      }
-    }
-
-    // Append to end of the FAQ list. Read-then-insert isn't atomic; if two
-    // FAQs publish in the same second we accept the small race (Mariano can
-    // re-order via drag-drop). Volume is one publish every couple of weeks.
-    const { data: maxRow } = await supabaseAdmin
-      .from('faqs')
-      .select('order_number')
-      .order('order_number', { ascending: false })
-      .limit(1)
-      .maybeSingle()
-    const nextOrder = (maxRow?.order_number ?? 0) + 1
-
-    const { data: newFaq, error: insertErr } = await supabaseAdmin
-      .from('faqs')
-      .insert([{
-        question: draft.question,
-        answer: sanitizeFaqHtml(draft.answer),
-        category: draft.category,
-        order_number: nextOrder,
-      }])
-      .select()
-      .single()
-    if (insertErr) throw insertErr
-
-    const { error: markErr } = await supabaseAdmin
-      .from('faq_drafts')
-      .update({
-        status: 'published',
-        published_at: new Date().toISOString(),
-        published_faq_id: newFaq.id,
-      })
-      .eq('id', draft.id)
-    if (markErr) console.error('Failed to mark FAQ draft published:', markErr)
-
-    // Trigger sitemap regeneration via GitHub Actions workflow_dispatch.
-    // /faq/ is a static page in the sitemap; regen refreshes its lastmod.
-    // Best-effort: failure here doesn't block publish.
-    const ghToken = Deno.env.get('GITHUB_DISPATCH_TOKEN')
-    const ghRepo = Deno.env.get('GITHUB_REPO')
-    const ghWorkflow = Deno.env.get('SITEMAP_WORKFLOW_FILE') || 'update-sitemap.yml'
-    if (ghToken && ghRepo) {
-      try {
-        const dispatchRes = await fetch(
-          `https://api.github.com/repos/${ghRepo}/actions/workflows/${ghWorkflow}/dispatches`,
-          {
-            method: 'POST',
-            headers: {
-              'Accept': 'application/vnd.github+json',
-              'Authorization': `Bearer ${ghToken}`,
-              'X-GitHub-Api-Version': '2022-11-28',
-              'Content-Type': 'application/json',
-              'User-Agent': 'onseguros-publish-faq-draft-api',
-            },
-            body: JSON.stringify({ ref: 'master' }),
-          },
-        )
-        if (!dispatchRes.ok) {
-          const body = await dispatchRes.text()
-          console.error(`Sitemap dispatch ${dispatchRes.status}: ${body.substring(0, 200)}`)
+    if (req.method === 'GET') {
+        id = url.searchParams.get('id');
+        token = url.searchParams.get('token');
+        if (!id || !token) return errorPage('Falta información', 'El enlace está incompleto.', 400);
+        const { data: draft, error } = await supabaseAdmin
+            .from('faq_drafts')
+            .select('id, question, category, answer, status, publish_token')
+            .eq('id', id)
+            .single();
+        if (error || !draft) return errorPage('No encontrado', 'No se encontró el borrador.', 404);
+        if (!ALLOWED_PUBLISH_STATUSES.includes(draft.status)) {
+            return errorPage(
+                'Borrador no publicable',
+                `Este borrador está en estado "${draft.status}". Si ya lo editaste, abrí el panel y publicalo desde ahí.`,
+                409,
+            );
         }
-      } catch (dispatchErr) {
-        console.error('Sitemap dispatch failed:', dispatchErr)
-      }
+        if (!timingSafeEqualString(draft.publish_token, token)) {
+            return errorPage(
+                'Enlace vencido',
+                'Este enlace ya no es válido (probablemente porque editaste el borrador). Publicalo desde el panel.',
+                401,
+            );
+        }
+        return htmlResponse(
+            confirmPage({
+                id: draft.id,
+                token,
+                question: draft.question,
+                category: draft.category,
+                answer: sanitizeFaqHtml(draft.answer),
+                faqUrl,
+            }),
+        );
     }
 
-    return jsonResponse({
-      success: true,
-      faq_id: newFaq.id,
-      order_number: newFaq.order_number,
-      faq_url: faqUrl,
-      message: 'FAQ published',
-    })
-  } catch (error) {
-    console.error('publish-faq-draft-api:', error)
-    return jsonResponse({ error: 'No se pudo publicar el borrador' }, 500)
-  }
-})
+    if (req.method !== 'POST') return jsonResponse({ error: 'Method not allowed' }, 405);
+
+    try {
+        const body = await req.json().catch(() => ({}));
+        id = body?.id ?? null;
+        token = body?.token ?? null;
+
+        const authHeader = req.headers.get('authorization') || '';
+        const adminBearer = authHeader.startsWith('Bearer ') ? authHeader.substring(7) : null;
+        let isAdminAuthenticated = false;
+        if (adminBearer) {
+            const { data: userData } = await supabaseAdmin.auth.getUser(adminBearer);
+            if (userData?.user) isAdminAuthenticated = true;
+        }
+
+        if (!id) return jsonResponse({ error: 'id is required' }, 400);
+        if (!token && !isAdminAuthenticated) return jsonResponse({ error: 'token is required' }, 400);
+
+        const { data: draft, error: fetchErr } = await supabaseAdmin
+            .from('faq_drafts')
+            .select('*')
+            .eq('id', id)
+            .single();
+        if (fetchErr || !draft) return jsonResponse({ error: 'Draft not found' }, 404);
+        if (!ALLOWED_PUBLISH_STATUSES.includes(draft.status)) {
+            return jsonResponse({ error: `Draft status is ${draft.status}, cannot publish` }, 409);
+        }
+
+        if (!isAdminAuthenticated) {
+            if (!timingSafeEqualString(draft.publish_token, token!)) {
+                return jsonResponse({ error: 'Invalid or expired token' }, 401);
+            }
+        }
+
+        // Append to end of the FAQ list. Read-then-insert isn't atomic; if two
+        // FAQs publish in the same second we accept the small race (Mariano can
+        // re-order via drag-drop). Volume is one publish every couple of weeks.
+        const { data: maxRow } = await supabaseAdmin
+            .from('faqs')
+            .select('order_number')
+            .order('order_number', { ascending: false })
+            .limit(1)
+            .maybeSingle();
+        const nextOrder = (maxRow?.order_number ?? 0) + 1;
+
+        const { data: newFaq, error: insertErr } = await supabaseAdmin
+            .from('faqs')
+            .insert([
+                {
+                    question: draft.question,
+                    answer: sanitizeFaqHtml(draft.answer),
+                    category: draft.category,
+                    order_number: nextOrder,
+                },
+            ])
+            .select()
+            .single();
+        if (insertErr) throw insertErr;
+
+        const { error: markErr } = await supabaseAdmin
+            .from('faq_drafts')
+            .update({
+                status: 'published',
+                published_at: new Date().toISOString(),
+                published_faq_id: newFaq.id,
+            })
+            .eq('id', draft.id);
+        if (markErr) console.error('Failed to mark FAQ draft published:', markErr);
+
+        // Trigger sitemap regeneration via GitHub Actions workflow_dispatch.
+        // /faq/ is a static page in the sitemap; regen refreshes its lastmod.
+        // Best-effort: failure here doesn't block publish.
+        const ghToken = Deno.env.get('GITHUB_DISPATCH_TOKEN');
+        const ghRepo = Deno.env.get('GITHUB_REPO');
+        const ghWorkflow = Deno.env.get('SITEMAP_WORKFLOW_FILE') || 'update-sitemap.yml';
+        if (ghToken && ghRepo) {
+            try {
+                const dispatchRes = await fetch(
+                    `https://api.github.com/repos/${ghRepo}/actions/workflows/${ghWorkflow}/dispatches`,
+                    {
+                        method: 'POST',
+                        headers: {
+                            Accept: 'application/vnd.github+json',
+                            Authorization: `Bearer ${ghToken}`,
+                            'X-GitHub-Api-Version': '2022-11-28',
+                            'Content-Type': 'application/json',
+                            'User-Agent': 'onseguros-publish-faq-draft-api',
+                        },
+                        body: JSON.stringify({ ref: 'master' }),
+                    },
+                );
+                if (!dispatchRes.ok) {
+                    const body = await dispatchRes.text();
+                    console.error(`Sitemap dispatch ${dispatchRes.status}: ${body.substring(0, 200)}`);
+                }
+            } catch (dispatchErr) {
+                console.error('Sitemap dispatch failed:', dispatchErr);
+            }
+        }
+
+        return jsonResponse({
+            success: true,
+            faq_id: newFaq.id,
+            order_number: newFaq.order_number,
+            faq_url: faqUrl,
+            message: 'FAQ published',
+        });
+    } catch (error) {
+        console.error('publish-faq-draft-api:', error);
+        return jsonResponse({ error: 'No se pudo publicar el borrador' }, 500);
+    }
+});

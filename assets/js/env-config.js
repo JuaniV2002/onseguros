@@ -25,9 +25,9 @@ class EnvConfig {
                 // Don't let a hung request hold every page that waits on it
                 signal: AbortSignal.timeout?.(8000),
                 headers: {
-                    'Pragma': 'no-cache',
-                    'Cache-Control': 'no-cache'
-                }
+                    Pragma: 'no-cache',
+                    'Cache-Control': 'no-cache',
+                },
             });
 
             if (!response.ok) {
