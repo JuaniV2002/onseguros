@@ -232,9 +232,13 @@ function setDeleteLoading(loading) {
     elements.confirmDeleteBtn.querySelector('.btn-loading').style.display = loading ? 'inline-flex' : 'none';
 }
 
+// The one delete modal is shared, so closing it must forget whatever was pending
+// (article, FAQ or subscriber), or the next confirm deletes that too.
 function hideDeleteModal() {
     elements.deleteModal.style.display = 'none';
     currentEditingPost = null;
+    currentEditingFaq = null;
+    subscriberToDelete = null;
 }
 
 /* =====================================================
