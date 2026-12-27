@@ -59,8 +59,8 @@
         <!-- Stylesheets -->
         <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
         <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
-        <link rel="stylesheet" href="../assets/css/style.css?v=17" />
-        <link rel="stylesheet" href="agente.css?v=6" />
+        <link rel="stylesheet" href="../assets/css/style.css?v=18" />
+        <link rel="stylesheet" href="agente.css?v=7" />
 
         <!-- Structured Data: Breadcrumb + WebPage + WebApplication -->
         <script type="application/ld+json">
@@ -162,12 +162,9 @@
             <div class="cotizar-container">
                 <!-- Page Header -->
                 <header class="cotizar-header">
-                    <h1 class="cotizar-header__title">
-                        Hablá con nuestro <span class="cotizar-header__highlight">Agente de IA</span>
-                    </h1>
+                    <h1 class="cotizar-header__title">Cotizá con <span class="cotizar-header__highlight">Oni</span></h1>
                     <p class="cotizar-header__description">
-                        Oni es nuestro Agente de IA de seguros. Responde unas preguntas y te mostraremos las mejores
-                        opciones para vos. Gratis, instantáneo y sin compromiso.
+                        Respondé unas preguntas y Mariano te pasa la cotización. Gratis y sin compromiso.
                     </p>
                 </header>
 
@@ -176,7 +173,35 @@
                     <!-- Chat Window -->
                     <div class="chat-window" aria-live="polite" aria-label="Conversación con asesor virtual">
                         <div class="chat-messages" id="chat-messages" role="log" aria-live="polite">
-                            <!-- Messages injected by JS -->
+                            <div class="chat-message chat-message--agent">
+                                <div class="chat-avatar" aria-hidden="true">O</div>
+                                <div class="chat-bubble chat-bubble--agent"><p>¿Qué seguro querés cotizar?</p></div>
+                            </div>
+                        </div>
+
+                        <!-- Quick replies (shown before the first user message) -->
+                        <div class="chat-suggestions" id="chat-suggestions" aria-label="Sugerencias">
+                            <button class="suggestion-chip" data-message="Quiero cotizar un seguro de automotor">
+                                Automotor
+                            </button>
+                            <button class="suggestion-chip" data-message="Quiero cotizar un seguro para mi moto">
+                                Motos
+                            </button>
+                            <button class="suggestion-chip" data-message="Necesito cotizar un seguro para mi hogar">
+                                Hogar
+                            </button>
+                            <button class="suggestion-chip" data-message="Quiero cotizar ART para mi empresa">
+                                ART
+                            </button>
+                            <button class="suggestion-chip" data-message="Necesito un seguro agrícola o de granizo">
+                                Agrícola
+                            </button>
+                            <button class="suggestion-chip" data-message="Necesito un seguro de accidentes personales">
+                                Accidentes Personales
+                            </button>
+                            <button class="suggestion-chip" data-message="Necesito un seguro para mi comercio">
+                                Comercio
+                            </button>
                         </div>
 
                         <!-- Typing indicator -->
@@ -188,29 +213,6 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
-
-                    <!-- Quick Suggestion Chips (shown before first user message) -->
-                    <div class="chat-suggestions" id="chat-suggestions" aria-label="Sugerencias">
-                        <button class="suggestion-chip" data-message="Quiero cotizar un seguro de automotor">
-                            Automotor
-                        </button>
-                        <button class="suggestion-chip" data-message="Quiero cotizar un seguro para mi moto">
-                            Motos
-                        </button>
-                        <button class="suggestion-chip" data-message="Necesito cotizar un seguro para mi hogar">
-                            Hogar
-                        </button>
-                        <button class="suggestion-chip" data-message="Quiero cotizar ART para mi empresa">ART</button>
-                        <button class="suggestion-chip" data-message="Necesito un seguro agrícola o de granizo">
-                            Agrícola
-                        </button>
-                        <button class="suggestion-chip" data-message="Necesito un seguro de accidentes personales">
-                            Accidentes Personales
-                        </button>
-                        <button class="suggestion-chip" data-message="Necesito un seguro para mi comercio">
-                            Comercio
-                        </button>
                     </div>
 
                     <!-- Divider -->
@@ -229,12 +231,9 @@
                                 required
                             ></textarea>
                             <button type="submit" class="chat-send-btn" id="chat-send-btn" aria-label="Enviar mensaje">
-                                <img src="../assets/icons/send.svg" alt="enviar" class="chat-send-icon" />
+                                <img src="../assets/icons/send.svg" alt="" class="chat-send-icon" />
                             </button>
                         </div>
-                        <p class="chat-input-hint">
-                            Presioná <kbd>Enter</kbd> para enviar · <kbd>Shift</kbd>+<kbd>Enter</kbd> para nueva línea
-                        </p>
                     </form>
                 </div>
                 <!-- /.chat-card -->
@@ -246,8 +245,8 @@
 
         <!-- Scripts -->
         <script src="../assets/js/env-config.js?v=3"></script>
-        <script src="../components/component-loader.js?v=9"></script>
-        <script src="../assets/js/script.js?v=4"></script>
-        <script src="agente.js?v=3"></script>
+        <script src="../components/component-loader.js?v=10"></script>
+        <script src="../assets/js/script.js?v=5"></script>
+        <script src="agente.js?v=4"></script>
     </body>
 </html>

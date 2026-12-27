@@ -12,7 +12,7 @@ class ComponentLoader {
      */
     static async loadComponent(componentName, targetSelector, basePath = 'components/') {
         try {
-            const componentPath = `${basePath}${componentName}.html?v=9`;
+            const componentPath = `${basePath}${componentName}.html?v=10`;
 
             const response = await fetch(componentPath);
 

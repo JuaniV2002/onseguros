@@ -2280,8 +2280,7 @@ ol {
 
 .newsletter__success {
     color: #15803d; /* 4.9:1 on light bg */
-    border-left: 3px solid var(--success-500);
-    padding: var(--space-xs) var(--space-md);
+    padding: var(--space-xs) 0;
     font-size: var(--font-size-sm);
     text-align: left;
     margin-top: var(--space-sm);
@@ -3252,71 +3251,20 @@ ol {
     max-width: 60ch;
 }
 
-.landing .stats {
-    grid-column: 1 / -1;
-    grid-template-columns: 1fr;
-    gap: 0;
-    margin-top: var(--space-xl);
-    border-top: 2px solid var(--l-rule-strong);
-}
 
-.landing .stats__item {
-    display: flex;
-    align-items: baseline;
-    gap: var(--space-md);
-    text-align: left;
-    padding: var(--space-lg) 0;
-    background: none;
-    border: 0;
-    border-bottom: 1px solid var(--l-rule);
-    border-radius: 0;
-    box-shadow: none;
-}
 
-.landing .stats__item::before {
-    content: none;
-}
 
-.landing .stats__item:hover {
-    transform: none;
-    box-shadow: none;
-}
 
-.landing .stats__number {
-    font-family: 'Space Grotesk', 'Inter', sans-serif;
-    font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem);
-    line-height: 1;
-    letter-spacing: -0.03em;
-    color: var(--text-primary);
-    margin: 0;
-    min-width: 5ch;
-}
 
 @media (min-width: 768px) {
     .landing .about__content {
         grid-template-columns: 5fr 7fr;
-        align-items: end;
+        align-items: start;
     }
 
-    .landing .stats {
-        grid-template-columns: repeat(3, 1fr);
-    }
 
-    .landing .stats__item {
-        display: block;
-        border-bottom: 0;
-        border-left: 1px solid var(--l-rule);
-        padding: var(--space-xl) var(--space-xl) 0;
-    }
 
-    .landing .stats__item:first-child {
-        border-left: 0;
-        padding-left: 0;
-    }
 
-    .landing .stats__number {
-        margin-bottom: var(--space-sm);
-    }
 }
 
 /* Services: an index of rows instead of three identical cards */
@@ -3440,6 +3388,38 @@ ol {
     outline-offset: 4px;
 }
 
+/* The whole row opens its action: the link's ::after covers the row */
+.landing .service-card,
+.landing .contact-item,
+.landing .siniestros-mini-card {
+    position: relative;
+}
+
+.landing .service-card__link,
+.landing a.contact-item__value,
+.landing .siniestros-mini-card__btn {
+    position: static;
+}
+
+.landing .service-card__link::after,
+.landing .contact-item__content > a:not(.btn)::after,
+.landing .siniestros-mini-card__btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+}
+
+/* The booking button sits above the address row's link */
+.landing .contact-item .btn {
+    position: relative;
+    z-index: 1;
+}
+
+.landing .service-card:hover .service-card__title,
+.landing .contact-item:has(.contact-item__content > a:not(.btn):hover) .contact-item__value {
+    color: var(--l-link);
+}
+
 /* Testimonials: one featured quote, two supporting */
 .landing .testimonials__grid {
     grid-template-columns: 1fr;
@@ -3470,11 +3450,6 @@ ol {
     border-top: 0;
     border-radius: var(--radius-md);
     padding: var(--space-2xl);
-}
-
-.landing .testimonial-card__rating {
-    gap: 2px;
-    margin-bottom: var(--space-md);
 }
 
 .landing .testimonial-card .star {

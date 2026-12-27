@@ -185,25 +185,8 @@ body:has(#blog-grid[aria-busy]) #footer-placeholder {
     margin-bottom: var(--space-sm);
 }
 
-/* "¡Nuevo!" — a small underlined label in the accent, no pill, no pulse */
-.blog-card__badge {
-    grid-column: 2;
-    grid-row: 1;
-    justify-self: start;
-    font-size: var(--font-size-xs);
-    font-weight: var(--font-weight-bold);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--text-primary);
-    text-decoration-line: underline;
-    text-decoration-color: var(--accent-dark);
-    text-decoration-thickness: 3px;
-    text-underline-offset: 4px;
-}
-
 .blog-card__title,
-.blog-card__description,
-.blog-card__read-more {
+.blog-card__description {
     grid-column: 1 / -1;
 }
 
@@ -227,24 +210,10 @@ body:has(#blog-grid[aria-busy]) #footer-placeholder {
     margin: 0 0 var(--space-md);
 }
 
-.blog-card__read-more {
-    justify-self: start;
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-xs);
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-semibold);
-    color: var(--link);
-}
-
 .blog-card:hover .blog-card__title {
     text-decoration-line: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.15em;
-}
-
-.blog-card:hover .blog-card__read-more {
-    color: var(--link-hover);
 }
 
 .blog-card:focus-visible {
@@ -271,12 +240,6 @@ body:has(#blog-grid[aria-busy]) #footer-placeholder {
         white-space: nowrap;
     }
 
-    .blog-card__badge {
-        grid-column: 1;
-        grid-row: 2;
-        margin-top: var(--space-xs);
-    }
-
     .blog-card__title {
         grid-column: 2;
         grid-row: 1;
@@ -285,11 +248,6 @@ body:has(#blog-grid[aria-busy]) #footer-placeholder {
     .blog-card__description {
         grid-column: 2;
         grid-row: 2;
-    }
-
-    .blog-card__read-more {
-        grid-column: 2;
-        grid-row: 3;
     }
 
     .blog-card:first-child .blog-card__date {
@@ -458,9 +416,8 @@ body:has(#blog-grid[aria-busy]) #footer-placeholder {
     color: #166534;
     background: none;
     border: 0;
-    border-left: 3px solid #16a34a;
     border-radius: 0;
-    padding: var(--space-xs) var(--space-md);
+    padding: var(--space-xs) 0;
     margin: var(--space-sm) 0;
     font-size: var(--font-size-sm);
     text-align: left;
@@ -586,12 +543,6 @@ body:has(#blog-grid[aria-busy]) #footer-placeholder {
     .blog-post__breadcrumb a {
         padding-block: 14px;
         margin-block: -14px;
-    }
-
-    /* the current-page crumb is plain text; let taps fall through to the
-       link hit areas it overlaps when it wraps onto the next line */
-    .blog-post__breadcrumb li:last-child {
-        pointer-events: none;
     }
 }
 
@@ -765,7 +716,7 @@ body:has(#blog-grid[aria-busy]) #footer-placeholder {
 .prose blockquote {
     margin: var(--space-xl) 0;
     padding: var(--space-xs) 0 var(--space-xs) var(--space-lg);
-    border-left: 3px solid var(--accent-dark);
+    border-left: 2px solid var(--border-medium);
     color: var(--text-secondary);
     font-style: italic;
 }
@@ -957,13 +908,4 @@ body:has(#blog-grid[aria-busy]) #footer-placeholder {
 
 .blog-search.is-loading .blog-search__input::placeholder {
     color: transparent;
-}
-
-/* Post page: the current-page crumb wraps like a real title would */
-.blog-post__breadcrumb li:has(> .blog-post__crumb-skeleton) {
-    flex: 1 1 26em;
-}
-
-.blog-post__crumb-skeleton {
-    flex: 1;
 }

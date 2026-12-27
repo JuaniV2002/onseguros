@@ -452,7 +452,7 @@ class NewsletterFormValidator {
 
     showSuccess() {
         if (this.successElement) {
-            this.successElement.textContent = '✓ ¡Gracias! Te has suscrito al newsletter exitosamente.';
+            this.successElement.textContent = '✓ Listo, ya estás suscripto.';
             this.successElement.style.display = 'block';
 
             setTimeout(() => {

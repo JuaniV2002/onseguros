@@ -128,8 +128,7 @@ function confirmDeleteSubscriber(subscriberId, email) {
     }
 
     elements.deletePostTitle.textContent = email;
-    elements.deleteMessage.textContent =
-        '¿Estás seguro de que querés eliminar este suscriptor del newsletter? Esta acción no se puede deshacer.';
+    elements.deleteMessage.textContent = 'No se puede deshacer.';
     elements.deleteModal.style.display = 'flex';
 }
 

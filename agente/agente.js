@@ -18,7 +18,7 @@ const CONTACT_SIGNAL = '[SOLICITAR_CONTACTO]';
 const WHATSAPP_NUMBER = '543584921111';
 
 /**
- * Initialise the page: load components, config, and display the welcome message.
+ * Initialise the page: load config and wire up the chat. The first question is in index.html.
  */
 async function init() {
     // Components are auto-loaded by component-loader.js
@@ -30,16 +30,6 @@ async function init() {
     }
 
     setupEventListeners();
-
-    // Show typing indicator briefly to give the illusion of thinking
-    setLoading(true);
-    await new Promise((resolve) => setTimeout(resolve, 2000));
-    setLoading(false);
-
-    // Welcome message — no API call needed
-    appendAgentMessage(
-        '¡Hola! Soy **Oni**, tu Agente de IA de OnSeguros 👋\n\n' + '¿Qué tipo de seguro necesitás cotizar hoy?',
-    );
 }
 
 /**
@@ -105,9 +95,7 @@ async function handleUserMessage(text) {
  */
 async function fetchAgentReply() {
     if (!apiBaseUrl) {
-        appendAgentMessage(
-            'Lo siento, el servicio no está disponible en este momento. Por favor, [contactanos directamente](/#cotizacion).',
-        );
+        appendAgentMessage('El chat no está disponible. [Escribinos](/#contacto).');
         return;
     }
 
@@ -147,7 +135,7 @@ async function fetchAgentReply() {
         }
     } catch (err) {
         console.error('Error fetching agent reply:', err);
-        appendAgentMessage('Ocurrió un error al consultar el servicio. Por favor intentá de nuevo en unos segundos.');
+        appendAgentMessage('No pudimos responder. Probá de nuevo en unos segundos.');
     } finally {
         setLoading(false);
     }
@@ -205,7 +193,6 @@ function showWhatsAppAction() {
                 <a class="chat-contact-form__btn" id="whatsapp-quote-link" href="#" target="_blank" rel="noopener">
                     Enviar consulta por WhatsApp
                 </a>
-                <p class="chat-contact-form__hint">Se abre WhatsApp con tu consulta lista: solo tenés que tocar enviar.</p>
             </div>
         `;
 
@@ -235,10 +222,7 @@ function handleWhatsAppClick(e) {
 
     if (whatsAppOpenedNoticeShown) return;
     whatsAppOpenedNoticeShown = true;
-    appendAgentMessage(
-        '✅ **¡Listo!** Se abrió WhatsApp con tu consulta para Mariano. Tocá **enviar** en WhatsApp y te contesta a la brevedad con la cotización 😊\n\n' +
-            'Si no se abrió, tocá de nuevo el botón de arriba.',
-    );
+    appendAgentMessage('Tocá **enviar** en WhatsApp. Si no se abrió, tocá de nuevo el botón.');
 }
 
 /**

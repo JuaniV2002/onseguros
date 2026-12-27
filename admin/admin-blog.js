@@ -92,7 +92,7 @@ function renderPosts() {
                     <img src="../assets/icons/eye.svg" width="16" height="16" alt="">
                     Ver
                 </a>
-                <button class="btn btn-sm btn-primary" onclick="editPost('${post.slug}')" title="Editar artículo">
+                <button class="btn btn-sm btn-primary" data-row-action onclick="editPost('${post.slug}')" title="Editar artículo">
                     <img src="../assets/icons/square-pen.svg" width="16" height="16" alt="">
                     Editar
                 </button>
@@ -167,8 +167,7 @@ function confirmDelete(slug) {
     const deleteModal = elements.deleteModal;
     const titleElement = deleteModal.querySelector('h2');
     titleElement.textContent = '¿Eliminar Artículo?';
-    elements.deleteMessage.textContent =
-        '¿Estás seguro de que querés eliminar este artículo? Esta acción no se puede deshacer.';
+    elements.deleteMessage.textContent = 'No se puede deshacer.';
     elements.deletePostTitle.textContent = `"${post.title}"`;
     elements.deleteModal.style.display = 'flex';
 }
@@ -209,7 +208,7 @@ async function deletePost() {
         clearBlogCache();
         hideDeleteModal();
         await loadPosts(); // Reload posts
-        Toast.success('¡Artículo eliminado exitosamente!', 'Eliminado');
+        Toast.success('Artículo eliminado', 'Eliminado');
     } catch (error) {
         console.error('Delete error:', error);
         hideDeleteModal();
@@ -222,15 +221,11 @@ async function deletePost() {
 // Cancel edit
 async function cancelEdit() {
     if (currentEditingPost) {
-        confirmAction(
-            '¿Descartar cambios?',
-            '¿Querés cancelar la edición? Los cambios no guardados se perderán.',
-            async () => {
-                currentEditingPost = null;
-                await loadPosts();
-                showPostsManagement();
-            },
-        );
+        confirmAction('¿Descartar cambios?', 'Los cambios sin guardar se pierden.', async () => {
+            currentEditingPost = null;
+            await loadPosts();
+            showPostsManagement();
+        });
     } else {
         currentEditingPost = null;
         showPostsManagement();
@@ -300,7 +295,7 @@ function clearForm(confirm = true) {
     };
 
     if (confirm) {
-        confirmAction('¿Limpiar formulario?', '¿Estás seguro de que querés borrar todo el contenido?', () => {
+        confirmAction('¿Limpiar formulario?', 'Se borra todo el contenido.', () => {
             doClear();
             Toast.info('Formulario limpiado');
         });

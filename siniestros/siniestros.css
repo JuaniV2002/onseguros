@@ -261,7 +261,6 @@
 
 .siniestro-form .form-input.error {
     border-color: var(--sin-error);
-    box-shadow: inset 3px 0 0 var(--sin-error);
 }
 
 .siniestro-form .form-input.error:focus {
@@ -455,7 +454,6 @@
     line-height: var(--line-height-relaxed);
     background-color: var(--bg-primary);
     border: 1px solid var(--sin-success);
-    border-left-width: 4px;
     color: var(--text-primary);
 }
 

@@ -212,6 +212,8 @@ async function loadFaqDrafts(useCache = true) {
 }
 
 function faqStatusBadge(status) {
+    // Pending is the normal state: only exceptions get a tag
+    if (status === 'pending') return '';
     const map = {
         pending: { text: 'Pendiente IA', color: '#0853c4', bg: '#e7f0ff' },
         edited: { text: 'Editado', color: '#0f7b3a', bg: '#e6f7ec' },
@@ -258,7 +260,7 @@ function renderFaqDrafts() {
                 ${isFailed && d.error_message ? `<p style="color:#b3261e;font-size:12px;margin-top:6px;background:#fde7e7;padding:6px 10px;border-radius:6px;">${escapeHtml(d.error_message.substring(0, 200))}</p>` : ''}
             </div>
             <div class="post-item-actions">
-                ${isPending ? `<button class="btn btn-sm btn-primary" onclick="editFaqDraft('${safeId}')">Editar</button>` : ''}
+                ${isPending ? `<button class="btn btn-sm btn-primary" data-row-action onclick="editFaqDraft('${safeId}')">Editar</button>` : ''}
                 ${isPending ? `<button class="btn btn-sm btn-secondary" onclick="publishFaqDraftFromList('${safeId}')">Publicar</button>` : ''}
                 ${d.status !== 'published' ? `<button class="btn btn-sm btn-danger" onclick="discardFaqDraft('${safeId}')">${isFailed ? 'Eliminar' : 'Descartar'}</button>` : ''}
             </div>

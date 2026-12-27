@@ -283,16 +283,15 @@ class Blog {
             this.blogEmpty.classList.add('blog-empty--hidden');
         }
 
-        this.blogGrid.innerHTML = posts.map((post, index) => this.createPostCard(post, index === 0)).join('');
+        this.blogGrid.innerHTML = posts.map((post) => this.createPostCard(post)).join('');
         this.blogGrid.removeAttribute('aria-busy');
     }
 
     /**
      * Create HTML for a blog post card
      * @param {Object} post - The post data
-     * @param {boolean} isNewest - Whether this is the newest post
      */
-    createPostCard(post, isNewest = false) {
+    createPostCard(post) {
         const esc = (value) =>
             String(value ?? '').replace(
                 /[&<>"']/g,
@@ -300,21 +299,12 @@ class Blog {
             );
         const formattedDate = this.formatDate(post.publish_date);
         const postUrl = `/blog/post.html?slug=${encodeURIComponent(post.slug)}`;
-        const badgeHtml = isNewest ? '<span class="blog-card__badge" aria-label="Artículo nuevo">¡Nuevo!</span>' : '';
 
         return `
             <a href="${postUrl}" class="blog-card" aria-label="Leer artículo: ${esc(post.title)}">
-                ${badgeHtml}
                 <time class="blog-card__date" datetime="${esc(post.publish_date)}">${formattedDate}</time>
                 <h2 class="blog-card__title">${esc(post.title)}</h2>
                 <p class="blog-card__description">${esc(post.description)}</p>
-                <span class="blog-card__read-more">
-                    Leer más
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <line x1="5" y1="12" x2="19" y2="12"></line>
-                        <polyline points="12 5 19 12 12 19"></polyline>
-                    </svg>
-                </span>
             </a>
         `;
     }
@@ -411,7 +401,6 @@ class Blog {
         const postTitle = document.getElementById('post-title');
         const postDate = document.getElementById('post-date');
         const postContent = document.getElementById('post-content');
-        const breadcrumbTitle = document.getElementById('breadcrumb-title');
 
         // Update page title and meta tags
         document.title = `${post.title} | Blog OnSeguros`;
@@ -429,11 +418,6 @@ class Blog {
             updateBreadcrumbSchema(post);
         } else {
             console.error('renderPost: updateBreadcrumbSchema function not found!');
-        }
-
-        // Update breadcrumb
-        if (breadcrumbTitle) {
-            breadcrumbTitle.textContent = post.title;
         }
 
         // Update post header
@@ -520,9 +504,7 @@ class Blog {
         if (newsletter) newsletter.style.display = 'none';
         if (postNotFound) postNotFound.style.display = 'block';
 
-        // Drop the loading skeleton from the breadcrumb and the busy flag
-        const breadcrumbTitle = document.getElementById('breadcrumb-title');
-        if (breadcrumbTitle) breadcrumbTitle.textContent = 'Artículo';
+        // Drop the busy flag
         document.querySelector('.blog-post')?.removeAttribute('aria-busy');
 
         document.title = 'Artículo no encontrado | Blog OnSeguros';

@@ -268,7 +268,7 @@ function renderFAQs(failed = false) {
         <div class="accordion-item" data-category="${escapeHtml(faq.category)}">
             <button class="accordion-question" aria-expanded="false">
                 <span>${escapeHtml(faq.question)}</span>
-                <img src="../assets/icons/chevron-down.svg" alt="chevron-down icon">
+                <img src="../assets/icons/chevron-down.svg" alt="">
             </button>
             <div class="accordion-answer">
                 <div class="accordion-answer__content">

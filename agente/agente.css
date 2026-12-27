@@ -97,9 +97,9 @@
 }
 
 .chat-window {
-    flex: 1;
-    min-height: 421px;
-    max-height: 490px;
+    /* Fixed height: the input stays put as messages arrive and replies hide */
+    flex: none;
+    height: 490px;
     overflow-y: auto;
     padding: var(--space-xl);
     scroll-behavior: smooth;
@@ -265,7 +265,7 @@
     flex-wrap: wrap;
     gap: var(--space-sm);
     justify-content: flex-start;
-    padding: var(--space-md) var(--space-xl);
+    padding-top: var(--space-md);
 }
 
 .suggestion-chip {
@@ -572,13 +572,8 @@ body .footer {
     }
 
     .chat-window {
-        min-height: 300px;
-        max-height: 55vh;
+        height: max(300px, 55vh);
         padding: var(--space-md);
-    }
-
-    .chat-suggestions {
-        padding: var(--space-sm) var(--space-md);
     }
 
     .chat-input-area {

@@ -191,3 +191,8 @@
 - done: CF Web Analytics + Email Obfuscation apagados, sign-ups de Supabase apagados (verificado), admin login OK, copy vacío/error aprobado por Juani.
 - state: done. Nada pendiente.
 - next: blog (23 borradores sin publicar) cuando Mariano quiera.
+
+## 2026-12-27 — limpieza de UI (10 reglas "unslop")
+- done: publicado en master con OK de Juani. Fuera: textos repetidos, métricas +25/+8/24-7, estrellas, badge "¡Nuevo!", "Leer más", franjas de color a la izquierda, delay falso de Oni. Filas enteras clickeables (landing, legal, listas del admin). Respuestas rápidas de Oni dentro de la ventana (el input no se mueve). `?v=` subidos.
+- state: prettier + eslint + pruebas de DOM ok. No corrieron `bun lint/fmt/check` (Bun 1.4.5) ni se vio en navegador.
+- next: revisar en producción; re-sync del design system (borde de citas, métricas, badge, skeleton del blog).

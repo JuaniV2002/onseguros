@@ -475,6 +475,15 @@ class ToastManager {
 const Toast = new ToastManager();
 
 /* =====================================================
+   List rows: a click anywhere on the row opens its editor
+   ===================================================== */
+document.addEventListener('click', (e) => {
+    if (e.target.closest('button, a, input, textarea, select, label, .faq-item-drag-handle')) return;
+    if (String(window.getSelection())) return;
+    e.target.closest('.post-item, .faq-item')?.querySelector('[data-row-action]')?.click();
+});
+
+/* =====================================================
    Confirmation Manager
    ===================================================== */
 function confirmAction(title, message, onConfirm) {

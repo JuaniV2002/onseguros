@@ -188,6 +188,8 @@ async function loadDrafts(useCache = true) {
 }
 
 function statusBadge(status) {
+    // Pending is the normal state: only exceptions get a tag
+    if (status === 'pending') return '';
     const map = {
         pending: { text: 'Pendiente IA', color: '#0853c4', bg: '#e7f0ff' },
         edited: { text: 'Editado', color: '#0f7b3a', bg: '#e6f7ec' },
@@ -225,7 +227,7 @@ function renderDrafts() {
                 ${isFailed && d.error_message ? `<p style="color:#b3261e;font-size:12px;margin-top:6px;background:#fde7e7;padding:6px 10px;border-radius:6px;">${escapeHtml(d.error_message.substring(0, 200))}</p>` : ''}
             </div>
             <div class="post-item-actions">
-                ${isPending ? `<button class="btn btn-sm btn-primary" onclick="editDraft('${safeId}')">Editar</button>` : ''}
+                ${isPending ? `<button class="btn btn-sm btn-primary" data-row-action onclick="editDraft('${safeId}')">Editar</button>` : ''}
                 ${isPending ? `<button class="btn btn-sm btn-secondary" onclick="publishDraftFromList('${safeId}')">Publicar</button>` : ''}
                 ${d.status !== 'published' ? `<button class="btn btn-sm btn-danger" onclick="discardDraft('${safeId}')">${isFailed ? 'Eliminar' : 'Descartar'}</button>` : ''}
             </div>
@@ -253,7 +255,7 @@ function updateDraftPreview() {
 
 function fillDraftEditor(draft) {
     currentEditingDraft = draft;
-    elements.draftEditorTitle.textContent = `Editar borrador · ${draft.status}`;
+    elements.draftEditorTitle.textContent = 'Editar borrador';
     elements.draftTitle.value = draft.title || '';
     elements.draftDescription.value = draft.description || '';
     elements.draftContent.value = draft.content || '';

@@ -100,7 +100,7 @@ function renderFAQsList() {
                 </div>
             </div>
             <div class="faq-item-actions">
-                <button class="btn btn-sm btn-primary" onclick="editFAQ('${faq.id}')" title="Editar pregunta">
+                <button class="btn btn-sm btn-primary" data-row-action onclick="editFAQ('${faq.id}')" title="Editar pregunta">
                     <img src="../assets/icons/square-pen.svg" width="16" height="16" alt="">
                     Editar
                 </button>
@@ -425,8 +425,7 @@ function confirmDeleteFAQ(faqId, question) {
     const deleteModal = elements.deleteModal;
     const titleElement = deleteModal.querySelector('h2');
     titleElement.textContent = '¿Eliminar Pregunta?';
-    elements.deleteMessage.textContent =
-        '¿Estás seguro de que querés eliminar esta pregunta? Esta acción no se puede deshacer.';
+    elements.deleteMessage.textContent = 'No se puede deshacer.';
     elements.deletePostTitle.textContent = question;
     elements.deleteModal.style.display = 'flex';
 }
@@ -434,15 +433,11 @@ function confirmDeleteFAQ(faqId, question) {
 // Cancel FAQ edit
 async function cancelFAQEdit() {
     if (currentEditingFaq) {
-        confirmAction(
-            '¿Descartar cambios?',
-            '¿Querés cancelar la edición? Los cambios no guardados se perderán.',
-            async () => {
-                currentEditingFaq = null;
-                await loadFAQs();
-                showFAQManagement();
-            },
-        );
+        confirmAction('¿Descartar cambios?', 'Los cambios sin guardar se pierden.', async () => {
+            currentEditingFaq = null;
+            await loadFAQs();
+            showFAQManagement();
+        });
     } else {
         currentEditingFaq = null;
         showFAQManagement();
