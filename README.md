@@ -49,6 +49,16 @@ The site uses environment variables loaded from `config.json` (gitignored).
 
 These values are injected during deployment via GitHub Secrets.
 
+### Lint, format and type check
+
+Uses [Bun](https://bun.com) 1.5+'s built-in tools, configured in `bunfig.toml`. There is nothing to install in the project.
+
+```sh
+bun lint                        # JS/TS problems
+bun fmt                         # format (bun fmt --check only reports)
+bun check -p scripts/typecheck  # type check the Supabase functions
+```
+
 ## Deployment
 
 Automatic deployment to DreamHost on push to `master` branch.

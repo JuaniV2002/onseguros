@@ -1,0 +1,13 @@
+{
+    "compilerOptions": {
+        "noEmit": true,
+        "target": "esnext",
+        "module": "esnext",
+        "moduleResolution": "bundler",
+        "allowImportingTsExtensions": true,
+        "lib": ["esnext", "dom", "dom.iterable"],
+        "types": [],
+        "strict": false
+    },
+    "include": ["shims.d.ts", "../../supabase/functions/**/*.ts"]
+}

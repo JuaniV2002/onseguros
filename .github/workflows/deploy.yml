@@ -146,6 +146,7 @@ jobs:
             --exclude '/design-system/' \
             --exclude '/package.json' \
             --exclude '/package-lock.json' \
+            --exclude '/bunfig.toml' \
             --exclude '/scripts/' \
             ./ \
             dh_fm2wbe@iad1-shared-e1-32.dreamhost.com:~/onseguros.net/
