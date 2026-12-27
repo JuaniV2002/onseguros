@@ -3251,20 +3251,11 @@ ol {
     max-width: 60ch;
 }
 
-
-
-
-
-
 @media (min-width: 768px) {
     .landing .about__content {
         grid-template-columns: 5fr 7fr;
         align-items: start;
     }
-
-
-
-
 }
 
 /* Services: an index of rows instead of three identical cards */
